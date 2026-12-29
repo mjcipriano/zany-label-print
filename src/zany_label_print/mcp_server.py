@@ -107,7 +107,7 @@ def get_design_guide() -> str:
 @mcp.tool()
 @_friendly
 def search_icons(query: str = "", icon_set: str | None = None, category: str | None = None, limit: int = 40) -> dict:
-    """Find icon ids for {"type":"icon","name":...} among 12,000+ icons. Query words match icon
+    """Find icon ids for {"type":"icon","name":...} among 13,000+ icons. Query words match icon
     names and tags, plurals and common synonyms included, best matches first ("fridge",
     "arrow up", "washing machine", "gluten"). icon_set: label (pack drawn for labels), mdi,
     material, fa, ph. category narrows it down (the result lists the category names)."""

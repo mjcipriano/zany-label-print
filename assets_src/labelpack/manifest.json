@@ -3460,6 +3460,25 @@
   ]
  },
  {
+  "name": "enzyme_substrate",
+  "category": "Molecular & protein",
+  "tags": [
+   "active",
+   "assay",
+   "binding",
+   "catalysis",
+   "catalyst",
+   "enzyme",
+   "key",
+   "kinetics",
+   "lock",
+   "molecular",
+   "protein",
+   "site",
+   "substrate"
+  ]
+ },
+ {
   "name": "receptor_membrane",
   "category": "Molecular & protein",
   "tags": [

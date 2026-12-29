@@ -502,7 +502,7 @@ function pickIcon(done) {
   const count = h("span", { class: "hint" });
   const bar = h("div", { class: "chips" });
   const cats = h("select", {}, h("option", { value: "" }, "All topics"));
-  const search = h("input", { type: "search", placeholder: "Search 12,000 icons: fridge, cable, fragile, basil, Solanum, pipette…", style: "flex:1" });
+  const search = h("input", { type: "search", placeholder: "Search 13,000 icons: fridge, cable, fragile, basil, Solanum, pipette…", style: "flex:1" });
   const choose = (id) => {
     localStorage.setItem("zlp-icon-recent", JSON.stringify([id, ...stored("zlp-icon-recent", []).filter((x) => x !== id)].slice(0, 48)));
     close();
@@ -571,7 +571,7 @@ function pickBorder(done, simple) {
       h("img", { src: `/api/border/${b.id}.png`, loading: "lazy", alt: "" }), h("span", {}, b.name))));
   };
   search.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => load().catch(fail), 160); });
-  const own = simple ? null : h("button", { type: "button", class: "primary", title: "Repeat any of the 12,000 icons around the label, along a shape you choose", onclick: () => pickIcon((icon) => done("icon", { icon, path: "rectangle" })) }, "★ Make a border from any icon…");
+  const own = simple ? null : h("button", { type: "button", class: "primary", title: "Repeat any of the 13,000 icons around the label, along a shape you choose", onclick: () => pickIcon((icon) => done("icon", { icon, path: "rectangle" })) }, "★ Make a border from any icon…");
   const close = dialog("Choose a border", () => [h("div", { class: "pickbar" }, search, own), bar, groups, count, grid, dlgActions(h("button", {}, "Cancel"))], "wide");
   load().catch(fail);
   search.focus();

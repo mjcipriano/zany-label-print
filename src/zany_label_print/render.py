@@ -57,7 +57,7 @@ text     {"type":"text","text":"Hello\\nWorld","x":2,"y":2,"w":46,"h":26,
           "line_spacing":1.0,"padding":0,"invert":false}
           size "auto" picks the largest size that fits the box. invert = white on black.
 icon     {"type":"icon","name":"mdi:fridge", box}
-          12,000+ icons in five sets; ids look like "set:name". Sets: label (a pack drawn for
+          13,000+ icons in five sets; ids look like "set:name". Sets: label (a pack drawn for
           labels: shipping, pantry, allergens, laundry, cables, garden...), mdi, material, fa, ph.
           Always find ids with icon search; a bare name means the material set.
 image    {"type":"image","src": file path | "data:image/png;base64,...", box,

@@ -1,11 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <g fill="#000">
-    <path d="M32 32Q17 21 32 3Q47 21 32 32M32 32Q43 17 61 32Q43 47 32 32M32 32Q47 43 32 61Q17 43 32 32M32 32Q21 47 3 32Q21 17 32 32"/>
-    <path transform="rotate(45 32 32)" d="M32 32Q17 21 32 3Q47 21 32 32M32 32Q43 17 61 32Q43 47 32 32M32 32Q47 43 32 61Q17 43 32 32M32 32Q21 47 3 32Q21 17 32 32"/>
+    <path id="outer" d="M32 4C29 7 25 6 25 12Q25 21 32 26Q39 21 39 12C39 6 35 7 32 4Z"/>
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#outer" transform="rotate(45 32 32)"/>
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#outer" transform="rotate(90 32 32)"/>
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#outer" transform="rotate(135 32 32)"/>
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#outer" transform="rotate(180 32 32)"/>
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#outer" transform="rotate(225 32 32)"/>
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#outer" transform="rotate(270 32 32)"/>
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#outer" transform="rotate(315 32 32)"/>
+    <g transform="rotate(22.5 32 32)">
+      <g id="inner">
+        <path d="M32 11C29 15 25 14 25 20Q25 25 32 29Q39 25 39 20C39 14 35 15 32 11Z"/>
+        <path fill="#fff" d="M32 15C24 20 32 23 32 23C32 23 40 20 32 15Z"/>
+      </g>
+      <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#inner" transform="rotate(60 32 32)"/>
+      <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#inner" transform="rotate(120 32 32)"/>
+      <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#inner" transform="rotate(180 32 32)"/>
+      <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#inner" transform="rotate(240 32 32)"/>
+      <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#inner" transform="rotate(300 32 32)"/>
+    </g>
+    <circle fill="#fff" cx="32" cy="32" r="7"/>
+    <path id="bud" d="M32 32Q27 29 32 26Q37 29 32 32Z"/>
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#bud" transform="rotate(120 32 32)"/>
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#bud" transform="rotate(240 32 32)"/>
   </g>
-  <g transform="rotate(22.5 32 32)">
-    <path fill="#fff" d="M32 32Q20 22 32 11Q44 22 32 32M32 32Q42 20 53 32Q42 44 32 32M32 32Q44 42 32 53Q20 42 32 32M32 32Q22 44 11 32Q22 20 32 32"/>
-    <path fill="#fff" transform="rotate(45 32 32)" d="M32 32Q20 22 32 11Q44 22 32 32M32 32Q42 20 53 32Q42 44 32 32M32 32Q44 42 32 53Q20 42 32 32M32 32Q22 44 11 32Q22 20 32 32"/>
-  </g>
-  <path fill="#000" d="M32 32Q22 28 32 19Q42 28 32 32M32 32Q36 22 45 32Q36 42 32 32M32 32Q42 36 32 45Q22 36 32 32M32 32Q28 42 19 32Q28 22 32 32"/>
 </svg>

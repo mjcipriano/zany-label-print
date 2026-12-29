@@ -1,5 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <path fill="#000" d="M4 9Q13 13 15 22Q20 26 21 34Q26 38 27 45Q33 51 30 60Q23 57 20 51Q14 47 13 40Q8 36 8 29Q3 24 4 9Z
-    M34 3Q40 11 38 19Q41 25 38 33Q40 40 37 46Q38 55 32 61Q27 55 28 47Q25 40 28 33Q25 25 28 19Q27 11 34 3Z
-    M61 11Q61 24 56 30Q56 37 51 41Q50 48 44 52Q41 58 34 60Q32 53 38 46Q39 39 44 35Q45 27 50 23Q52 15 61 11Z"/>
+  <g transform="translate(29 31) rotate(-45)" fill="#000">
+    <path id="pod" d="M-25 5Q-23 2-20-2Q-16-8-10-4Q-5-10 0-5Q6-10 11-4Q17-7 21-1L26-1V3L20 3Q-1-2-18 4L-25 5Z"/>
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#pod" y="-12"/>
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#pod" y="12"/>
+  </g>
 </svg>

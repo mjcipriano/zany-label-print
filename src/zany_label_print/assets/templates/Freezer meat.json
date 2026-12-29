@@ -1,0 +1,81 @@
+{
+ "label": {
+  "width_mm": 50,
+  "height_mm": 30,
+  "rotate": 0
+ },
+ "elements": [
+  {
+   "type": "border",
+   "style": "left_section",
+   "margin": 1.5,
+   "line_width": 0.5
+  },
+  {
+   "type": "icon",
+   "name": "label:frozen_snowflake",
+   "x": 3.5,
+   "y": 5,
+   "w": 10,
+   "h": 10
+  },
+  {
+   "type": "icon",
+   "name": "label:chicken_breast",
+   "x": 3.5,
+   "y": 16,
+   "w": 10,
+   "h": 10
+  },
+  {
+   "type": "text",
+   "text": "Chicken breast",
+   "x": 18.5,
+   "y": 3.5,
+   "w": 28.5,
+   "h": 7,
+   "size": "auto",
+   "align": "left",
+   "valign": "middle",
+   "wrap": false,
+   "bold": true
+  },
+  {
+   "type": "text",
+   "text": "2 pieces · 400 g",
+   "x": 18.5,
+   "y": 10.5,
+   "w": 28.5,
+   "h": 5,
+   "size": "auto",
+   "align": "left",
+   "valign": "middle",
+   "wrap": false
+  },
+  {
+   "type": "text",
+   "text": "Frozen {{date:DD MMM YYYY}}",
+   "x": 18.5,
+   "y": 16,
+   "w": 28.5,
+   "h": 5,
+   "size": "auto",
+   "align": "left",
+   "valign": "middle",
+   "wrap": false
+  },
+  {
+   "type": "text",
+   "text": "Use by {{date+6m:MMM YYYY}}",
+   "x": 18.5,
+   "y": 21,
+   "w": 28.5,
+   "h": 5.5,
+   "size": "auto",
+   "align": "left",
+   "valign": "middle",
+   "wrap": false,
+   "bold": true
+  }
+ ]
+}

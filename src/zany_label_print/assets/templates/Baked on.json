@@ -1,0 +1,60 @@
+{
+ "label": {
+  "width_mm": 50,
+  "height_mm": 30,
+  "rotate": 0
+ },
+ "elements": [
+  {
+   "type": "border",
+   "style": "double_rounded",
+   "margin": 1.5,
+   "line_width": 0.5
+  },
+  {
+   "type": "icon",
+   "name": "label:croissant",
+   "x": 6,
+   "y": 8.5,
+   "w": 13,
+   "h": 13
+  },
+  {
+   "type": "text",
+   "text": "Banana bread",
+   "x": 20,
+   "y": 6,
+   "w": 24,
+   "h": 7,
+   "size": "auto",
+   "align": "left",
+   "valign": "middle",
+   "wrap": false,
+   "bold": true
+  },
+  {
+   "type": "text",
+   "text": "Baked {{date:dddd DD MMM}}",
+   "x": 20,
+   "y": 13.5,
+   "w": 24,
+   "h": 5,
+   "size": "auto",
+   "align": "left",
+   "valign": "middle",
+   "wrap": false
+  },
+  {
+   "type": "text",
+   "text": "Best within 3 days",
+   "x": 20,
+   "y": 18.5,
+   "w": 24,
+   "h": 5,
+   "size": "auto",
+   "align": "left",
+   "valign": "middle",
+   "wrap": false
+  }
+ ]
+}

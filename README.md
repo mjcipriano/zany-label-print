@@ -5,17 +5,18 @@ agent do either for you. For Niimbot Bluetooth label printers on Windows.
 
 - **Quick label** – type the words, pick a look, print. No design skills needed.
 - **Designer** – drag-and-drop text, pictures, tables, QR codes, barcodes, boxes and lines.
-- **12,800 icons** – searchable by plain words, including 460 drawn for labels: household
+- **13,000 icons** – searchable by plain words, including 660 drawn for labels: household
   (shipping, pantry, freezer, allergens, laundry, cables, workshop, kids, signs, holidays),
   science (lab equipment and instruments, biology, molecular, chemistry, therapeutics, lab safety
-  and storage) and 150 plants found by common or scientific name (`basil`, `Ocimum basilicum`).
+  and storage), 200 food and kitchen icons (meat and fish, dairy, bakery, meals, sweets,
+  drinks, sauces, cooking and meal prep) and 150 plants found by common or scientific name (`basil`, `Ocimum basilicum`).
 - **730 borders** – 33 shapes (ovals, tags, tickets, hearts, speech bubbles, shields…) each in 12
   line styles, 200+ layouts that divide the label (headers, panels, columns, grids, checklists,
   tear-off stubs), plus lines, patterns and corner marks.
 - **Any icon as a border** – repeat any of the icons around the label along 47 path shapes.
 - **Smart fields** – today's date, dates in the future (`{{date+3m}}`) and a serial number that keeps counting.
 - **Bulk printing** – paste a list or open a CSV/Excel file; `{{column}}` placeholders fill each label.
-- **41 templates** – freezer and pantry, moving boxes, cables, parts bins, lab samples and reagents, plant markers, Wi-Fi, gift tags and more.
+- **46 templates** – freezer, pantry and meal prep, moving boxes, cables, parts bins, lab samples and reagents, plant markers, Wi-Fi, gift tags and more.
 - **Print history and export** – print an old job again, or save labels as PNG or PDF.
 - **MCP connector** – Claude and other AI agents can design, preview and print through the same engine.
 - **Command line** – for scripts and scheduled jobs.
@@ -205,7 +206,7 @@ The program is written in Python and packaged into the `.exe` files with PyInsta
   ```
 
 - **Build the executables:** run `packaging\build.bat` on Windows; they land in `dist`. Pushing
-  a tag such as `v0.3.0` makes GitHub Actions build them and attach them to a release.
+  a tag such as `v0.3.1` makes GitHub Actions build them and attach them to a release.
 
 ## Credits
 
