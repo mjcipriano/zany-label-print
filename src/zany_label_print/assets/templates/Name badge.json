@@ -1,0 +1,36 @@
+{
+ "label": {
+  "width_mm": 50,
+  "height_mm": 30,
+  "rotate": 0
+ },
+ "elements": [
+  {
+   "type": "border",
+   "style": "thick",
+   "margin": 1.5
+  },
+  {
+   "type": "text",
+   "text": "HELLO  my name is",
+   "x": 2.5,
+   "y": 2.5,
+   "w": 45,
+   "h": 7,
+   "size": "auto",
+   "bold": true,
+   "invert": true,
+   "padding": 1
+  },
+  {
+   "type": "text",
+   "text": "{{name}}",
+   "x": 4,
+   "y": 10.5,
+   "w": 42,
+   "h": 16,
+   "size": "auto",
+   "bold": true
+  }
+ ]
+}

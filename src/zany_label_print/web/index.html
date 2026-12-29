@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zany Label Print</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c3aed'/%3E%3Ctext x='16' y='23' font-size='20' font-weight='700' font-family='sans-serif' text-anchor='middle' fill='white'%3EZ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">Z</span> Zany Label Print</div>
+  <input id="designName" class="name" placeholder="Untitled label" aria-label="Design name">
+  <button id="btnNew">New</button>
+  <button id="btnOpen">Open…</button>
+  <button id="btnSave">Save</button>
+  <span class="spacer"></span>
+  <button id="btnUndo" title="Undo (Ctrl+Z)">↶</button>
+  <button id="btnRedo" title="Redo (Ctrl+Y)">↷</button>
+  <button id="btnPrinter" class="printer-pill"><span class="dot"></span><span id="printerLabel">No printer chosen</span></button>
+</header>
+
+<main>
+  <aside class="tools">
+    <h3>Add</h3>
+    <button data-add="text"><b>T</b> Text</button>
+    <button data-add="image">🖼 Picture</button>
+    <button data-add="icon">★ Icon</button>
+    <button data-add="qr">▦ QR code</button>
+    <button data-add="barcode">▮▯▮ Barcode</button>
+    <button data-add="rect">▭ Box</button>
+    <button data-add="ellipse">◯ Circle</button>
+    <button data-add="line">— Line</button>
+    <button data-add="border">▢ Border</button>
+    <input type="file" id="imageFile" accept="image/*" hidden>
+    <h3>Layers</h3>
+    <ul id="layers"></ul>
+  </aside>
+
+  <section class="work">
+    <div class="sizebar">
+      <label>Label
+        <select id="sizeSelect"></select>
+      </label>
+      <label>W <input type="number" id="labelW" min="4" max="400" step="1"> mm</label>
+      <label>H <input type="number" id="labelH" min="4" max="400" step="1"> mm</label>
+      <label title="For rolls where the label comes out of the printer sideways"><input type="checkbox" id="labelRotate"> Feeds sideways</label>
+      <span class="spacer"></span>
+      <label>Zoom <input type="range" id="zoom" min="4" max="24" value="12"></label>
+    </div>
+    <div class="stage-wrap">
+      <div id="stage">
+        <img id="preview" alt="Label preview" draggable="false">
+        <div id="overlays"></div>
+      </div>
+    </div>
+    <div id="warnings"></div>
+
+    <div class="card printbar">
+      <label>Copies <input type="number" id="copies" min="1" max="500" value="1"></label>
+      <label>Darkness <input type="range" id="density" min="1" max="5" value="3"><span id="densityVal">3</span></label>
+      <span class="spacer"></span>
+      <span id="jobStatus"></span>
+      <button id="btnCancel" hidden>Stop</button>
+      <button id="btnPrint" class="primary">Print label</button>
+    </div>
+
+    <div class="card bulk">
+      <div class="bulk-head">
+        <h3>Print many labels from a list</h3>
+        <span class="hint">Write <code>{{column name}}</code> in a text, QR code or barcode, then add your list here.</span>
+      </div>
+      <div class="bulk-tools">
+        <button id="btnPaste">Paste a list…</button>
+        <button id="btnFile">Open CSV / Excel…</button>
+        <button id="btnSeq">Number sequence…</button>
+        <button id="btnBulkClear" hidden>Remove list</button>
+        <input type="file" id="bulkFile" accept=".csv,.tsv,.txt,.xlsx" hidden>
+      </div>
+      <div id="bulkBody" hidden>
+        <div class="bulk-nav">
+          <button id="rowPrev">◀</button>
+          <span id="rowInfo"></span>
+          <button id="rowNext">▶</button>
+          <label>Copies from column
+            <select id="copiesColumn"><option value="">(same for all)</option></select>
+          </label>
+          <span class="spacer"></span>
+          <button id="btnPrintAll" class="primary">Print all</button>
+        </div>
+        <div class="table-wrap"><table id="bulkTable"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="props">
+    <h3 id="propsTitle">Nothing selected</h3>
+    <div id="props"><p class="hint">Click something on the label, or add an element from the left.</p></div>
+  </aside>
+</main>
+
+<dialog id="dlg"><form method="dialog"><div id="dlgBody"></div></form></dialog>
+<div id="toast"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

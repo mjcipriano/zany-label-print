@@ -1,0 +1,35 @@
+{
+ "label": {
+  "width_mm": 50,
+  "height_mm": 30,
+  "rotate": 0
+ },
+ "elements": [
+  {
+   "type": "border",
+   "style": "plain",
+   "margin": 1.5,
+   "line_width": 0.4
+  },
+  {
+   "type": "text",
+   "text": "PROPERTY OF {{owner}}",
+   "x": 3,
+   "y": 2.5,
+   "w": 44,
+   "h": 5.5,
+   "size": "auto",
+   "bold": true
+  },
+  {
+   "type": "barcode",
+   "data": "{{asset_id}}",
+   "symbology": "code128",
+   "x": 3.5,
+   "y": 9,
+   "w": 43,
+   "h": 17.5,
+   "show_text": true
+  }
+ ]
+}

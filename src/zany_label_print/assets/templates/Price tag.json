@@ -1,0 +1,39 @@
+{
+ "label": {
+  "width_mm": 50,
+  "height_mm": 30,
+  "rotate": 0
+ },
+ "elements": [
+  {
+   "type": "text",
+   "text": "{{item}}",
+   "x": 2,
+   "y": 2,
+   "w": 46,
+   "h": 6,
+   "size": "auto",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "text": "{{price}}",
+   "x": 2,
+   "y": 8,
+   "w": 46,
+   "h": 10,
+   "size": "auto",
+   "bold": true
+  },
+  {
+   "type": "barcode",
+   "data": "{{sku}}",
+   "symbology": "code128",
+   "x": 3,
+   "y": 18.5,
+   "w": 44,
+   "h": 10,
+   "show_text": true
+  }
+ ]
+}
