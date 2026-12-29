@@ -1,0 +1,58 @@
+{
+ "label": {
+  "width_mm": 50,
+  "height_mm": 30,
+  "rotate": 0
+ },
+ "elements": [
+  {
+   "type": "border",
+   "style": "heavy_rounded",
+   "margin": 1,
+   "line_width": 0.5
+  },
+  {
+   "type": "icon",
+   "name": "material:warning",
+   "x": 4,
+   "y": 6.5,
+   "w": 12,
+   "h": 12
+  },
+  {
+   "type": "text",
+   "text": "CONTAINS",
+   "x": 18,
+   "y": 4.5,
+   "w": 28,
+   "h": 6,
+   "size": "auto",
+   "align": "left",
+   "valign": "middle",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "text": "Milk, eggs, wheat",
+   "x": 18,
+   "y": 11,
+   "w": 28,
+   "h": 7,
+   "size": "auto",
+   "align": "left",
+   "valign": "middle",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "text": "May contain nuts",
+   "x": 18,
+   "y": 19,
+   "w": 28,
+   "h": 5,
+   "size": "auto",
+   "align": "left",
+   "valign": "middle"
+  }
+ ]
+}

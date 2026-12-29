@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <g transform="translate(35 28) rotate(46)">
+    <path fill="#000" d="M-16 -17Q-16 -20 -12 -20H12Q16 -20 16 -17L12 6H-12Z"/>
+    <path fill="#fff" d="M-10 -14H-5L-4 0H-8Z"/>
+    <path fill="#000" d="M-13 9H13V16Q13 22 5 22H-5Q-13 22 -13 16Z"/>
+    <g fill="#fff">
+      <circle cx="-8" cy="15" r="2"/><circle cx="0" cy="16" r="2"/><circle cx="8" cy="15" r="2"/>
+    </g>
+  </g>
+  <g fill="#000">
+    <circle cx="7" cy="43" r="2.5"/><circle cx="16" cy="52" r="2.5"/><circle cx="7" cy="55" r="2.5"/><circle cx="24" cy="57" r="2.5"/>
+  </g>
+</svg>

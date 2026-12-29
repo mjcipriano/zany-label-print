@@ -1,0 +1,38 @@
+{
+ "label": {
+  "width_mm": 50,
+  "height_mm": 30,
+  "rotate": 0
+ },
+ "elements": [
+  {
+   "type": "border",
+   "style": "oval_double",
+   "margin": 1,
+   "line_width": 0.5
+  },
+  {
+   "type": "text",
+   "text": "FLOUR",
+   "x": 9,
+   "y": 8,
+   "w": 32,
+   "h": 9,
+   "size": "auto",
+   "align": "center",
+   "valign": "middle",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "text": "plain · 1 kg",
+   "x": 11,
+   "y": 17.5,
+   "w": 28,
+   "h": 4.5,
+   "size": "auto",
+   "align": "center",
+   "valign": "middle"
+  }
+ ]
+}

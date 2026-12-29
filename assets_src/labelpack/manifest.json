@@ -1,0 +1,2761 @@
+[
+ {
+  "name": "fragile_glass",
+  "category": "Shipping & handling",
+  "tags": [
+   "fragile",
+   "glass",
+   "breakable",
+   "handle",
+   "care",
+   "shipping",
+   "moving",
+   "wine",
+   "delicate"
+  ]
+ },
+ {
+  "name": "this_side_up",
+  "category": "Shipping & handling",
+  "tags": [
+   "up",
+   "arrows",
+   "upright",
+   "orientation",
+   "top",
+   "shipping",
+   "moving",
+   "box",
+   "direction"
+  ]
+ },
+ {
+  "name": "keep_dry",
+  "category": "Shipping & handling",
+  "tags": [
+   "dry",
+   "umbrella",
+   "rain",
+   "water",
+   "moisture",
+   "wet",
+   "shipping",
+   "protect"
+  ]
+ },
+ {
+  "name": "handle_with_care",
+  "category": "Shipping & handling",
+  "tags": [
+   "care",
+   "hands",
+   "gentle",
+   "careful",
+   "fragile",
+   "shipping",
+   "delicate",
+   "handle"
+  ]
+ },
+ {
+  "name": "do_not_stack",
+  "category": "Shipping & handling",
+  "tags": [
+   "stack",
+   "stacking",
+   "no",
+   "top",
+   "load",
+   "pile",
+   "shipping",
+   "boxes",
+   "forbidden"
+  ]
+ },
+ {
+  "name": "heavy_load",
+  "category": "Shipping & handling",
+  "tags": [
+   "heavy",
+   "weight",
+   "kg",
+   "load",
+   "lift",
+   "caution",
+   "shipping",
+   "kettlebell"
+  ]
+ },
+ {
+  "name": "keep_frozen",
+  "category": "Shipping & handling",
+  "tags": [
+   "frozen",
+   "cold",
+   "freezer",
+   "snowflake",
+   "ice",
+   "chilled",
+   "shipping",
+   "temperature"
+  ]
+ },
+ {
+  "name": "temperature_sensitive",
+  "category": "Shipping & handling",
+  "tags": [
+   "temperature",
+   "thermometer",
+   "heat",
+   "cold",
+   "sensitive",
+   "climate",
+   "shipping",
+   "range"
+  ]
+ },
+ {
+  "name": "do_not_crush",
+  "category": "Shipping & handling",
+  "tags": [
+   "crush",
+   "squash",
+   "press",
+   "fragile",
+   "no",
+   "heavy",
+   "shipping",
+   "box"
+  ]
+ },
+ {
+  "name": "open_this_end",
+  "category": "Shipping & handling",
+  "tags": [
+   "open",
+   "end",
+   "top",
+   "flaps",
+   "arrow",
+   "unpack",
+   "box",
+   "shipping"
+  ]
+ },
+ {
+  "name": "pallet",
+  "category": "Shipping & handling",
+  "tags": [
+   "pallet",
+   "skid",
+   "freight",
+   "warehouse",
+   "boxes",
+   "shipping",
+   "forklift",
+   "cargo"
+  ]
+ },
+ {
+  "name": "parcel_box",
+  "category": "Shipping & handling",
+  "tags": [
+   "parcel",
+   "box",
+   "package",
+   "carton",
+   "cardboard",
+   "shipping",
+   "delivery",
+   "mail"
+  ]
+ },
+ {
+  "name": "packing_tape",
+  "category": "Shipping & handling",
+  "tags": [
+   "tape",
+   "packing",
+   "dispenser",
+   "seal",
+   "roll",
+   "adhesive",
+   "shipping",
+   "moving"
+  ]
+ },
+ {
+  "name": "return_parcel",
+  "category": "Shipping & handling",
+  "tags": [
+   "return",
+   "send",
+   "back",
+   "refund",
+   "parcel",
+   "box",
+   "arrow",
+   "shipping"
+  ]
+ },
+ {
+  "name": "two_person_lift",
+  "category": "Shipping & handling",
+  "tags": [
+   "two",
+   "people",
+   "lift",
+   "team",
+   "heavy",
+   "carry",
+   "person",
+   "bulky",
+   "shipping"
+  ]
+ },
+ {
+  "name": "room_kitchen",
+  "category": "Moving & rooms",
+  "tags": [
+   "kitchen",
+   "cooking",
+   "pot",
+   "pans",
+   "cookware",
+   "moving",
+   "room",
+   "utensils"
+  ]
+ },
+ {
+  "name": "room_bedroom",
+  "category": "Moving & rooms",
+  "tags": [
+   "bedroom",
+   "bed",
+   "sleep",
+   "bedding",
+   "pillow",
+   "moving",
+   "room",
+   "master"
+  ]
+ },
+ {
+  "name": "room_bathroom",
+  "category": "Moving & rooms",
+  "tags": [
+   "bathroom",
+   "bath",
+   "tub",
+   "shower",
+   "toiletries",
+   "moving",
+   "room",
+   "wash"
+  ]
+ },
+ {
+  "name": "room_living",
+  "category": "Moving & rooms",
+  "tags": [
+   "living",
+   "room",
+   "lounge",
+   "sofa",
+   "couch",
+   "sitting",
+   "moving",
+   "family"
+  ]
+ },
+ {
+  "name": "room_garage",
+  "category": "Moving & rooms",
+  "tags": [
+   "garage",
+   "car",
+   "vehicle",
+   "parking",
+   "storage",
+   "moving",
+   "room",
+   "auto"
+  ]
+ },
+ {
+  "name": "room_office",
+  "category": "Moving & rooms",
+  "tags": [
+   "office",
+   "desk",
+   "computer",
+   "study",
+   "work",
+   "monitor",
+   "moving",
+   "room"
+  ]
+ },
+ {
+  "name": "room_kids",
+  "category": "Moving & rooms",
+  "tags": [
+   "kids",
+   "children",
+   "toys",
+   "playroom",
+   "nursery",
+   "moving",
+   "room",
+   "child"
+  ]
+ },
+ {
+  "name": "room_basement",
+  "category": "Moving & rooms",
+  "tags": [
+   "basement",
+   "cellar",
+   "downstairs",
+   "stairs",
+   "storage",
+   "moving",
+   "room",
+   "down"
+  ]
+ },
+ {
+  "name": "room_attic",
+  "category": "Moving & rooms",
+  "tags": [
+   "attic",
+   "loft",
+   "roof",
+   "upstairs",
+   "storage",
+   "moving",
+   "room",
+   "up"
+  ]
+ },
+ {
+  "name": "room_dining",
+  "category": "Moving & rooms",
+  "tags": [
+   "dining",
+   "table",
+   "chairs",
+   "eat",
+   "dinner",
+   "moving",
+   "room",
+   "furniture"
+  ]
+ },
+ {
+  "name": "room_laundry",
+  "category": "Moving & rooms",
+  "tags": [
+   "laundry",
+   "washing",
+   "machine",
+   "washer",
+   "utility",
+   "moving",
+   "room",
+   "clothes"
+  ]
+ },
+ {
+  "name": "garden_shed",
+  "category": "Moving & rooms",
+  "tags": [
+   "shed",
+   "garden",
+   "outdoor",
+   "hut",
+   "storage",
+   "tools",
+   "outbuilding",
+   "yard"
+  ]
+ },
+ {
+  "name": "box_books",
+  "category": "Moving & rooms",
+  "tags": [
+   "books",
+   "box",
+   "library",
+   "reading",
+   "novels",
+   "moving",
+   "packing",
+   "heavy"
+  ]
+ },
+ {
+  "name": "box_dishes",
+  "category": "Moving & rooms",
+  "tags": [
+   "dishes",
+   "plates",
+   "cups",
+   "crockery",
+   "kitchenware",
+   "box",
+   "moving",
+   "fragile"
+  ]
+ },
+ {
+  "name": "box_clothes",
+  "category": "Moving & rooms",
+  "tags": [
+   "clothes",
+   "clothing",
+   "shirt",
+   "wardrobe",
+   "apparel",
+   "box",
+   "moving",
+   "garments"
+  ]
+ },
+ {
+  "name": "flour_bag",
+  "category": "Pantry & spices",
+  "tags": [
+   "flour",
+   "bag",
+   "baking",
+   "wheat",
+   "sack",
+   "pantry",
+   "bread",
+   "dough"
+  ]
+ },
+ {
+  "name": "sugar_bag",
+  "category": "Pantry & spices",
+  "tags": [
+   "sugar",
+   "bag",
+   "sweet",
+   "cubes",
+   "baking",
+   "sack",
+   "pantry",
+   "sweetener"
+  ]
+ },
+ {
+  "name": "rice_bowl",
+  "category": "Pantry & spices",
+  "tags": [
+   "rice",
+   "bowl",
+   "grain",
+   "chopsticks",
+   "pantry",
+   "basmati",
+   "jasmine",
+   "staple"
+  ]
+ },
+ {
+  "name": "pasta",
+  "category": "Pantry & spices",
+  "tags": [
+   "pasta",
+   "spaghetti",
+   "noodles",
+   "macaroni",
+   "penne",
+   "pantry",
+   "italian"
+  ]
+ },
+ {
+  "name": "cereal_box",
+  "category": "Pantry & spices",
+  "tags": [
+   "cereal",
+   "breakfast",
+   "box",
+   "oats",
+   "muesli",
+   "granola",
+   "cornflakes",
+   "pantry"
+  ]
+ },
+ {
+  "name": "coffee_beans",
+  "category": "Pantry & spices",
+  "tags": [
+   "coffee",
+   "beans",
+   "espresso",
+   "roast",
+   "ground",
+   "caffeine",
+   "pantry"
+  ]
+ },
+ {
+  "name": "tea_cup",
+  "category": "Pantry & spices",
+  "tags": [
+   "tea",
+   "cup",
+   "teabag",
+   "herbal",
+   "brew",
+   "drink",
+   "pantry",
+   "mug"
+  ]
+ },
+ {
+  "name": "salt_shaker",
+  "category": "Pantry & spices",
+  "tags": [
+   "salt",
+   "shaker",
+   "seasoning",
+   "sodium",
+   "sea",
+   "grains",
+   "pantry"
+  ]
+ },
+ {
+  "name": "pepper_mill",
+  "category": "Pantry & spices",
+  "tags": [
+   "pepper",
+   "mill",
+   "grinder",
+   "peppercorn",
+   "seasoning",
+   "black",
+   "pantry"
+  ]
+ },
+ {
+  "name": "spice_jar",
+  "category": "Pantry & spices",
+  "tags": [
+   "spice",
+   "jar",
+   "herbs",
+   "seasoning",
+   "cumin",
+   "paprika",
+   "pantry",
+   "rack"
+  ]
+ },
+ {
+  "name": "oil_bottle",
+  "category": "Pantry & spices",
+  "tags": [
+   "oil",
+   "bottle",
+   "olive",
+   "vegetable",
+   "cooking",
+   "vinegar",
+   "pantry"
+  ]
+ },
+ {
+  "name": "honey_jar",
+  "category": "Pantry & spices",
+  "tags": [
+   "honey",
+   "jar",
+   "syrup",
+   "sweet",
+   "dipper",
+   "jam",
+   "preserve",
+   "pantry"
+  ]
+ },
+ {
+  "name": "dried_beans",
+  "category": "Pantry & spices",
+  "tags": [
+   "beans",
+   "dried",
+   "kidney",
+   "lentils",
+   "legumes",
+   "pulses",
+   "pantry"
+  ]
+ },
+ {
+  "name": "mixed_nuts",
+  "category": "Pantry & spices",
+  "tags": [
+   "nuts",
+   "mixed",
+   "almond",
+   "walnut",
+   "hazelnut",
+   "snack",
+   "pantry"
+  ]
+ },
+ {
+  "name": "baking_powder",
+  "category": "Pantry & spices",
+  "tags": [
+   "baking",
+   "powder",
+   "soda",
+   "tin",
+   "raising",
+   "yeast",
+   "cake",
+   "pantry"
+  ]
+ },
+ {
+  "name": "use_by_date",
+  "category": "Fridge & freezer",
+  "tags": [
+   "use",
+   "by",
+   "date",
+   "expiry",
+   "expires",
+   "best",
+   "before",
+   "calendar",
+   "fridge"
+  ]
+ },
+ {
+  "name": "date_opened",
+  "category": "Fridge & freezer",
+  "tags": [
+   "opened",
+   "date",
+   "open",
+   "calendar",
+   "when",
+   "started",
+   "fridge",
+   "jar"
+  ]
+ },
+ {
+  "name": "cooked_food",
+  "category": "Fridge & freezer",
+  "tags": [
+   "cooked",
+   "food",
+   "meal",
+   "ready",
+   "dinner",
+   "plate",
+   "hot",
+   "fridge"
+  ]
+ },
+ {
+  "name": "raw_meat",
+  "category": "Fridge & freezer",
+  "tags": [
+   "raw",
+   "meat",
+   "ham",
+   "pork",
+   "beef",
+   "uncooked",
+   "butcher",
+   "fridge",
+   "freezer"
+  ]
+ },
+ {
+  "name": "chicken_leg",
+  "category": "Fridge & freezer",
+  "tags": [
+   "chicken",
+   "leg",
+   "drumstick",
+   "poultry",
+   "turkey",
+   "meat",
+   "fridge",
+   "freezer"
+  ]
+ },
+ {
+  "name": "whole_fish",
+  "category": "Fridge & freezer",
+  "tags": [
+   "fish",
+   "whole",
+   "seafood",
+   "salmon",
+   "trout",
+   "fillet",
+   "fridge",
+   "freezer"
+  ]
+ },
+ {
+  "name": "steak",
+  "category": "Fridge & freezer",
+  "tags": [
+   "steak",
+   "beef",
+   "meat",
+   "sirloin",
+   "cut",
+   "red",
+   "fridge",
+   "freezer"
+  ]
+ },
+ {
+  "name": "vegetables",
+  "category": "Fridge & freezer",
+  "tags": [
+   "vegetables",
+   "veg",
+   "carrot",
+   "broccoli",
+   "greens",
+   "produce",
+   "fridge",
+   "freezer"
+  ]
+ },
+ {
+  "name": "leftovers_box",
+  "category": "Fridge & freezer",
+  "tags": [
+   "leftovers",
+   "box",
+   "container",
+   "tupperware",
+   "meal",
+   "prep",
+   "storage",
+   "fridge"
+  ]
+ },
+ {
+  "name": "soup_pot",
+  "category": "Fridge & freezer",
+  "tags": [
+   "soup",
+   "pot",
+   "stew",
+   "stock",
+   "broth",
+   "ladle",
+   "batch",
+   "fridge",
+   "freezer"
+  ]
+ },
+ {
+  "name": "bread_loaf",
+  "category": "Fridge & freezer",
+  "tags": [
+   "bread",
+   "loaf",
+   "bakery",
+   "sourdough",
+   "toast",
+   "baked",
+   "freezer"
+  ]
+ },
+ {
+  "name": "ice_cream",
+  "category": "Fridge & freezer",
+  "tags": [
+   "ice",
+   "cream",
+   "cone",
+   "dessert",
+   "gelato",
+   "sweet",
+   "frozen",
+   "freezer"
+  ]
+ },
+ {
+  "name": "frozen_snowflake",
+  "category": "Fridge & freezer",
+  "tags": [
+   "frozen",
+   "snowflake",
+   "freezer",
+   "ice",
+   "cold",
+   "freeze",
+   "winter"
+  ]
+ },
+ {
+  "name": "defrost_drop",
+  "category": "Fridge & freezer",
+  "tags": [
+   "defrost",
+   "thaw",
+   "melt",
+   "drop",
+   "snowflake",
+   "thawed",
+   "freezer"
+  ]
+ },
+ {
+  "name": "baby_food",
+  "category": "Fridge & freezer",
+  "tags": [
+   "baby",
+   "food",
+   "bottle",
+   "milk",
+   "formula",
+   "puree",
+   "infant",
+   "fridge"
+  ]
+ },
+ {
+  "name": "gluten_wheat",
+  "category": "Allergens & diet",
+  "tags": [
+   "gluten",
+   "wheat",
+   "cereal",
+   "grain",
+   "allergen",
+   "contains",
+   "barley",
+   "rye"
+  ]
+ },
+ {
+  "name": "milk_dairy",
+  "category": "Allergens & diet",
+  "tags": [
+   "milk",
+   "dairy",
+   "lactose",
+   "allergen",
+   "contains",
+   "cream",
+   "bottle"
+  ]
+ },
+ {
+  "name": "egg",
+  "category": "Allergens & diet",
+  "tags": [
+   "egg",
+   "eggs",
+   "allergen",
+   "contains",
+   "cracked",
+   "breakfast"
+  ]
+ },
+ {
+  "name": "peanut",
+  "category": "Allergens & diet",
+  "tags": [
+   "peanut",
+   "peanuts",
+   "groundnut",
+   "allergen",
+   "contains",
+   "nut"
+  ]
+ },
+ {
+  "name": "tree_nut",
+  "category": "Allergens & diet",
+  "tags": [
+   "tree",
+   "nut",
+   "nuts",
+   "hazelnut",
+   "walnut",
+   "almond",
+   "allergen",
+   "contains"
+  ]
+ },
+ {
+  "name": "soy_bean",
+  "category": "Allergens & diet",
+  "tags": [
+   "soy",
+   "soya",
+   "bean",
+   "pod",
+   "edamame",
+   "allergen",
+   "contains"
+  ]
+ },
+ {
+  "name": "fish_allergen",
+  "category": "Allergens & diet",
+  "tags": [
+   "fish",
+   "allergen",
+   "contains",
+   "seafood"
+  ]
+ },
+ {
+  "name": "shellfish",
+  "category": "Allergens & diet",
+  "tags": [
+   "shellfish",
+   "shrimp",
+   "prawn",
+   "crab",
+   "crustacean",
+   "allergen",
+   "contains",
+   "seafood"
+  ]
+ },
+ {
+  "name": "sesame",
+  "category": "Allergens & diet",
+  "tags": [
+   "sesame",
+   "seeds",
+   "bun",
+   "allergen",
+   "contains",
+   "tahini"
+  ]
+ },
+ {
+  "name": "vegan_leaf",
+  "category": "Allergens & diet",
+  "tags": [
+   "vegan",
+   "plant",
+   "based",
+   "leaf",
+   "diet",
+   "v",
+   "animal",
+   "free"
+  ]
+ },
+ {
+  "name": "vegetarian",
+  "category": "Allergens & diet",
+  "tags": [
+   "vegetarian",
+   "veggie",
+   "meat",
+   "free",
+   "diet",
+   "plant",
+   "leaf"
+  ]
+ },
+ {
+  "name": "gluten_free",
+  "category": "Allergens & diet",
+  "tags": [
+   "gluten",
+   "free",
+   "no",
+   "wheat",
+   "coeliac",
+   "celiac",
+   "diet",
+   "gf"
+  ]
+ },
+ {
+  "name": "dairy_free",
+  "category": "Allergens & diet",
+  "tags": [
+   "dairy",
+   "free",
+   "no",
+   "milk",
+   "lactose",
+   "diet",
+   "df"
+  ]
+ },
+ {
+  "name": "sugar_free",
+  "category": "Allergens & diet",
+  "tags": [
+   "sugar",
+   "free",
+   "no",
+   "sugar",
+   "diabetic",
+   "unsweetened",
+   "diet"
+  ]
+ },
+ {
+  "name": "spicy_chili",
+  "category": "Allergens & diet",
+  "tags": [
+   "spicy",
+   "chili",
+   "chilli",
+   "hot",
+   "pepper",
+   "heat",
+   "diet"
+  ]
+ },
+ {
+  "name": "wash_30",
+  "category": "Laundry care",
+  "tags": [
+   "wash",
+   "30",
+   "degrees",
+   "cold",
+   "machine",
+   "tub",
+   "laundry",
+   "care"
+  ]
+ },
+ {
+  "name": "wash_40",
+  "category": "Laundry care",
+  "tags": [
+   "wash",
+   "40",
+   "degrees",
+   "warm",
+   "machine",
+   "tub",
+   "laundry",
+   "care"
+  ]
+ },
+ {
+  "name": "wash_60",
+  "category": "Laundry care",
+  "tags": [
+   "wash",
+   "60",
+   "degrees",
+   "hot",
+   "machine",
+   "tub",
+   "laundry",
+   "care"
+  ]
+ },
+ {
+  "name": "hand_wash",
+  "category": "Laundry care",
+  "tags": [
+   "hand",
+   "wash",
+   "delicate",
+   "gentle",
+   "tub",
+   "laundry",
+   "care"
+  ]
+ },
+ {
+  "name": "do_not_wash",
+  "category": "Laundry care",
+  "tags": [
+   "do",
+   "not",
+   "wash",
+   "no",
+   "washing",
+   "dry",
+   "only",
+   "laundry",
+   "care"
+  ]
+ },
+ {
+  "name": "bleach_ok",
+  "category": "Laundry care",
+  "tags": [
+   "bleach",
+   "allowed",
+   "triangle",
+   "whitening",
+   "laundry",
+   "care"
+  ]
+ },
+ {
+  "name": "no_bleach",
+  "category": "Laundry care",
+  "tags": [
+   "no",
+   "bleach",
+   "do",
+   "not",
+   "triangle",
+   "crossed",
+   "laundry",
+   "care"
+  ]
+ },
+ {
+  "name": "tumble_dry",
+  "category": "Laundry care",
+  "tags": [
+   "tumble",
+   "dry",
+   "dryer",
+   "machine",
+   "square",
+   "circle",
+   "laundry",
+   "care"
+  ]
+ },
+ {
+  "name": "no_tumble_dry",
+  "category": "Laundry care",
+  "tags": [
+   "no",
+   "tumble",
+   "dry",
+   "do",
+   "not",
+   "dryer",
+   "crossed",
+   "laundry",
+   "care"
+  ]
+ },
+ {
+  "name": "iron_low",
+  "category": "Laundry care",
+  "tags": [
+   "iron",
+   "low",
+   "heat",
+   "cool",
+   "one",
+   "dot",
+   "laundry",
+   "care"
+  ]
+ },
+ {
+  "name": "iron_high",
+  "category": "Laundry care",
+  "tags": [
+   "iron",
+   "high",
+   "heat",
+   "hot",
+   "three",
+   "dots",
+   "laundry",
+   "care"
+  ]
+ },
+ {
+  "name": "do_not_iron",
+  "category": "Laundry care",
+  "tags": [
+   "do",
+   "not",
+   "iron",
+   "no",
+   "ironing",
+   "crossed",
+   "laundry",
+   "care"
+  ]
+ },
+ {
+  "name": "dry_clean",
+  "category": "Laundry care",
+  "tags": [
+   "dry",
+   "clean",
+   "professional",
+   "circle",
+   "cleaner",
+   "laundry",
+   "care"
+  ]
+ },
+ {
+  "name": "line_dry",
+  "category": "Laundry care",
+  "tags": [
+   "line",
+   "dry",
+   "hang",
+   "clothesline",
+   "air",
+   "drip",
+   "laundry",
+   "care"
+  ]
+ },
+ {
+  "name": "dry_flat",
+  "category": "Laundry care",
+  "tags": [
+   "dry",
+   "flat",
+   "lay",
+   "knit",
+   "wool",
+   "sweater",
+   "laundry",
+   "care"
+  ]
+ },
+ {
+  "name": "wood_screw",
+  "category": "Workshop & hardware",
+  "tags": [
+   "screw",
+   "wood",
+   "screws",
+   "fastener",
+   "countersunk",
+   "workshop",
+   "hardware"
+  ]
+ },
+ {
+  "name": "hex_bolt",
+  "category": "Workshop & hardware",
+  "tags": [
+   "bolt",
+   "hex",
+   "bolts",
+   "fastener",
+   "machine",
+   "thread",
+   "workshop",
+   "hardware"
+  ]
+ },
+ {
+  "name": "hex_nut",
+  "category": "Workshop & hardware",
+  "tags": [
+   "nut",
+   "hex",
+   "nuts",
+   "fastener",
+   "hexagon",
+   "workshop",
+   "hardware"
+  ]
+ },
+ {
+  "name": "flat_washer",
+  "category": "Workshop & hardware",
+  "tags": [
+   "washer",
+   "flat",
+   "washers",
+   "ring",
+   "spacer",
+   "fastener",
+   "workshop",
+   "hardware"
+  ]
+ },
+ {
+  "name": "nail",
+  "category": "Workshop & hardware",
+  "tags": [
+   "nail",
+   "nails",
+   "brad",
+   "tack",
+   "fastener",
+   "hammer",
+   "workshop",
+   "hardware"
+  ]
+ },
+ {
+  "name": "drill_bit",
+  "category": "Workshop & hardware",
+  "tags": [
+   "drill",
+   "bit",
+   "bits",
+   "twist",
+   "drilling",
+   "hole",
+   "workshop",
+   "tools"
+  ]
+ },
+ {
+  "name": "wrench",
+  "category": "Workshop & hardware",
+  "tags": [
+   "wrench",
+   "spanner",
+   "tool",
+   "tighten",
+   "bolts",
+   "workshop",
+   "tools"
+  ]
+ },
+ {
+  "name": "screwdriver_phillips",
+  "category": "Workshop & hardware",
+  "tags": [
+   "screwdriver",
+   "phillips",
+   "cross",
+   "driver",
+   "bits",
+   "tool",
+   "workshop"
+  ]
+ },
+ {
+  "name": "hex_key",
+  "category": "Workshop & hardware",
+  "tags": [
+   "hex",
+   "key",
+   "allen",
+   "wrench",
+   "l",
+   "key",
+   "tool",
+   "workshop"
+  ]
+ },
+ {
+  "name": "pliers",
+  "category": "Workshop & hardware",
+  "tags": [
+   "pliers",
+   "grip",
+   "cutters",
+   "tool",
+   "pinch",
+   "workshop",
+   "tools"
+  ]
+ },
+ {
+  "name": "sandpaper",
+  "category": "Workshop & hardware",
+  "tags": [
+   "sandpaper",
+   "abrasive",
+   "grit",
+   "sanding",
+   "sheet",
+   "smooth",
+   "workshop"
+  ]
+ },
+ {
+  "name": "glue_bottle",
+  "category": "Workshop & hardware",
+  "tags": [
+   "glue",
+   "adhesive",
+   "bottle",
+   "wood",
+   "pva",
+   "stick",
+   "workshop"
+  ]
+ },
+ {
+  "name": "tape_measure",
+  "category": "Workshop & hardware",
+  "tags": [
+   "tape",
+   "measure",
+   "measuring",
+   "ruler",
+   "length",
+   "tool",
+   "workshop"
+  ]
+ },
+ {
+  "name": "hand_saw",
+  "category": "Workshop & hardware",
+  "tags": [
+   "saw",
+   "hand",
+   "cutting",
+   "wood",
+   "blade",
+   "tool",
+   "workshop"
+  ]
+ },
+ {
+  "name": "wall_anchor",
+  "category": "Workshop & hardware",
+  "tags": [
+   "wall",
+   "anchor",
+   "plug",
+   "rawlplug",
+   "drywall",
+   "fixing",
+   "dowel",
+   "hardware"
+  ]
+ },
+ {
+  "name": "usb_a",
+  "category": "Electronics & cables",
+  "tags": [
+   "usb",
+   "a",
+   "plug",
+   "cable",
+   "connector",
+   "type",
+   "computer",
+   "charging"
+  ]
+ },
+ {
+  "name": "usb_c",
+  "category": "Electronics & cables",
+  "tags": [
+   "usb",
+   "c",
+   "type",
+   "plug",
+   "cable",
+   "connector",
+   "charging",
+   "phone"
+  ]
+ },
+ {
+  "name": "hdmi",
+  "category": "Electronics & cables",
+  "tags": [
+   "hdmi",
+   "video",
+   "cable",
+   "tv",
+   "monitor",
+   "display",
+   "connector"
+  ]
+ },
+ {
+  "name": "ethernet_rj45",
+  "category": "Electronics & cables",
+  "tags": [
+   "ethernet",
+   "rj45",
+   "network",
+   "lan",
+   "cable",
+   "internet",
+   "connector"
+  ]
+ },
+ {
+  "name": "power_plug",
+  "category": "Electronics & cables",
+  "tags": [
+   "power",
+   "plug",
+   "mains",
+   "ac",
+   "cord",
+   "electric",
+   "outlet",
+   "cable"
+  ]
+ },
+ {
+  "name": "audio_jack",
+  "category": "Electronics & cables",
+  "tags": [
+   "audio",
+   "jack",
+   "headphone",
+   "aux",
+   "3.5mm",
+   "sound",
+   "cable"
+  ]
+ },
+ {
+  "name": "battery_aa",
+  "category": "Electronics & cables",
+  "tags": [
+   "battery",
+   "aa",
+   "aaa",
+   "cell",
+   "power",
+   "batteries",
+   "charge"
+  ]
+ },
+ {
+  "name": "phone_charger",
+  "category": "Electronics & cables",
+  "tags": [
+   "phone",
+   "charger",
+   "adapter",
+   "charging",
+   "mobile",
+   "power",
+   "cable"
+  ]
+ },
+ {
+  "name": "wifi_router",
+  "category": "Electronics & cables",
+  "tags": [
+   "wifi",
+   "router",
+   "wireless",
+   "internet",
+   "modem",
+   "network"
+  ]
+ },
+ {
+  "name": "sd_card",
+  "category": "Electronics & cables",
+  "tags": [
+   "sd",
+   "card",
+   "memory",
+   "storage",
+   "camera",
+   "micro",
+   "flash"
+  ]
+ },
+ {
+  "name": "coax_cable",
+  "category": "Electronics & cables",
+  "tags": [
+   "coax",
+   "coaxial",
+   "antenna",
+   "tv",
+   "aerial",
+   "cable",
+   "satellite"
+  ]
+ },
+ {
+  "name": "power_strip",
+  "category": "Electronics & cables",
+  "tags": [
+   "power",
+   "strip",
+   "extension",
+   "sockets",
+   "outlets",
+   "surge",
+   "multi",
+   "plug"
+  ]
+ },
+ {
+  "name": "fuse",
+  "category": "Electronics & cables",
+  "tags": [
+   "fuse",
+   "fuses",
+   "electrical",
+   "amp",
+   "protection",
+   "spare"
+  ]
+ },
+ {
+  "name": "led_light",
+  "category": "Electronics & cables",
+  "tags": [
+   "led",
+   "light",
+   "diode",
+   "lamp",
+   "electronics",
+   "component"
+  ]
+ },
+ {
+  "name": "cable_coil",
+  "category": "Electronics & cables",
+  "tags": [
+   "cable",
+   "coil",
+   "cord",
+   "wire",
+   "spare",
+   "lead",
+   "bundle"
+  ]
+ },
+ {
+  "name": "filament_spool",
+  "category": "Craft & 3D printing",
+  "tags": [
+   "filament",
+   "spool",
+   "3d",
+   "printing",
+   "pla",
+   "petg",
+   "roll"
+  ]
+ },
+ {
+  "name": "printer_nozzle",
+  "category": "Craft & 3D printing",
+  "tags": [
+   "nozzle",
+   "hotend",
+   "3d",
+   "printer",
+   "extruder",
+   "tip"
+  ]
+ },
+ {
+  "name": "printer_3d",
+  "category": "Craft & 3D printing",
+  "tags": [
+   "3d",
+   "printer",
+   "printing",
+   "machine",
+   "maker",
+   "parts"
+  ]
+ },
+ {
+  "name": "resin_bottle",
+  "category": "Craft & 3D printing",
+  "tags": [
+   "resin",
+   "bottle",
+   "uv",
+   "3d",
+   "printing",
+   "liquid",
+   "epoxy"
+  ]
+ },
+ {
+  "name": "calipers",
+  "category": "Craft & 3D printing",
+  "tags": [
+   "calipers",
+   "measure",
+   "vernier",
+   "precision",
+   "gauge",
+   "tool"
+  ]
+ },
+ {
+  "name": "scissors",
+  "category": "Craft & 3D printing",
+  "tags": [
+   "scissors",
+   "cut",
+   "cutting",
+   "shears",
+   "snip",
+   "craft"
+  ]
+ },
+ {
+  "name": "thread_spool",
+  "category": "Craft & 3D printing",
+  "tags": [
+   "thread",
+   "spool",
+   "sewing",
+   "cotton",
+   "bobbin",
+   "stitch"
+  ]
+ },
+ {
+  "name": "sewing_needle",
+  "category": "Craft & 3D printing",
+  "tags": [
+   "needle",
+   "sewing",
+   "thread",
+   "stitch",
+   "pins",
+   "embroidery"
+  ]
+ },
+ {
+  "name": "yarn_ball",
+  "category": "Craft & 3D printing",
+  "tags": [
+   "yarn",
+   "wool",
+   "ball",
+   "knitting",
+   "crochet",
+   "knit"
+  ]
+ },
+ {
+  "name": "paint_brush",
+  "category": "Craft & 3D printing",
+  "tags": [
+   "paint",
+   "brush",
+   "painting",
+   "art",
+   "acrylic",
+   "brushes"
+  ]
+ },
+ {
+  "name": "paint_tube",
+  "category": "Craft & 3D printing",
+  "tags": [
+   "paint",
+   "tube",
+   "acrylic",
+   "oil",
+   "colour",
+   "color",
+   "art"
+  ]
+ },
+ {
+  "name": "glue_gun",
+  "category": "Craft & 3D printing",
+  "tags": [
+   "glue",
+   "gun",
+   "hot",
+   "melt",
+   "sticks",
+   "adhesive",
+   "craft"
+  ]
+ },
+ {
+  "name": "cutting_mat",
+  "category": "Craft & 3D printing",
+  "tags": [
+   "cutting",
+   "mat",
+   "grid",
+   "craft",
+   "board",
+   "hobby"
+  ]
+ },
+ {
+  "name": "craft_knife",
+  "category": "Craft & 3D printing",
+  "tags": [
+   "craft",
+   "knife",
+   "blade",
+   "utility",
+   "cutter",
+   "hobby",
+   "scalpel"
+  ]
+ },
+ {
+  "name": "beads",
+  "category": "Craft & 3D printing",
+  "tags": [
+   "beads",
+   "jewellery",
+   "jewelry",
+   "string",
+   "necklace",
+   "beading",
+   "craft"
+  ]
+ },
+ {
+  "name": "seedling",
+  "category": "Garden & plants",
+  "tags": [
+   "seedling",
+   "sprout",
+   "seedlings",
+   "plant",
+   "grow",
+   "young",
+   "shoot",
+   "garden"
+  ]
+ },
+ {
+  "name": "seed_packet",
+  "category": "Garden & plants",
+  "tags": [
+   "seeds",
+   "packet",
+   "sow",
+   "seed",
+   "envelope",
+   "planting",
+   "garden"
+  ]
+ },
+ {
+  "name": "watering_can",
+  "category": "Garden & plants",
+  "tags": [
+   "watering",
+   "can",
+   "water",
+   "irrigate",
+   "plants",
+   "garden"
+  ]
+ },
+ {
+  "name": "tomato",
+  "category": "Garden & plants",
+  "tags": [
+   "tomato",
+   "tomatoes",
+   "vegetable",
+   "fruit",
+   "plant",
+   "garden"
+  ]
+ },
+ {
+  "name": "carrot",
+  "category": "Garden & plants",
+  "tags": [
+   "carrot",
+   "carrots",
+   "root",
+   "vegetable",
+   "plant",
+   "garden"
+  ]
+ },
+ {
+  "name": "herb_sprig",
+  "category": "Garden & plants",
+  "tags": [
+   "herb",
+   "herbs",
+   "basil",
+   "rosemary",
+   "mint",
+   "sprig",
+   "garden"
+  ]
+ },
+ {
+  "name": "flower_pot",
+  "category": "Garden & plants",
+  "tags": [
+   "flower",
+   "pot",
+   "plant",
+   "houseplant",
+   "potted",
+   "bloom",
+   "garden"
+  ]
+ },
+ {
+  "name": "full_sun",
+  "category": "Garden & plants",
+  "tags": [
+   "full",
+   "sun",
+   "sunny",
+   "light",
+   "sunlight",
+   "position",
+   "garden"
+  ]
+ },
+ {
+  "name": "part_shade",
+  "category": "Garden & plants",
+  "tags": [
+   "part",
+   "shade",
+   "partial",
+   "half",
+   "sun",
+   "light",
+   "position",
+   "garden"
+  ]
+ },
+ {
+  "name": "full_shade",
+  "category": "Garden & plants",
+  "tags": [
+   "full",
+   "shade",
+   "shady",
+   "cloud",
+   "dark",
+   "position",
+   "garden"
+  ]
+ },
+ {
+  "name": "tree",
+  "category": "Garden & plants",
+  "tags": [
+   "tree",
+   "trees",
+   "shrub",
+   "sapling",
+   "wood",
+   "orchard",
+   "garden"
+  ]
+ },
+ {
+  "name": "compost_bin",
+  "category": "Garden & plants",
+  "tags": [
+   "compost",
+   "bin",
+   "composting",
+   "waste",
+   "organic",
+   "soil",
+   "garden"
+  ]
+ },
+ {
+  "name": "fertilizer_bag",
+  "category": "Garden & plants",
+  "tags": [
+   "fertilizer",
+   "fertiliser",
+   "feed",
+   "npk",
+   "plant",
+   "food",
+   "bag",
+   "garden"
+  ]
+ },
+ {
+  "name": "trowel",
+  "category": "Garden & plants",
+  "tags": [
+   "trowel",
+   "hand",
+   "tool",
+   "digging",
+   "spade",
+   "planting",
+   "garden"
+  ]
+ },
+ {
+  "name": "name_star",
+  "category": "Kids & school",
+  "tags": [
+   "name",
+   "star",
+   "tag",
+   "label",
+   "belongs",
+   "kids",
+   "school",
+   "reward"
+  ]
+ },
+ {
+  "name": "backpack",
+  "category": "Kids & school",
+  "tags": [
+   "backpack",
+   "bag",
+   "rucksack",
+   "schoolbag",
+   "school",
+   "kids"
+  ]
+ },
+ {
+  "name": "lunch_box",
+  "category": "Kids & school",
+  "tags": [
+   "lunch",
+   "box",
+   "lunchbox",
+   "food",
+   "snack",
+   "school",
+   "kids"
+  ]
+ },
+ {
+  "name": "pencil",
+  "category": "Kids & school",
+  "tags": [
+   "pencil",
+   "pencils",
+   "write",
+   "stationery",
+   "drawing",
+   "school",
+   "kids"
+  ]
+ },
+ {
+  "name": "crayon",
+  "category": "Kids & school",
+  "tags": [
+   "crayon",
+   "crayons",
+   "colouring",
+   "coloring",
+   "art",
+   "wax",
+   "kids",
+   "school"
+  ]
+ },
+ {
+  "name": "school_book",
+  "category": "Kids & school",
+  "tags": [
+   "book",
+   "books",
+   "reading",
+   "textbook",
+   "homework",
+   "school",
+   "kids"
+  ]
+ },
+ {
+  "name": "water_bottle",
+  "category": "Kids & school",
+  "tags": [
+   "water",
+   "bottle",
+   "drink",
+   "flask",
+   "sports",
+   "school",
+   "kids"
+  ]
+ },
+ {
+  "name": "teddy_bear",
+  "category": "Kids & school",
+  "tags": [
+   "teddy",
+   "bear",
+   "soft",
+   "toy",
+   "plush",
+   "cuddly",
+   "kids",
+   "toys"
+  ]
+ },
+ {
+  "name": "dinosaur",
+  "category": "Kids & school",
+  "tags": [
+   "dinosaur",
+   "dino",
+   "toy",
+   "animal",
+   "prehistoric",
+   "kids"
+  ]
+ },
+ {
+  "name": "rocket",
+  "category": "Kids & school",
+  "tags": [
+   "rocket",
+   "space",
+   "ship",
+   "toy",
+   "science",
+   "kids"
+  ]
+ },
+ {
+  "name": "unicorn",
+  "category": "Kids & school",
+  "tags": [
+   "unicorn",
+   "horse",
+   "magic",
+   "fantasy",
+   "toy",
+   "kids"
+  ]
+ },
+ {
+  "name": "cat_face",
+  "category": "Kids & school",
+  "tags": [
+   "cat",
+   "face",
+   "kitten",
+   "pet",
+   "animal",
+   "kids"
+  ]
+ },
+ {
+  "name": "dog_face",
+  "category": "Kids & school",
+  "tags": [
+   "dog",
+   "face",
+   "puppy",
+   "pet",
+   "animal",
+   "kids"
+  ]
+ },
+ {
+  "name": "soccer_ball",
+  "category": "Kids & school",
+  "tags": [
+   "soccer",
+   "ball",
+   "football",
+   "sport",
+   "sports",
+   "pe",
+   "kit",
+   "kids"
+  ]
+ },
+ {
+  "name": "school_bus",
+  "category": "Kids & school",
+  "tags": [
+   "school",
+   "bus",
+   "transport",
+   "vehicle",
+   "trip",
+   "kids"
+  ]
+ },
+ {
+  "name": "documents_folder",
+  "category": "Home & office",
+  "tags": [
+   "documents",
+   "folder",
+   "files",
+   "paperwork",
+   "papers",
+   "records",
+   "office"
+  ]
+ },
+ {
+  "name": "bills",
+  "category": "Home & office",
+  "tags": [
+   "bills",
+   "invoices",
+   "receipts",
+   "payments",
+   "utilities",
+   "paperwork",
+   "office"
+  ]
+ },
+ {
+  "name": "tax_papers",
+  "category": "Home & office",
+  "tags": [
+   "tax",
+   "taxes",
+   "papers",
+   "returns",
+   "percent",
+   "finance",
+   "paperwork",
+   "office"
+  ]
+ },
+ {
+  "name": "warranty_card",
+  "category": "Home & office",
+  "tags": [
+   "warranty",
+   "guarantee",
+   "card",
+   "certificate",
+   "manuals",
+   "receipts",
+   "office"
+  ]
+ },
+ {
+  "name": "house_keys",
+  "category": "Home & office",
+  "tags": [
+   "keys",
+   "house",
+   "key",
+   "spare",
+   "home",
+   "door",
+   "lock"
+  ]
+ },
+ {
+  "name": "first_aid",
+  "category": "Home & office",
+  "tags": [
+   "first",
+   "aid",
+   "medical",
+   "kit",
+   "plasters",
+   "bandages",
+   "emergency",
+   "health"
+  ]
+ },
+ {
+  "name": "medicine_morning",
+  "category": "Home & office",
+  "tags": [
+   "medicine",
+   "morning",
+   "pills",
+   "am",
+   "tablets",
+   "sunrise",
+   "medication"
+  ]
+ },
+ {
+  "name": "medicine_night",
+  "category": "Home & office",
+  "tags": [
+   "medicine",
+   "night",
+   "pills",
+   "pm",
+   "tablets",
+   "bedtime",
+   "evening",
+   "medication"
+  ]
+ },
+ {
+  "name": "cleaning_spray",
+  "category": "Home & office",
+  "tags": [
+   "cleaning",
+   "spray",
+   "cleaner",
+   "bottle",
+   "detergent",
+   "supplies",
+   "household"
+  ]
+ },
+ {
+  "name": "spare_batteries",
+  "category": "Home & office",
+  "tags": [
+   "batteries",
+   "spare",
+   "aa",
+   "aaa",
+   "cells",
+   "power",
+   "household"
+  ]
+ },
+ {
+  "name": "light_bulbs",
+  "category": "Home & office",
+  "tags": [
+   "light",
+   "bulb",
+   "bulbs",
+   "lamp",
+   "lighting",
+   "spare",
+   "household"
+  ]
+ },
+ {
+  "name": "christmas_decorations",
+  "category": "Home & office",
+  "tags": [
+   "christmas",
+   "decorations",
+   "bauble",
+   "ornaments",
+   "xmas",
+   "tree",
+   "storage"
+  ]
+ },
+ {
+  "name": "photo_box",
+  "category": "Home & office",
+  "tags": [
+   "photos",
+   "pictures",
+   "photo",
+   "album",
+   "memories",
+   "frames",
+   "prints"
+  ]
+ },
+ {
+  "name": "tool_box",
+  "category": "Home & office",
+  "tags": [
+   "tool",
+   "box",
+   "toolbox",
+   "tools",
+   "kit",
+   "diy",
+   "repair"
+  ]
+ },
+ {
+  "name": "do_not_touch",
+  "category": "Signs & notices",
+  "tags": [
+   "do",
+   "not",
+   "touch",
+   "hands",
+   "off",
+   "no",
+   "forbidden",
+   "sign"
+  ]
+ },
+ {
+  "name": "hot_surface",
+  "category": "Signs & notices",
+  "tags": [
+   "hot",
+   "surface",
+   "heat",
+   "burn",
+   "warning",
+   "caution",
+   "sign"
+  ]
+ },
+ {
+  "name": "wet_floor",
+  "category": "Signs & notices",
+  "tags": [
+   "wet",
+   "floor",
+   "slippery",
+   "slip",
+   "warning",
+   "caution",
+   "sign"
+  ]
+ },
+ {
+  "name": "no_entry",
+  "category": "Signs & notices",
+  "tags": [
+   "no",
+   "entry",
+   "stop",
+   "forbidden",
+   "keep",
+   "out",
+   "private",
+   "sign"
+  ]
+ },
+ {
+  "name": "caution",
+  "category": "Signs & notices",
+  "tags": [
+   "caution",
+   "warning",
+   "attention",
+   "danger",
+   "exclamation",
+   "alert",
+   "sign"
+  ]
+ },
+ {
+  "name": "electrical_hazard",
+  "category": "Signs & notices",
+  "tags": [
+   "electrical",
+   "hazard",
+   "voltage",
+   "shock",
+   "electricity",
+   "lightning",
+   "warning",
+   "sign"
+  ]
+ },
+ {
+  "name": "recycle",
+  "category": "Signs & notices",
+  "tags": [
+   "recycle",
+   "recycling",
+   "arrows",
+   "reuse",
+   "bin",
+   "eco"
+  ]
+ },
+ {
+  "name": "general_waste",
+  "category": "Signs & notices",
+  "tags": [
+   "general",
+   "waste",
+   "trash",
+   "rubbish",
+   "garbage",
+   "bin",
+   "landfill"
+  ]
+ },
+ {
+  "name": "food_waste",
+  "category": "Signs & notices",
+  "tags": [
+   "food",
+   "waste",
+   "compost",
+   "organic",
+   "scraps",
+   "bin",
+   "kitchen"
+  ]
+ },
+ {
+  "name": "glass_recycling",
+  "category": "Signs & notices",
+  "tags": [
+   "glass",
+   "recycling",
+   "bottles",
+   "jars",
+   "bin",
+   "recycle"
+  ]
+ },
+ {
+  "name": "paper_recycling",
+  "category": "Signs & notices",
+  "tags": [
+   "paper",
+   "recycling",
+   "cardboard",
+   "newspaper",
+   "bin",
+   "recycle"
+  ]
+ },
+ {
+  "name": "plastic_recycling",
+  "category": "Signs & notices",
+  "tags": [
+   "plastic",
+   "recycling",
+   "bottles",
+   "packaging",
+   "bin",
+   "recycle"
+  ]
+ },
+ {
+  "name": "no_smoking",
+  "category": "Signs & notices",
+  "tags": [
+   "no",
+   "smoking",
+   "cigarette",
+   "forbidden",
+   "smoke",
+   "sign"
+  ]
+ },
+ {
+  "name": "wash_hands",
+  "category": "Signs & notices",
+  "tags": [
+   "wash",
+   "hands",
+   "hygiene",
+   "soap",
+   "tap",
+   "clean",
+   "sign"
+  ]
+ },
+ {
+  "name": "wear_gloves",
+  "category": "Signs & notices",
+  "tags": [
+   "wear",
+   "gloves",
+   "protection",
+   "ppe",
+   "hands",
+   "safety",
+   "sign"
+  ]
+ },
+ {
+  "name": "gift_box",
+  "category": "Holidays & gifts",
+  "tags": [
+   "gift",
+   "box",
+   "present",
+   "wrapped",
+   "surprise",
+   "birthday",
+   "christmas"
+  ]
+ },
+ {
+  "name": "gift_tag",
+  "category": "Holidays & gifts",
+  "tags": [
+   "gift",
+   "tag",
+   "label",
+   "to",
+   "from",
+   "present",
+   "name"
+  ]
+ },
+ {
+  "name": "christmas_tree",
+  "category": "Holidays & gifts",
+  "tags": [
+   "christmas",
+   "tree",
+   "xmas",
+   "fir",
+   "pine",
+   "holiday",
+   "december"
+  ]
+ },
+ {
+  "name": "snowman",
+  "category": "Holidays & gifts",
+  "tags": [
+   "snowman",
+   "snow",
+   "winter",
+   "christmas",
+   "frosty",
+   "holiday"
+  ]
+ },
+ {
+  "name": "heart",
+  "category": "Holidays & gifts",
+  "tags": [
+   "heart",
+   "love",
+   "valentine",
+   "like",
+   "favourite",
+   "favorite",
+   "wedding"
+  ]
+ },
+ {
+  "name": "birthday_cake",
+  "category": "Holidays & gifts",
+  "tags": [
+   "birthday",
+   "cake",
+   "candles",
+   "party",
+   "celebration",
+   "anniversary"
+  ]
+ },
+ {
+  "name": "balloon",
+  "category": "Holidays & gifts",
+  "tags": [
+   "balloon",
+   "balloons",
+   "party",
+   "birthday",
+   "celebration"
+  ]
+ },
+ {
+  "name": "pumpkin",
+  "category": "Holidays & gifts",
+  "tags": [
+   "pumpkin",
+   "halloween",
+   "jack",
+   "lantern",
+   "autumn",
+   "october"
+  ]
+ },
+ {
+  "name": "easter_egg",
+  "category": "Holidays & gifts",
+  "tags": [
+   "easter",
+   "egg",
+   "spring",
+   "decorated",
+   "hunt",
+   "holiday"
+  ]
+ },
+ {
+  "name": "star",
+  "category": "Holidays & gifts",
+  "tags": [
+   "star",
+   "favourite",
+   "favorite",
+   "special",
+   "gold",
+   "reward"
+  ]
+ },
+ {
+  "name": "bell",
+  "category": "Holidays & gifts",
+  "tags": [
+   "bell",
+   "christmas",
+   "ring",
+   "jingle",
+   "wedding",
+   "holiday"
+  ]
+ },
+ {
+  "name": "candy_cane",
+  "category": "Holidays & gifts",
+  "tags": [
+   "candy",
+   "cane",
+   "christmas",
+   "sweet",
+   "peppermint",
+   "xmas"
+  ]
+ },
+ {
+  "name": "party_hat",
+  "category": "Holidays & gifts",
+  "tags": [
+   "party",
+   "hat",
+   "birthday",
+   "celebration",
+   "new",
+   "year",
+   "cone"
+  ]
+ },
+ {
+  "name": "ribbon_bow",
+  "category": "Holidays & gifts",
+  "tags": [
+   "ribbon",
+   "bow",
+   "gift",
+   "wrap",
+   "present",
+   "decoration"
+  ]
+ },
+ {
+  "name": "fireworks",
+  "category": "Holidays & gifts",
+  "tags": [
+   "fireworks",
+   "new",
+   "year",
+   "celebration",
+   "bonfire",
+   "party",
+   "sparkle"
+  ]
+ }
+]

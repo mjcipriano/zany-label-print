@@ -1,0 +1,35 @@
+{
+ "label": {
+  "width_mm": 50,
+  "height_mm": 30,
+  "rotate": 0
+ },
+ "elements": [
+  {
+   "type": "border",
+   "style": "pill",
+   "margin": 1,
+   "line_width": 0.5
+  },
+  {
+   "type": "icon",
+   "name": "label:usb_c",
+   "x": 5,
+   "y": 9,
+   "w": 12,
+   "h": 12
+  },
+  {
+   "type": "text",
+   "text": "Laptop charger\n65 W USB-C",
+   "x": 19,
+   "y": 6,
+   "w": 26,
+   "h": 18,
+   "size": "auto",
+   "align": "left",
+   "valign": "middle",
+   "bold": true
+  }
+ ]
+}

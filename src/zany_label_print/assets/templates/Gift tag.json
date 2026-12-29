@@ -1,0 +1,58 @@
+{
+ "label": {
+  "width_mm": 50,
+  "height_mm": 30,
+  "rotate": 0
+ },
+ "elements": [
+  {
+   "type": "border",
+   "style": "tag_left",
+   "margin": 1,
+   "line_width": 0.5
+  },
+  {
+   "type": "icon",
+   "name": "label:gift_box",
+   "x": 13,
+   "y": 8.5,
+   "w": 11,
+   "h": 11
+  },
+  {
+   "type": "text",
+   "text": "To: Sam",
+   "x": 25.5,
+   "y": 5.5,
+   "w": 21,
+   "h": 7.5,
+   "size": "auto",
+   "align": "left",
+   "valign": "middle",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "text": "From: Alex",
+   "x": 25.5,
+   "y": 13.5,
+   "w": 21,
+   "h": 5.5,
+   "size": "auto",
+   "align": "left",
+   "valign": "middle"
+  },
+  {
+   "type": "text",
+   "text": "with love",
+   "x": 25.5,
+   "y": 19.5,
+   "w": 21,
+   "h": 4.5,
+   "size": "auto",
+   "align": "left",
+   "valign": "middle",
+   "italic": true
+  }
+ ]
+}

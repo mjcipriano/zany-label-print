@@ -1,0 +1,39 @@
+{
+ "label": {
+  "width_mm": 50,
+  "height_mm": 30,
+  "rotate": 0
+ },
+ "elements": [
+  {
+   "type": "border",
+   "style": "starburst",
+   "margin": 0.5,
+   "line_width": 0.6
+  },
+  {
+   "type": "text",
+   "text": "SALE",
+   "x": 13,
+   "y": 6.5,
+   "w": 24,
+   "h": 9,
+   "size": "auto",
+   "align": "center",
+   "valign": "middle",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "text": "-50%",
+   "x": 14,
+   "y": 15.5,
+   "w": 22,
+   "h": 8,
+   "size": "auto",
+   "align": "center",
+   "valign": "middle",
+   "bold": true
+  }
+ ]
+}

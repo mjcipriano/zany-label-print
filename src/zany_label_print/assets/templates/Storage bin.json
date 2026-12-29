@@ -7,12 +7,12 @@
  "elements": [
   {
    "type": "border",
-   "style": "double",
+   "style": "double_rounded",
    "margin": 1.5
   },
   {
    "type": "icon",
-   "name": "inventory_2",
+   "name": "material:inventory_2",
    "x": 4,
    "y": 7,
    "w": 14,

@@ -1,0 +1,57 @@
+{
+ "label": {
+  "width_mm": 50,
+  "height_mm": 30,
+  "rotate": 0
+ },
+ "elements": [
+  {
+   "type": "border",
+   "style": "thick_thin_rounded",
+   "margin": 1,
+   "line_width": 0.5
+  },
+  {
+   "type": "icon",
+   "name": "label:filament_spool",
+   "x": 4,
+   "y": 4.5,
+   "w": 10,
+   "h": 10
+  },
+  {
+   "type": "text",
+   "text": "PETG · Black",
+   "x": 16,
+   "y": 4,
+   "w": 30,
+   "h": 9,
+   "size": "auto",
+   "align": "left",
+   "valign": "middle",
+   "bold": true
+  },
+  {
+   "type": "table",
+   "x": 4,
+   "y": 15,
+   "w": 42,
+   "h": 11,
+   "rows": [
+    [
+     "Nozzle",
+     "Bed",
+     "Dry"
+    ],
+    [
+     "240°C",
+     "80°C",
+     "65°C 6h"
+    ]
+   ],
+   "grid": "all",
+   "align": "center",
+   "bold_first_column": false
+  }
+ ]
+}

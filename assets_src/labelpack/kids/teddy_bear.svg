@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <g fill="#000">
+    <circle cx="15" cy="12" r="9"/>
+    <circle cx="49" cy="12" r="9"/>
+    <ellipse cx="32" cy="22" rx="21" ry="17"/>
+    <path d="M18 31Q5 32 5 46L22 54V57Q32 61 42 57V54L59 46Q59 32 46 31Z"/>
+  </g>
+  <g fill="#fff">
+    <circle cx="24" cy="18" r="2.5"/>
+    <circle cx="40" cy="18" r="2.5"/>
+    <ellipse cx="32" cy="28" rx="10" ry="6"/>
+    <path d="M3 52A12 12 0 0 1 27 52V60H3ZM37 52A12 12 0 0 1 61 52V60H37Z"/>
+  </g>
+  <ellipse fill="#000" cx="32" cy="27" rx="4" ry="2"/>
+  <circle fill="#000" cx="15" cy="52" r="9"/>
+  <circle fill="#000" cx="49" cy="52" r="9"/>
+</svg>

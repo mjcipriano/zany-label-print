@@ -5,6 +5,7 @@ All positions and sizes in a design are millimetres. See DESIGN_GUIDE for the fo
 from __future__ import annotations
 
 import base64
+import calendar
 import datetime as dt
 import functools
 import io
@@ -55,26 +56,46 @@ text     {"type":"text","text":"Hello\\nWorld","x":2,"y":2,"w":46,"h":26,
           "align":"left|center|right","valign":"top|middle|bottom","wrap":true,
           "line_spacing":1.0,"padding":0,"invert":false}
           size "auto" picks the largest size that fits the box. invert = white on black.
-icon     {"type":"icon","name":"home", box}            names: Material Icons (search for them)
+icon     {"type":"icon","name":"mdi:fridge", box}
+          12,000+ icons in five sets; ids look like "set:name". Sets: label (a pack drawn for
+          labels: shipping, pantry, allergens, laundry, cables, garden...), mdi, material, fa, ph.
+          Always find ids with icon search; a bare name means the material set.
 image    {"type":"image","src": file path | "data:image/png;base64,...", box,
-          "fit":"contain|cover|stretch","mode":"dither|threshold","threshold":128,
+          "fit":"contain|cover|stretch","mode":"dither|halftone|threshold","threshold":128,
           "brightness":1.0,"contrast":1.0,"invert":false}
-          dither suits photos; threshold suits logos and line art.
+          dither suits photos, halftone gives regular dots, threshold suits logos and line art.
 qr       {"type":"qr","data":"https://example.com", box, "error":"L|M|Q|H"}
+          Wi-Fi join code: data "WIFI:T:WPA;S:<network name>;P:<password>;;"
+          also "tel:+123...", "mailto:a@b.c", "geo:lat,lon", or a vCard / plain text.
 barcode  {"type":"barcode","data":"ABC-123","symbology":"code128|code39|ean13|ean8|upca|itf",
           box, "show_text":true}
+table    {"type":"table", box, "rows":[["Item","Temp"],["PLA","50°C"]], "header":true,
+          "grid":"rows|all|outer|none","align":["left","right"],"col_widths":[2,1],
+          "size":"auto","bold_first_column":true}
+          a small grid of text; the first row is a black header band when header is true.
 rect     {"type":"rect", box, "line_width":0.4,"radius":0,"fill":false}
 ellipse  {"type":"ellipse", box, "line_width":0.4,"fill":false}
 line     {"type":"line", box, "direction":"horizontal|vertical|down|up","line_width":0.4}
-border   {"type":"border","style":"plain|rounded|double|thick|dashed","margin":1,"line_width":0.5}
-          a frame around the whole label, inset by margin.
+border   {"type":"border","style":"double_rounded","margin":1.5,"line_width":0.5}
+          a frame around the whole label, inset by margin. 150+ styles; find ids with border
+          search. Families: lines (line_, bold_, heavy_, double_, triple_, thick_thin_ ... with
+          _square/_rounded/_soft/_cut/_notched), dashed_/dotted_, patterns (zigzag, wave,
+          scallop, hazard, checker...), motifs (hearts, stars, paws, snowflakes...), corners and
+          bars (corner_brackets, top_bottom, underline...), layouts (header_band, side_band...)
+          and shapes (oval, pill, ticket, tag_left, banner, starburst, speech...).
 
-Placeholders: write {{name}} in text, qr data or barcode data and supply values per label
-(bulk printing uses the column names of your table). Always available: {{date}}, {{time}},
-{{datetime}}, and {{n}} (row number, from 1) when printing in bulk.
+Placeholders, usable in text, table cells, qr data and barcode data:
+  {{name}}              a value supplied per label (bulk printing uses the table's column names)
+  {{name:upper}}        also lower, title; {{price:%.2f}} formats a number
+  {{date}} {{time}} {{datetime}}   now; shift with {{date+7d}} {{date-1w}} {{date+3m}} {{date+1y}}
+  {{date+3d:DD MMM YYYY}}          pick a format (YYYY YY MMMM MMM MM DD dddd ddd HH mm)
+  {{n}}                 row number when printing in bulk
+  {{counter}}           running serial number that goes up with every printed label and is
+                        remembered between jobs; {{counter:4}} pads to 0001
 
 Tips: keep about 1.5 mm clear at every edge; text below roughly 7 pt (2.5 mm) gets hard to read;
-a QR code wants at least 12 x 12 mm; the print is pure black and white.
+a QR code wants at least 12 x 12 mm; icons print best at 6 mm or larger; the print is pure
+black and white. Heavy borders and motifs need a larger margin for the content inside.
 """
 
 
@@ -87,44 +108,130 @@ def mm(value) -> int:
 
 
 _PLACEHOLDER = re.compile(r"\{\{\s*([^{}]+?)\s*\}\}")
+_DATE_KEY = re.compile(r"(date|time|datetime)\s*(?:([+-])\s*(\d+)\s*([dwmy]?))?$")
+_DATE_DEFAULTS = {"date": "%Y-%m-%d", "time": "%H:%M", "datetime": "%Y-%m-%d %H:%M"}
+_DATE_WORDS = [  # friendly date pieces -> strftime, longest first
+    ("YYYY", "%Y"), ("MMMM", "%B"), ("dddd", "%A"), ("MMM", "%b"), ("ddd", "%a"),
+    ("YY", "%y"), ("MM", "%m"), ("DD", "%d"), ("HH", "%H"), ("mm", "%M"),
+]
+BUILTIN_KEYS = ("date", "time", "datetime", "n", "counter")
+
+
+def _shift_date(now: dt.datetime, sign: str, amount: int, unit: str) -> dt.datetime:
+    amount = amount if sign == "+" else -amount
+    if unit in ("", "d"):
+        return now + dt.timedelta(days=amount)
+    if unit == "w":
+        return now + dt.timedelta(weeks=amount)
+    months = now.month - 1 + (amount if unit == "m" else amount * 12)
+    year, month = now.year + months // 12, months % 12 + 1
+    last = calendar.monthrange(year, month)[1]
+    return now.replace(year=year, month=month, day=min(now.day, last))
+
+
+def _date_format(fmt: str, default: str) -> str:
+    if not fmt:
+        return default
+    if "%" in fmt:
+        return fmt
+    out, i = "", 0
+    while i < len(fmt):
+        for word, code in _DATE_WORDS:
+            if fmt.startswith(word, i):
+                out += code
+                i += len(word)
+                break
+        else:
+            out += fmt[i]
+            i += 1
+    return out
+
+
+def _apply_format(value, fmt: str) -> str:
+    text = "" if value is None else str(value)
+    if not fmt:
+        return text
+    low = fmt.lower()
+    if low == "upper":
+        return text.upper()
+    if low == "lower":
+        return text.lower()
+    if low == "title":
+        return text.title()
+    if fmt.isdigit():  # {{counter:4}} -> 0042
+        return text.zfill(int(fmt))
+    if "%" in fmt:  # {{price:%.2f}}
+        try:
+            return fmt % float(text.replace(",", "."))
+        except (ValueError, TypeError):
+            return text
+    return text
 
 
 def builtin_values(now: dt.datetime | None = None) -> dict[str, str]:
     now = now or dt.datetime.now()
-    return {
-        "date": now.strftime("%Y-%m-%d"),
-        "time": now.strftime("%H:%M"),
-        "datetime": now.strftime("%Y-%m-%d %H:%M"),
-    }
+    return {k: now.strftime(f) for k, f in _DATE_DEFAULTS.items()}
 
 
-def substitute(text: str, data: dict | None) -> str:
-    """Fill {{placeholders}}. Without data, unknown ones are left visible for the preview."""
-    values = builtin_values()
+def substitute(text: str, data: dict | None, now: dt.datetime | None = None) -> str:
+    """Fill {{placeholders}}. Without data, unknown ones are left visible for the preview.
+
+    {{column}}            a value supplied for this label (bulk rows use the column names)
+    {{column:upper}}      also lower, title; {{price:%.2f}} formats a number
+    {{date}} {{time}}     today / now; {{date+7d}}, {{date-1w}}, {{date+3m}}, {{date+1y}} shift it
+    {{date:DD/MM/YYYY}}   choose the format (YYYY YY MMMM MMM MM DD dddd ddd HH mm, or strftime codes)
+    {{n}}                 row number in a bulk job
+    {{counter}}           the running serial number; {{counter:4}} pads it to 0001
+    """
+    now = now or dt.datetime.now()
     lookup = {str(k).strip().lower(): v for k, v in (data or {}).items()}
 
     def repl(m):
-        key = m.group(1).strip().lower()
+        key, _, fmt = m.group(1).partition(":")
+        key, fmt = key.strip().lower(), fmt.strip()
         if key in lookup:
-            v = lookup[key]
-            return "" if v is None else str(v)
-        if key in values:
-            return values[key]
+            return _apply_format(lookup[key], fmt)
+        d = _DATE_KEY.match(key)
+        if d:
+            when = _shift_date(now, d.group(2), int(d.group(3)), d.group(4)) if d.group(2) else now
+            try:
+                return when.strftime(_date_format(fmt, _DATE_DEFAULTS[d.group(1)]))
+            except ValueError:
+                return m.group(0)
         return m.group(0) if data is None else ""
 
     return _PLACEHOLDER.sub(repl, str(text))
 
 
+def _texts(el: dict):
+    for key in ("text", "data"):
+        if el.get(key):
+            yield str(el[key])
+    for row in el.get("rows") or []:
+        for cell in row if isinstance(row, (list, tuple)) else [row]:
+            yield str(cell)
+
+
+def _keys(design: dict):
+    for el in design.get("elements", []) or []:
+        if isinstance(el, dict):
+            for text in _texts(el):
+                for m in _PLACEHOLDER.finditer(text):
+                    yield m.group(1).partition(":")[0].strip()
+
+
 def placeholders(design: dict) -> list[str]:
-    """Placeholder names used by a design, without the built-in ones."""
+    """Placeholder names a design needs values for (built-in ones are left out)."""
     found: list[str] = []
-    for el in design.get("elements", []):
-        for key in ("text", "data"):
-            for m in _PLACEHOLDER.finditer(str(el.get(key, ""))):
-                name = m.group(1).strip()
-                if name.lower() not in ("date", "time", "datetime", "n") and name not in found:
-                    found.append(name)
+    for name in _keys(design):
+        low = name.lower()
+        if low not in BUILTIN_KEYS and not _DATE_KEY.match(low) and name not in found:
+            found.append(name)
     return found
+
+
+def uses_counter(design: dict) -> bool:
+    return any(name.lower() == "counter" for name in _keys(design))
 
 
 def label_size_px(design: dict) -> tuple[int, int]:
@@ -225,6 +332,21 @@ def _load_image(src: str) -> Image.Image:
     return flat.convert("L")
 
 
+_BAYER = [0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26, 12, 44, 4, 36, 14, 46, 6, 38, 60, 28, 52, 20, 62, 30, 54, 22,
+          3, 35, 11, 43, 1, 33, 9, 41, 51, 19, 59, 27, 49, 17, 57, 25, 15, 47, 7, 39, 13, 45, 5, 37, 63, 31, 55, 23, 61, 29, 53, 21]
+
+
+@functools.lru_cache(maxsize=8)
+def _bayer_tile(size: tuple[int, int]) -> Image.Image:
+    cell = Image.new("L", (8, 8))
+    cell.putdata([int((v + 0.5) * 4) - 1 for v in _BAYER])
+    tile = Image.new("L", size)
+    for x in range(0, size[0], 8):
+        for y in range(0, size[1], 8):
+            tile.paste(cell, (x, y))
+    return tile
+
+
 def _draw_image(tile: Image.Image, el: dict, data):
     src = el.get("src")
     if not src:
@@ -245,11 +367,16 @@ def _draw_image(tile: Image.Image, el: dict, data):
         img = ImageEnhance.Contrast(img).enhance(c)
     if el.get("invert"):
         img = ImageOps.invert(img)
-    if el.get("mode", "dither") == "threshold":
+    mode = el.get("mode", "dither")
+    if mode == "threshold":
         t = int(el.get("threshold", 128))
         img = img.point(lambda v: 0 if v < t else 255)
-    else:
+    elif mode == "halftone":  # regular dot pattern: cleaner than dither for flat greys
+        img = ImageChops.subtract(img, _bayer_tile(img.size)).point(lambda v: 255 if v > 0 else 0)
+    elif mode == "dither":
         img = img.convert("1").convert("L")
+    else:
+        raise DesignError("image mode must be dither, halftone or threshold")
     tile.paste(img)
 
 
@@ -317,6 +444,105 @@ def _draw_barcode(tile: Image.Image, el: dict, data):
             draw.rectangle((ox + i * module, 0, ox + (i + 1) * module - 1, H - text_h - 2), fill=0)
 
 
+def _table_rows(el: dict, data) -> list[list[str]]:
+    rows = el.get("rows")
+    if rows is None:  # text form: one row per line, cells split by | or tab
+        rows = [re.split(r"\s*\|\s*|\t", line) for line in str(el.get("text", "")).split("\n") if line.strip()]
+    out = []
+    for row in rows:
+        cells = row if isinstance(row, (list, tuple)) else [row]
+        out.append([substitute("" if c is None else str(c), data) for c in cells])
+    width = max((len(r) for r in out), default=0)
+    return [r + [""] * (width - len(r)) for r in out]
+
+
+def _draw_table(tile: Image.Image, el: dict, data):
+    rows = _table_rows(el, data)
+    if not rows or not rows[0]:
+        return
+    W, H = tile.size
+    draw = ImageDraw.Draw(tile)
+    ncols, nrows = len(rows[0]), len(rows)
+    header = bool(el.get("header", True))
+    grid = el.get("grid", "rows")
+    if grid not in ("all", "rows", "outer", "none"):
+        raise DesignError("table grid must be all, rows, outer or none")
+    lw = _line_px(el, 0.25)
+    pad = max(2, mm(el.get("padding", 1)))
+    aligns = el.get("align") or (["left"] + ["right"] * (ncols - 1) if ncols > 1 else ["left"])
+    if isinstance(aligns, str):
+        aligns = [aligns] * ncols
+    aligns = (list(aligns) + ["left"] * ncols)[:ncols]
+    row_h = H / nrows
+    weights = el.get("col_widths")
+    if weights and len(weights) != ncols:
+        raise DesignError(f"col_widths needs {ncols} numbers, one per column")
+
+    def fonts(px):
+        return get_font(el.get("font"), px, bool(el.get("bold", False)), False), get_font(el.get("font"), px, True, False)
+
+    def needed(px):
+        regular, bold = fonts(px)
+        cols = [0.0] * ncols
+        for r, row in enumerate(rows):
+            for c, cell in enumerate(row):
+                f = bold if (header and r == 0) or (c == 0 and el.get("bold_first_column", True)) else regular
+                cols[c] = max(cols[c], draw.textlength(cell, font=f) + 2 * pad)
+        return cols
+
+    def fits(px):
+        cols = needed(px)
+        if px + 2 > row_h - 1:
+            return False
+        if weights:
+            total = float(sum(weights))
+            return all(cols[c] <= W * weights[c] / total for c in range(ncols))
+        return sum(cols) <= W
+
+    size = el.get("size", "auto")
+    if size in ("auto", None, ""):
+        lo, hi, px = 6, max(6, int(row_h)), 6
+        while lo <= hi:
+            mid = (lo + hi) // 2
+            if fits(mid):
+                px, lo = mid, mid + 1
+            else:
+                hi = mid - 1
+    else:
+        px = max(6, round(float(size) * DPMM * 25.4 / 72))
+    cols = needed(px)
+    if weights:
+        total = float(sum(weights))
+        widths = [W * w / total for w in weights]
+    else:
+        spare = max(0.0, W - sum(cols))
+        widths = [c + spare * (c / (sum(cols) or 1)) for c in cols]
+    xs = [0.0]
+    for w in widths:
+        xs.append(xs[-1] + w)
+    regular, bold = fonts(px)
+    for r, row in enumerate(rows):
+        y0, y1 = r * row_h, (r + 1) * row_h
+        inverted = header and r == 0
+        if inverted:
+            draw.rounded_rectangle((0, y0, W - 1, y1 - 1), radius=min(6, int(row_h / 4)), fill=0)
+        for c, cell in enumerate(row):
+            f = bold if inverted or (c == 0 and el.get("bold_first_column", True)) else regular
+            align = aligns[c]
+            x = {"left": xs[c] + pad, "center": (xs[c] + xs[c + 1]) / 2, "right": xs[c + 1] - pad}.get(align)
+            if x is None:
+                raise DesignError("table align values must be left, center or right")
+            anchor = {"left": "lm", "center": "mm", "right": "rm"}[align]
+            draw.text((x, (y0 + y1) / 2), cell, font=f, fill=255 if inverted else 0, anchor=anchor)
+        if grid in ("rows", "all") and r > (1 if header else 0):
+            draw.line((0, y0, W, y0), fill=0, width=lw)
+    if grid == "all":
+        for x in xs[1:-1]:
+            draw.line((x, row_h if header else 0, x, H), fill=0, width=lw)
+    if grid in ("all", "outer"):
+        draw.rectangle((0, 0, W - 1, H - 1), outline=0, width=lw)
+
+
 def _line_px(el: dict, default: float = 0.4) -> int:
     return max(1, mm(el.get("line_width", default)))
 
@@ -351,38 +577,9 @@ def _draw_line(tile: Image.Image, el: dict, data):
 
 
 def _draw_border(tile: Image.Image, el: dict, data):
-    draw = ImageDraw.Draw(tile)
-    style = el.get("style", "rounded")
-    m = mm(el.get("margin", 1))
-    w = _line_px(el, 0.5)
-    box = (m, m, tile.width - 1 - m, tile.height - 1 - m)
-    if box[2] - box[0] < 8 or box[3] - box[1] < 8:
-        raise DesignError("border margin is too large for this label")
-    if style == "plain":
-        draw.rectangle(box, outline=0, width=w)
-    elif style == "rounded":
-        draw.rounded_rectangle(box, radius=mm(2), outline=0, width=w)
-    elif style == "thick":
-        draw.rounded_rectangle(box, radius=mm(1.5), outline=0, width=max(w, mm(1)))
-    elif style == "double":
-        draw.rounded_rectangle(box, radius=mm(2), outline=0, width=max(w, 3))
-        gap = max(w, 3) + 3
-        draw.rounded_rectangle(
-            (box[0] + gap, box[1] + gap, box[2] - gap, box[3] - gap), radius=mm(1.3), outline=0, width=1
-        )
-    elif style == "dashed":
-        dash, gap = mm(1.5), mm(1)
-        x0, y0, x1, y1 = box
-        for x in range(x0, x1, dash + gap):
-            xe = min(x + dash, x1)
-            draw.rectangle((x, y0, xe, y0 + w - 1), fill=0)
-            draw.rectangle((x, y1 - w + 1, xe, y1), fill=0)
-        for y in range(y0, y1, dash + gap):
-            ye = min(y + dash, y1)
-            draw.rectangle((x0, y, x0 + w - 1, ye), fill=0)
-            draw.rectangle((x1 - w + 1, y, x1, ye), fill=0)
-    else:
-        raise DesignError("border style must be plain, rounded, double, thick or dashed")
+    from . import borders
+
+    borders.draw_border(tile, el.get("style", "line_rounded"), mm(el.get("margin", 1)), _line_px(el, 0.5))
 
 
 _DRAWERS = {
@@ -391,6 +588,7 @@ _DRAWERS = {
     "icon": _draw_icon,
     "qr": _draw_qr,
     "barcode": _draw_barcode,
+    "table": _draw_table,
     "rect": _draw_rect,
     "ellipse": _draw_ellipse,
     "line": _draw_line,

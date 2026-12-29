@@ -1,0 +1,40 @@
+{
+ "label": {
+  "width_mm": 50,
+  "height_mm": 30,
+  "rotate": 0
+ },
+ "elements": [
+  {
+   "type": "border",
+   "style": "header_band",
+   "margin": 1,
+   "line_width": 0.5
+  },
+  {
+   "type": "text",
+   "text": "HELLO, my name is",
+   "x": 2,
+   "y": 1.5,
+   "w": 46,
+   "h": 7,
+   "size": "auto",
+   "align": "center",
+   "valign": "middle",
+   "bold": true,
+   "invert": true
+  },
+  {
+   "type": "text",
+   "text": "{{name}}",
+   "x": 4,
+   "y": 10.5,
+   "w": 42,
+   "h": 16,
+   "size": "auto",
+   "align": "center",
+   "valign": "middle",
+   "bold": true
+  }
+ ]
+}

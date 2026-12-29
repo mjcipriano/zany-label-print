@@ -11,9 +11,11 @@
 <header>
   <div class="brand"><span class="logo">Z</span> Zany Label Print</div>
   <input id="designName" class="name" placeholder="Untitled label" aria-label="Design name">
+  <button id="btnQuick" class="primary" title="Make a label in a few clicks">✨ Quick label</button>
   <button id="btnNew">New</button>
   <button id="btnOpen">Open…</button>
   <button id="btnSave">Save</button>
+  <button id="btnHistory" title="Labels you printed before">History</button>
   <span class="spacer"></span>
   <button id="btnUndo" title="Undo (Ctrl+Z)">↶</button>
   <button id="btnRedo" title="Redo (Ctrl+Y)">↷</button>
@@ -28,6 +30,7 @@
     <button data-add="icon">★ Icon</button>
     <button data-add="qr">▦ QR code</button>
     <button data-add="barcode">▮▯▮ Barcode</button>
+    <button data-add="table">▤ Table</button>
     <button data-add="rect">▭ Box</button>
     <button data-add="ellipse">◯ Circle</button>
     <button data-add="line">— Line</button>
@@ -59,8 +62,10 @@
     <div class="card printbar">
       <label>Copies <input type="number" id="copies" min="1" max="500" value="1"></label>
       <label>Darkness <input type="range" id="density" min="1" max="5" value="3"><span id="densityVal">3</span></label>
+      <label id="counterWrap" hidden title="The number {{counter}} prints next. It goes up with every label.">Next number <input type="number" id="counter" min="0" style="width:84px"></label>
       <span class="spacer"></span>
       <span id="jobStatus"></span>
+      <button id="btnExport" title="Save the label as a picture or PDF">Export…</button>
       <button id="btnCancel" hidden>Stop</button>
       <button id="btnPrint" class="primary">Print label</button>
     </div>
@@ -68,7 +73,7 @@
     <div class="card bulk">
       <div class="bulk-head">
         <h3>Print many labels from a list</h3>
-        <span class="hint">Write <code>{{column name}}</code> in a text, QR code or barcode, then add your list here.</span>
+        <span class="hint">Write <code>{{column name}}</code> in a text, table, QR code or barcode, then add your list here.</span>
       </div>
       <div class="bulk-tools">
         <button id="btnPaste">Paste a list…</button>

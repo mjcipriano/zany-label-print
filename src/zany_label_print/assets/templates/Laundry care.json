@@ -1,0 +1,58 @@
+{
+ "label": {
+  "width_mm": 50,
+  "height_mm": 30,
+  "rotate": 0
+ },
+ "elements": [
+  {
+   "type": "border",
+   "style": "stitched",
+   "margin": 1,
+   "line_width": 0.5
+  },
+  {
+   "type": "icon",
+   "name": "label:wash_30",
+   "x": 5,
+   "y": 5,
+   "w": 10,
+   "h": 10
+  },
+  {
+   "type": "icon",
+   "name": "label:no_tumble_dry",
+   "x": 16,
+   "y": 5,
+   "w": 10,
+   "h": 10
+  },
+  {
+   "type": "icon",
+   "name": "label:iron_low",
+   "x": 27,
+   "y": 5,
+   "w": 10,
+   "h": 10
+  },
+  {
+   "type": "icon",
+   "name": "label:no_bleach",
+   "x": 38,
+   "y": 5,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "type": "text",
+   "text": "100% cotton · made by hand",
+   "x": 4,
+   "y": 17,
+   "w": 42,
+   "h": 7,
+   "size": "auto",
+   "align": "center",
+   "valign": "middle"
+  }
+ ]
+}

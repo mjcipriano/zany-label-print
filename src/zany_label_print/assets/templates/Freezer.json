@@ -1,0 +1,70 @@
+{
+ "label": {
+  "width_mm": 50,
+  "height_mm": 30,
+  "rotate": 0
+ },
+ "elements": [
+  {
+   "type": "border",
+   "style": "line_rounded",
+   "margin": 1.5,
+   "line_width": 0.5
+  },
+  {
+   "type": "icon",
+   "name": "label:frozen_snowflake",
+   "x": 3.5,
+   "y": 4,
+   "w": 11,
+   "h": 11
+  },
+  {
+   "type": "text",
+   "text": "Bolognese",
+   "x": 16,
+   "y": 3.5,
+   "w": 31,
+   "h": 9,
+   "size": "auto",
+   "align": "left",
+   "valign": "middle",
+   "bold": true,
+   "wrap": false
+  },
+  {
+   "type": "line",
+   "x": 16,
+   "y": 13,
+   "w": 30,
+   "h": 1,
+   "direction": "horizontal",
+   "line_width": 0.3
+  },
+  {
+   "type": "text",
+   "text": "Frozen {{date:DD MMM YYYY}}",
+   "x": 16,
+   "y": 14.5,
+   "w": 31,
+   "h": 5,
+   "size": "auto",
+   "align": "left",
+   "valign": "middle",
+   "wrap": false
+  },
+  {
+   "type": "text",
+   "text": "Use by {{date+3m:DD MMM YYYY}}",
+   "x": 3.5,
+   "y": 20.5,
+   "w": 43,
+   "h": 6,
+   "size": "auto",
+   "align": "left",
+   "valign": "middle",
+   "bold": true,
+   "wrap": false
+  }
+ ]
+}

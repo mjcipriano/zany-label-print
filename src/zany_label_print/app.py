@@ -17,7 +17,9 @@ from starlette.responses import FileResponse, JSONResponse, Response
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
-from . import __version__, bulk, fonts, icons, protocol, render, service, store
+import functools
+
+from . import __version__, borders, bulk, fonts, icons, protocol, render, service, store
 from .printer import PrinterError
 
 WEB = Path(__file__).parent / "web"
@@ -54,6 +56,8 @@ def _state() -> dict:
         "model": {"name": model.name, "head_mm": round(model.head_mm, 1), "max_density": model.max_density, "verified": model.verified},
         "models": [{"name": m.name, "verified": m.verified, "head_mm": round(m.head_mm, 1)} for m in protocol.MODELS.values()],
         "label_sizes": render.LABEL_SIZES,
+        "icon_total": icons.total(),
+        "border_total": len(borders.CATALOG),
         "templates": store.list_templates(),
         "designs": store.list_designs(),
     }
@@ -80,6 +84,8 @@ async def api_config(request: Request):
         for key in ("offset_x_mm", "offset_y_mm"):
             if key in body:
                 cfg[key] = max(-10.0, min(10.0, float(body[key])))
+        if "counter" in body:
+            cfg["counter"] = max(0, min(10**9, int(body["counter"])))
     except (TypeError, ValueError) as e:
         return _error(e)
     store.save_config(cfg)
@@ -100,21 +106,52 @@ async def api_render(request: Request):
             "height": image.height,
             "warnings": warnings,
             "placeholders": render.placeholders(design),
+            "uses_counter": render.uses_counter(design),
         }
     )
 
 
 async def api_icons(request: Request):
-    q = request.query_params.get("q", "")
-    return JSONResponse({"names": icons.search(q, 240), "total": len(icons.codepoints())})
+    p = request.query_params
+    found = await asyncio.to_thread(icons.search, p.get("q", ""), 300, p.get("set") or None, p.get("category") or None)
+    return JSONResponse({"icons": found, "total": icons.total(), "sets": icons.sets(), "categories": icons.categories()})
 
 
 async def api_icon(request: Request):
     try:
-        img = icons.render(request.path_params["name"], int(request.query_params.get("size", 40)))
+        img = icons.render(request.query_params.get("id", ""), max(16, min(256, int(request.query_params.get("size", 40)))))
     except ValueError as e:
         return _error(e, 404)
     return Response(render.png_bytes(img), media_type="image/png", headers={"Cache-Control": "max-age=86400"})
+
+
+async def api_borders(request: Request):
+    p = request.query_params
+    return JSONResponse({"borders": borders.search(p.get("q", ""), 400, p.get("category") or None), "categories": borders.categories(), "total": len(borders.CATALOG)})
+
+
+@functools.lru_cache(maxsize=512)
+def _border_thumb(style: str) -> bytes:
+    design = {"label": {"width_mm": 50, "height_mm": 30}, "elements": [{"type": "border", "style": style, "margin": 1.5, "line_width": 0.5}]}
+    image, _ = render.render(design)
+    return render.png_bytes(image.resize((200, 120)))
+
+
+async def api_border_thumb(request: Request):
+    try:
+        borders.resolve(request.path_params["style"])
+    except ValueError as e:
+        return _error(e, 404)
+    return Response(_border_thumb(request.path_params["style"]), media_type="image/png", headers={"Cache-Control": "max-age=86400"})
+
+
+async def api_design_thumb(request: Request):
+    try:
+        image, _ = await asyncio.to_thread(service.preview, store.load_design(request.path_params["name"]), None)
+    except USER_ERRORS as e:
+        return _error(e, 404)
+    image.thumbnail((240, 240))
+    return Response(render.png_bytes(image), media_type="image/png", headers={"Cache-Control": "no-cache"})
 
 
 async def api_designs(request: Request):
@@ -180,13 +217,13 @@ async def api_status(request: Request):
         return _error(PrinterError(f"Bluetooth problem: {e}"), 503)
 
 
-async def _run_job(job: dict, jobs):
+async def _run_job(job: dict, prepared: service.Prepared):
     def progress(done, total):
         job["done"], job["total"] = done, total
 
     try:
         job["done"] = 0
-        await service.print_bitmaps(jobs, job.get("density"), progress)
+        await service.run(prepared, job.get("density"), progress)
         job["state"] = "done"
     except asyncio.CancelledError:
         job["state"], job["error"] = "cancelled", "Stopped"
@@ -196,25 +233,82 @@ async def _run_job(job: dict, jobs):
         job["state"], job["error"] = "error", f"Bluetooth problem: {e}"
 
 
-async def api_print(request: Request):
-    body = await request.json()
-    design = body.get("design") or {}
-    try:
-        copies = int(body.get("copies", 1))
-        if not 1 <= copies <= 500:
-            raise ValueError("Copies must be between 1 and 500")
-        if body.get("rows") is not None:
-            jobs = await asyncio.to_thread(service.bulk_bitmaps, design, body["rows"], copies, body.get("copies_column") or None)
-        else:
-            jobs = [(await asyncio.to_thread(service.render_for_print, design, body.get("data")), copies)]
-    except USER_ERRORS as e:
-        return _error(e)
+def _start_job(prepared: service.Prepared, density=None) -> JSONResponse:
     if any(j["state"] == "printing" for j in _jobs.values()):
         return _error(PrinterError("A print job is already running"), 409)
-    job = {"id": next(_job_ids), "state": "printing", "done": 0, "total": sum(c for _, c in jobs), "error": None, "density": body.get("density")}
+    job = {"id": next(_job_ids), "state": "printing", "done": 0, "total": prepared.labels, "error": None, "density": density}
     _jobs[job["id"]] = job
-    job["task"] = asyncio.create_task(_run_job(job, jobs))
+    job["task"] = asyncio.create_task(_run_job(job, prepared))
     return JSONResponse({k: v for k, v in job.items() if k != "task"})
+
+
+def _prepare_from(body: dict) -> service.Prepared:
+    copies = int(body.get("copies", 1))
+    if not 1 <= copies <= 500:
+        raise ValueError("Copies must be between 1 and 500")
+    return service.prepare(body.get("design") or {}, copies, body.get("data"), body.get("rows"), body.get("copies_column") or None, body.get("title"))
+
+
+async def api_print(request: Request):
+    body = await request.json()
+    try:
+        prepared = await asyncio.to_thread(_prepare_from, body)
+    except USER_ERRORS as e:
+        return _error(e)
+    return _start_job(prepared, body.get("density"))
+
+
+async def api_alignment(request: Request):
+    body = await request.json()
+    label = body.get("label") or {}
+    try:
+        design = service.alignment_design(label.get("width_mm", 50), label.get("height_mm", 30), label.get("rotate", 0))
+        prepared = await asyncio.to_thread(service.prepare, design, 1, None, None, None, "Alignment test")
+    except USER_ERRORS as e:
+        return _error(e)
+    return _start_job(prepared, body.get("density"))
+
+
+async def api_export(request: Request):
+    """The labels as they would print: one PNG, or a PDF with a page per label."""
+    body = await request.json()
+    try:
+        prepared = await asyncio.to_thread(_prepare_from, {**body, "copies": 1})
+        images = [img for img, _ in prepared.jobs]
+        if body.get("format") == "pdf":
+            data, mime, ext = service.export_pdf(images), "application/pdf", "pdf"
+        else:
+            data, mime, ext = render.png_bytes(images[0]), "image/png", "png"
+    except USER_ERRORS as e:
+        return _error(e)
+    return JSONResponse({"data": f"data:{mime};base64," + base64.b64encode(data).decode(), "ext": ext, "pages": len(images)})
+
+
+async def api_history(request: Request):
+    if request.method == "DELETE":
+        store.clear_history()
+    return JSONResponse({"history": store.list_history()})
+
+
+async def api_history_item(request: Request):
+    try:
+        entry = store.load_history(request.path_params["id"])
+    except USER_ERRORS as e:
+        return _error(e, 404)
+    if request.method == "POST":  # print it again
+        try:
+            prepared = await asyncio.to_thread(service.prepare, entry["design"], entry.get("copies") or 1, entry.get("data"), entry.get("row_data"), entry.get("copies_column"), entry.get("title"))
+        except USER_ERRORS as e:
+            return _error(e)
+        return _start_job(prepared)
+    return JSONResponse(entry)
+
+
+async def api_history_thumb(request: Request):
+    png = store.history_thumbnail(request.path_params["id"])
+    if png is None:
+        return _error(KeyError("no picture"), 404)
+    return Response(png, media_type="image/png")
 
 
 async def api_job(request: Request):
@@ -234,7 +328,15 @@ def create_app() -> Starlette:
         Route("/api/config", api_config, methods=["POST"]),
         Route("/api/render", api_render, methods=["POST"]),
         Route("/api/icons", api_icons),
-        Route("/api/icon/{name}.png", api_icon),
+        Route("/api/icon.png", api_icon),
+        Route("/api/borders", api_borders),
+        Route("/api/border/{style}.png", api_border_thumb),
+        Route("/api/design-thumb/{name}.png", api_design_thumb),
+        Route("/api/alignment", api_alignment, methods=["POST"]),
+        Route("/api/export", api_export, methods=["POST"]),
+        Route("/api/history", api_history, methods=["GET", "DELETE"]),
+        Route("/api/history/{id}.png", api_history_thumb),
+        Route("/api/history/{id}", api_history_item, methods=["GET", "POST"]),
         Route("/api/designs", api_designs, methods=["GET", "POST"]),
         Route("/api/designs/{name}", api_design, methods=["GET", "DELETE"]),
         Route("/api/bulk/parse", api_bulk_parse, methods=["POST"]),

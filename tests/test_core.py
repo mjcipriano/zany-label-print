@@ -4,7 +4,7 @@ import struct
 import pytest
 from PIL import Image
 
-from zany_label_print import bulk, icons, protocol, render, service, store
+from zany_label_print import borders, bulk, icons, protocol, render, service, store
 
 
 @pytest.fixture(autouse=True)
@@ -156,11 +156,113 @@ def test_xlsx(tmp_path):
 
 
 def test_icons():
-    assert "home" in icons.search("home")[:3]
-    assert len(icons.codepoints()) > 2000
-    assert icons.render("home", 40).getextrema()[0] == 0
+    assert icons.total() > 12000 and {s["id"] for s in icons.sets()} >= {"label", "mdi", "material", "fa", "ph"}
+    assert "material:home" in [r["id"] for r in icons.search("home", 8)]
+    assert icons.search("fridge", 3)[0]["id"] == "mdi:fridge"
+    assert all(r["set"] == "fa" for r in icons.search("dog", 20, set_id="fa"))
+    assert icons.search("trash") and icons.search("rubbish")  # synonyms
+    assert icons.search("zzzqqq") == []
+    for icon_id in ("home", "material:home", "mdi:fridge", "fa:house", "ph:house", "label:fragile_glass"):
+        lo, hi = icons.render(icon_id, 48).getextrema()
+        assert (lo, hi) == (0, 255), icon_id
     with pytest.raises(ValueError, match="Similar"):
         icons.render("homee", 40)
+
+
+def test_label_pack_icons_all_draw():
+    pack = [r["id"] for r in icons.search("", 1000, set_id="label")]
+    assert len(pack) >= 150
+    for icon_id in pack:
+        img = icons.render(icon_id, 64)
+        black = sum(1 for v in img.getdata() if v == 0) / (64 * 64)
+        assert 0.03 < black < 0.85, icon_id
+
+
+def test_every_border_draws_at_several_sizes():
+    assert len(borders.CATALOG) >= 150
+    for w, h in ((50, 30), (30, 15), (40, 70)):
+        for style in borders.CATALOG:
+            img, warnings = render.render({"label": {"width_mm": w, "height_mm": h}, "elements": [{"type": "border", "style": style, "margin": 1.5}]})
+            assert not warnings, (style, warnings)
+            assert img.getextrema() == (0, 255), style
+    assert [b["id"] for b in borders.search("hearts")] == ["hearts"]
+    assert borders.resolve("rounded").id == "line_rounded" and borders.resolve("Double Rounded").id == "double_rounded"
+    assert sum(c["count"] for c in borders.categories()) == len(borders.CATALOG)
+    with pytest.raises(ValueError, match="Try"):
+        borders.resolve("wobbly")
+
+
+def test_smart_placeholders():
+    import datetime as dt
+
+    now = dt.datetime(2026, 1, 31, 9, 5)
+    sub = lambda text, data=None: render.substitute(text, data, now)
+    assert sub("{{date+7d}}") == "2026-02-07" and sub("{{date-1w}}") == "2026-01-24"
+    assert sub("{{date+1m}}") == "2026-02-28" and sub("{{date+1y:DD MMM YYYY}}") == "31 Jan 2027"
+    assert sub("{{date:dddd DD/MM}}") == "Saturday 31/01" and sub("{{time}}") == "09:05"
+    assert sub("{{counter:4}} {{name:upper}} {{price:%.2f}}", {"counter": 7, "name": "ada", "price": "3.5"}) == "0007 ADA 3.50"
+    assert sub("{{Date}}", {"date": "my own column"}) == "my own column"  # a column called date wins
+    design = {"elements": [{"type": "table", "rows": [["{{a}}", "{{date+3d}}"], ["{{counter}}", "{{b:upper}}"]]}]}
+    assert render.placeholders(design) == ["a", "b"] and render.uses_counter(design)
+
+
+def test_table_and_halftone():
+    design = {"label": {"width_mm": 50, "height_mm": 30}, "elements": [
+        {"type": "table", "x": 2, "y": 2, "w": 46, "h": 26, "rows": [["Item", "Qty"], ["{{thing}}", "2"]], "grid": "all"},
+    ]}
+    img, warnings = render.render(design, {"thing": "Bolts"})
+    assert not warnings and img.getextrema() == (0, 255)
+    grey = Image.new("L", (80, 80), 128)
+    import base64, io
+
+    buf = io.BytesIO()
+    grey.save(buf, "PNG")
+    src = "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+    for mode in ("dither", "halftone", "threshold"):
+        img, warnings = render.render({"label": {"width_mm": 20, "height_mm": 20}, "elements": [{"type": "image", "src": src, "mode": mode, "fit": "stretch"}]})
+        assert not warnings, warnings
+        black = sum(1 for v in img.getdata() if v == 0) / (img.width * img.height)
+        assert (0.35 < black < 0.65) if mode != "threshold" else black in (0.0, 1.0), (mode, black)
+
+
+def test_counter_history_and_reprint(monkeypatch):
+    sent = []
+
+    async def fake_print(jobs, density=None, on_progress=None):
+        sent.append(jobs)
+        return sum(c for _, c in jobs)
+
+    monkeypatch.setattr(service, "print_bitmaps", fake_print)
+    design = {"label": {"width_mm": 50, "height_mm": 30}, "elements": [{"type": "text", "text": "Box {{counter:3}}"}]}
+    assert asyncio.run(service.print_design(design, copies=3, title="Boxes")) == 3
+    assert len(sent[0]) == 3 and len({img.tobytes() for img, _ in sent[0]}) == 3  # every copy gets its own number
+    assert store.load_config()["counter"] == 4
+    plain = {"label": {"width_mm": 50, "height_mm": 30}, "elements": [{"type": "text", "text": "{{name}}"}]}
+    assert asyncio.run(service.print_bulk(plain, [{"name": "A"}, {"name": "B", "copies": "2"}], copies_column="copies")) == 3
+    assert store.load_config()["counter"] == 4
+    history = store.list_history()
+    assert [(e["title"], e["labels"], e["rows"]) for e in history] == [("", 3, 2), ("Boxes", 3, None)]
+    assert store.history_thumbnail(history[0]["id"])[:4] == b"\x89PNG"
+    assert asyncio.run(service.reprint(history[0]["id"])) == 3 and len(store.list_history()) == 3
+    assert asyncio.run(service.reprint(history[1]["id"])) == 3 and store.load_config()["counter"] == 7
+    store.clear_history()
+    assert store.list_history() == []
+
+    async def broken(jobs, density=None, on_progress=None):
+        raise service.PrinterError("lid open")
+
+    monkeypatch.setattr(service, "print_bitmaps", broken)
+    with pytest.raises(service.PrinterError):
+        asyncio.run(service.print_design(design))
+    assert store.load_config()["counter"] == 7 and store.list_history() == []  # a failed print uses no numbers
+
+
+def test_export_pdf_and_alignment():
+    design = service.alignment_design(50, 30)
+    prepared = service.prepare(design)
+    assert prepared.labels == 1 and prepared.next_counter is None
+    pdf = service.export_pdf([img for img, _ in service.prepare(store.load_design("Name badge"), rows=[{"name": "A"}, {"name": "B"}]).jobs])
+    assert pdf[:5] == b"%PDF-" and pdf.count(b"/Type /Page\n") + pdf.count(b"/Type /Page ") >= 2
 
 
 def test_store_roundtrip():
@@ -193,9 +295,26 @@ def test_web_api():
     assert r["image"].startswith("data:image/png;base64,") and (r["width"], r["height"]) == (400, 240)
     assert c.post("/api/render", json={"design": {"label": {"width_mm": 1}}}).status_code == 400
 
-    assert "home" in c.get("/api/icons?q=home").json()["names"]
-    assert c.get("/api/icon/home.png").headers["content-type"] == "image/png"
-    assert c.get("/api/icon/nope_nope.png").status_code == 404
+    found = c.get("/api/icons?q=home").json()
+    assert "material:home" in [i["id"] for i in found["icons"]] and found["total"] > 12000 and found["categories"]
+    assert all(i["set"] == "label" for i in c.get("/api/icons?set=label").json()["icons"])
+    assert c.get("/api/icon.png?id=mdi:fridge&size=48").headers["content-type"] == "image/png"
+    assert c.get("/api/icon.png?id=nope_nope").status_code == 404
+
+    assert len(c.get("/api/borders").json()["borders"]) >= 150
+    assert [b["id"] for b in c.get("/api/borders?q=hearts").json()["borders"]] == ["hearts"]
+    assert c.get("/api/border/hearts.png").headers["content-type"] == "image/png"
+    assert c.get("/api/border/nope.png").status_code == 404
+    assert c.get("/api/design-thumb/Name badge.png").headers["content-type"] == "image/png"
+
+    exported = c.post("/api/export", json={"design": design, "format": "pdf", "rows": [{"a": 1}, {"a": 2}]}).json()
+    assert exported["pages"] == 2 and exported["data"].startswith("data:application/pdf;base64,")
+    assert c.post("/api/export", json={"design": design}).json()["ext"] == "png"
+    assert c.get("/api/history").json() == {"history": []}
+    assert c.get("/api/history/123").status_code == 404
+    counted = {"label": {"width_mm": 50, "height_mm": 30}, "elements": [{"type": "text", "text": "{{counter}}"}]}
+    assert c.post("/api/render", json={"design": counted}).json()["uses_counter"] is True
+    assert c.post("/api/config", json={"counter": 41}).json()["config"]["counter"] == 41
 
     assert c.post("/api/bulk/parse", json={"text": "a,b\n1,2"}).json() == {"columns": ["a", "b"], "rows": [{"a": "1", "b": "2"}]}
     assert c.post("/api/bulk/parse", json={"text": ""}).status_code == 400
@@ -215,7 +334,15 @@ def test_mcp_tools():
 
     names = {t.name for t in asyncio.run(m.mcp.list_tools())}
     assert {"get_design_guide", "preview_label", "print_label", "print_bulk", "print_image", "search_icons",
-            "scan_printers", "select_printer", "printer_status", "save_design", "get_design", "list_designs"} <= names
+            "scan_printers", "select_printer", "printer_status", "save_design", "get_design", "list_designs",
+            "search_borders", "preview_choices", "export_labels", "print_history", "reprint", "set_counter", "print_alignment_test"} <= names
+    assert m.search_icons("fragile")["icons"][0] == "label:fragile_glass"
+    assert "hearts" in [b["id"] for b in m.search_borders("hearts")]
+    note, sheet = m.preview_choices(["mdi:fridge"], ["hearts", "ticket"])
+    assert "1=mdi:fridge" in note and "3=ticket" in note and sheet.data[:4] == b"\x89PNG"
+    with pytest.raises(m.ToolError, match="Similar"):
+        m.preview_choices(["homee"])
+    assert "42" in m.set_counter(42)
     assert "width_mm" in m.get_design_guide()
     note, image = m.preview_label("Name badge", {"name": "Ada"})
     assert "50 x 30 mm" in note and image.data[:4] == b"\x89PNG"

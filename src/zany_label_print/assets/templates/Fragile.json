@@ -1,0 +1,46 @@
+{
+ "label": {
+  "width_mm": 50,
+  "height_mm": 30,
+  "rotate": 0
+ },
+ "elements": [
+  {
+   "type": "border",
+   "style": "hazard_top_bottom",
+   "margin": 1,
+   "line_width": 0.5
+  },
+  {
+   "type": "icon",
+   "name": "label:fragile_glass",
+   "x": 3,
+   "y": 7.5,
+   "w": 15,
+   "h": 15
+  },
+  {
+   "type": "text",
+   "text": "FRAGILE",
+   "x": 19,
+   "y": 7,
+   "w": 28,
+   "h": 10,
+   "size": "auto",
+   "align": "left",
+   "valign": "middle",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "text": "Handle with care",
+   "x": 19,
+   "y": 17,
+   "w": 28,
+   "h": 6,
+   "size": "auto",
+   "align": "left",
+   "valign": "middle"
+  }
+ ]
+}

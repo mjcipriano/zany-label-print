@@ -11,7 +11,7 @@ import json
 from mcp.server.mcpserver import Image, MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 
-from . import __version__, bulk, fonts, icons, protocol, render, service, store
+from . import __version__, borders, bulk, fonts, icons, protocol, render, service, store
 
 INSTRUCTIONS = """\
 Zany Label Print designs and prints labels on a Niimbot Bluetooth label printer.
@@ -21,6 +21,8 @@ preview_label and LOOK at the picture, fix anything cramped or cut off, then pri
 For many labels from a list, put {{column}} placeholders in one design and call print_bulk
 (use dry_run first to see the labels). Printing uses real labels: preview before printing,
 and do not reprint to "check" - ask the user how it came out instead.
+Icons and borders: use search_icons / search_borders to find ids, and preview_choices to look
+at candidates before choosing. Never guess an icon id.
 Sizes are millimetres. The print is pure black and white at 8 dots per mm.
 """
 
@@ -104,9 +106,48 @@ def get_design_guide() -> str:
 
 @mcp.tool()
 @_friendly
-def search_icons(query: str = "", limit: int = 60) -> list[str]:
-    """Find icon names for {"type":"icon","name":...}. Query words must all appear in the name, e.g. "home", "battery", "arrow back"."""
-    return icons.search(query, max(1, min(limit, 300)))
+def search_icons(query: str = "", icon_set: str | None = None, category: str | None = None, limit: int = 40) -> dict:
+    """Find icon ids for {"type":"icon","name":...} among 12,000+ icons. Query words match icon
+    names and tags, plurals and common synonyms included, best matches first ("fridge",
+    "arrow up", "washing machine", "gluten"). icon_set: label (pack drawn for labels), mdi,
+    material, fa, ph. category narrows it down (the result lists the category names)."""
+    found = icons.search(query, max(1, min(limit, 300)), icon_set or None, category or None)
+    return {"icons": [r["id"] for r in found], "categories": [c["name"] for c in icons.categories()] if not found or not query else []}
+
+
+@mcp.tool()
+@_friendly
+def search_borders(query: str = "", category: str | None = None) -> list[dict]:
+    """Find border style ids for {"type":"border","style":...} among 150+ frames. Query words
+    match names and tags ("double", "hearts", "ticket", "warning"). Categories: Simple lines,
+    Double & triple, Dashed & dotted, Patterns, Motifs, Corners & bars, Layouts, Shapes."""
+    return borders.search(query, 200, category or None)
+
+
+@mcp.tool()
+@_friendly
+def preview_choices(icon_ids: list[str] | None = None, border_ids: list[str] | None = None) -> list:
+    """See what icons and/or borders look like before using them: returns one picture with up
+    to 24 of each, labelled in order. Use it to pick between search results."""
+    from PIL import Image as PILImage, ImageDraw
+
+    cells = []
+    for icon_id in (icon_ids or [])[:24]:
+        cells.append((icon_id, icons.render(icon_id, 96)))
+    for style in (border_ids or [])[:24]:
+        img, _ = render.render({"label": {"width_mm": 50, "height_mm": 30}, "elements": [{"type": "border", "style": style, "margin": 1.5}]})
+        cells.append((borders.resolve(style).id, img.resize((200, 120))))
+    if not cells:
+        raise ValueError("Give icon_ids and/or border_ids")
+    cols = min(6, len(cells))
+    cw, ch = 214, 150
+    sheet = PILImage.new("L", (cols * cw, ((len(cells) + cols - 1) // cols) * ch), 225)
+    d = ImageDraw.Draw(sheet)
+    for i, (name, img) in enumerate(cells):
+        x, y = (i % cols) * cw + 7, (i // cols) * ch + 6
+        sheet.paste(img, (x + (200 - img.width) // 2, y + (120 - img.height) // 2))
+        d.text((x, y + 124), f"{i + 1}. {name}"[:34], fill=0)
+    return ["In order: " + ", ".join(f"{i + 1}={n}" for i, (n, _) in enumerate(cells)), Image(data=render.png_bytes(sheet), format="png")]
 
 
 @mcp.tool()
@@ -161,7 +202,7 @@ def preview_label(design: dict | str, data: dict | None = None) -> list:
 async def print_label(design: dict | str, copies: int = 1, data: dict | None = None, density: int | None = None) -> str:
     """Print one label design on the printer (uses real labels). `copies` 1-500; `data` fills
     {{placeholders}}; `density` 1-5 is darkness (default: the user's setting). Preview first."""
-    printed = await service.print_design(_resolve(design), copies, data, density)
+    printed = await service.print_design(_resolve(design), copies, data, density, title=design if isinstance(design, str) and not design.strip().startswith("{") else None)
     return f"Printed {printed} label(s)."
 
 
@@ -190,8 +231,8 @@ async def print_bulk(
             rows = bulk.parse_file(file_path)
         else:
             raise ValueError("Give rows, csv_text or file_path")
-    jobs = service.bulk_bitmaps(d, rows, copies, copies_column)
-    total = sum(c for _, c in jobs)
+    prepared = service.prepare(d, copies, rows=rows, copies_column=copies_column)
+    jobs, total = prepared.jobs, prepared.labels
     if dry_run:
         columns = {str(k).lower() for r in rows for k in r}
         unused = [p for p in render.placeholders(d) if p.lower() not in columns]
@@ -199,8 +240,8 @@ async def print_bulk(
         if unused:
             note += f" WARNING: the design uses placeholders with no matching column: {', '.join(unused)}."
         return [note, _png(render.contact_sheet([img for img, _ in jobs[:9]]))]
-    printed = await service.print_bitmaps(jobs, density)
-    return [f"Printed {printed} label(s) from {len(jobs)} rows."]
+    printed = await service.run(prepared, density)
+    return [f"Printed {printed} label(s) from {len(rows)} rows."]
 
 
 @mcp.tool()
@@ -247,9 +288,63 @@ async def printer_status() -> dict:
     Also shows the chosen printer and settings. Use it to check the printer is reachable."""
     status = await service.printer_status()
     cfg = store.load_config()
-    status["settings"] = {k: cfg[k] for k in ("density", "offset_x_mm", "offset_y_mm")}
+    status["settings"] = {k: cfg[k] for k in ("density", "offset_x_mm", "offset_y_mm", "counter")}
     status["tested_model"] = protocol.MODELS[status["model"]].verified
     return status
+
+
+@mcp.tool()
+@_friendly
+def export_labels(design: dict | str, path: str, data: dict | None = None, rows: list[dict] | None = None, csv_text: str | None = None) -> str:
+    """Save labels to a file instead of printing: a .png of one label, or a .pdf with one page
+    per label at true size (give rows or csv_text for a whole list)."""
+    from pathlib import Path
+
+    if rows is None and csv_text:
+        rows = bulk.parse_text(csv_text)
+    prepared = service.prepare(_resolve(design), 1, data, rows)
+    images = [img for img, _ in prepared.jobs]
+    out = Path(path).expanduser()
+    if out.suffix.lower() == ".pdf":
+        out.write_bytes(service.export_pdf(images))
+    elif out.suffix.lower() == ".png":
+        images[0].save(out)
+    else:
+        raise ValueError("path must end in .pdf or .png")
+    return f"Saved {len(images) if out.suffix.lower() == '.pdf' else 1} label(s) to {out}"
+
+
+@mcp.tool()
+@_friendly
+def print_history(limit: int = 20) -> list[dict]:
+    """Recent print jobs (newest first) with their ids, for reprint."""
+    return store.list_history()[: max(1, min(limit, 60))]
+
+
+@mcp.tool()
+@_friendly
+async def reprint(history_id: str) -> str:
+    """Print a job from print_history again, exactly as before (uses real labels)."""
+    return f"Printed {await service.reprint(history_id)} label(s)."
+
+
+@mcp.tool()
+@_friendly
+def set_counter(value: int) -> str:
+    """Set the next number that {{counter}} will print."""
+    cfg = store.load_config()
+    cfg["counter"] = max(0, int(value))
+    store.save_config(cfg)
+    return f"The next label with a counter will print {cfg['counter']}"
+
+
+@mcp.tool()
+@_friendly
+async def print_alignment_test(width_mm: float = 50, height_mm: float = 30, rotate: int = 0) -> str:
+    """Print one test label with a frame 1 mm from each edge and a centre cross, to check that
+    prints are centred (uses one real label). Offsets are adjusted in the app's printer dialog."""
+    await service.print_design(service.alignment_design(width_mm, height_mm, rotate), 1, title="Alignment test")
+    return "Printed the alignment test."
 
 
 def main():

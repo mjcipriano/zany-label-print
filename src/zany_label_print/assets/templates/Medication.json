@@ -1,0 +1,57 @@
+{
+ "label": {
+  "width_mm": 50,
+  "height_mm": 30,
+  "rotate": 0
+ },
+ "elements": [
+  {
+   "type": "border",
+   "style": "line_rounded",
+   "margin": 1.5,
+   "line_width": 0.5
+  },
+  {
+   "type": "icon",
+   "name": "mdi:pill",
+   "x": 3.5,
+   "y": 3.5,
+   "w": 9,
+   "h": 9
+  },
+  {
+   "type": "text",
+   "text": "Vitamin D",
+   "x": 14,
+   "y": 3,
+   "w": 33,
+   "h": 9,
+   "size": "auto",
+   "align": "left",
+   "valign": "middle",
+   "bold": true
+  },
+  {
+   "type": "table",
+   "x": 3.5,
+   "y": 13.5,
+   "w": 43,
+   "h": 13,
+   "rows": [
+    [
+     "Morning",
+     "Noon",
+     "Night"
+    ],
+    [
+     "1",
+     "-",
+     "1"
+    ]
+   ],
+   "grid": "all",
+   "align": "center",
+   "bold_first_column": false
+  }
+ ]
+}

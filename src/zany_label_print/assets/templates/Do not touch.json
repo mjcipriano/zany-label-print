@@ -1,0 +1,35 @@
+{
+ "label": {
+  "width_mm": 50,
+  "height_mm": 30,
+  "rotate": 0
+ },
+ "elements": [
+  {
+   "type": "border",
+   "style": "hazard",
+   "margin": 1,
+   "line_width": 0.5
+  },
+  {
+   "type": "icon",
+   "name": "label:do_not_touch",
+   "x": 6,
+   "y": 7.5,
+   "w": 15,
+   "h": 15
+  },
+  {
+   "type": "text",
+   "text": "DO NOT\nTOUCH",
+   "x": 22,
+   "y": 7,
+   "w": 22,
+   "h": 16,
+   "size": "auto",
+   "align": "center",
+   "valign": "middle",
+   "bold": true
+  }
+ ]
+}

@@ -7,7 +7,7 @@
  "elements": [
   {
    "type": "border",
-   "style": "plain",
+   "style": "line_square",
    "margin": 1.5,
    "line_width": 0.4
   },

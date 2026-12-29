@@ -1,0 +1,61 @@
+{
+ "label": {
+  "width_mm": 50,
+  "height_mm": 30,
+  "rotate": 0
+ },
+ "elements": [
+  {
+   "type": "border",
+   "style": "dashed_rounded",
+   "margin": 1.5,
+   "line_width": 0.5
+  },
+  {
+   "type": "icon",
+   "name": "label:leftovers_box",
+   "x": 3.5,
+   "y": 8,
+   "w": 12,
+   "h": 12
+  },
+  {
+   "type": "text",
+   "text": "Leftovers",
+   "x": 17,
+   "y": 4,
+   "w": 30,
+   "h": 8,
+   "size": "auto",
+   "align": "left",
+   "valign": "middle",
+   "bold": true,
+   "wrap": false
+  },
+  {
+   "type": "text",
+   "text": "Made {{date:dddd DD MMM}}",
+   "x": 17,
+   "y": 13,
+   "w": 30,
+   "h": 5.5,
+   "size": "auto",
+   "align": "left",
+   "valign": "middle",
+   "wrap": false
+  },
+  {
+   "type": "text",
+   "text": "Eat by {{date+3d:dddd DD MMM}}",
+   "x": 17,
+   "y": 19,
+   "w": 30,
+   "h": 6.5,
+   "size": "auto",
+   "align": "left",
+   "valign": "middle",
+   "bold": true,
+   "wrap": false
+  }
+ ]
+}

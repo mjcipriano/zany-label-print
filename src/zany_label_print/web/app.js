@@ -48,6 +48,11 @@ let bulk = null; // {columns, rows}
 let rowIdx = 0;
 let dirty = false;
 const undoStack = [], redoStack = [];
+let lastStatus = null; // last printer status we read
+let clip = null; // copied element
+const stored = (key, dflt) => { try { return JSON.parse(localStorage.getItem(key)) ?? dflt; } catch { return dflt; } };
+const iconUrl = (id, size) => `/api/icon.png?id=${encodeURIComponent(id)}&size=${size}`;
+const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 let lastChange = { key: null, at: 0 };
 
 const snap = (v) => Math.round(v * 2) / 2;
@@ -98,6 +103,7 @@ async function drawPreview() {
     const r = await api("/api/render", { design, data: rowData() });
     if (seq !== previewSeq) return;
     $("#preview").src = r.image;
+    $("#counterWrap").hidden = !r.uses_counter;
     showWarnings(r.warnings);
   } catch (e) {
     if (seq === previewSeq) showWarnings([e.message]);
@@ -136,8 +142,8 @@ function layoutStage() {
     }
   }
   design.elements.forEach((el, i) => {
-    if (el.type === "border") return;
-    const box = h("div", { class: "ov" + (i === sel ? " sel" : "") }, h("div", { class: "handle" }));
+    if (el.type === "border" || el.hidden) return;
+    const box = h("div", { class: "ov" + (i === sel ? " sel" : "") + (el.locked ? " locked" : "") }, h("div", { class: "handle" }));
     placeOverlay(box, el);
     box.addEventListener("pointerdown", (ev) => startDrag(ev, i, box));
     ov.append(box);
@@ -159,8 +165,11 @@ function startDrag(ev, i, box) {
   ev.stopPropagation();
   if (sel !== i) { sel = i; refresh(); box = $("#overlays").querySelectorAll(".ov")[overlayIndex(i)]; }
   const el = design.elements[i];
+  if (el.locked) return;
   const resizing = ev.target.classList.contains("handle");
   const start = { px: ev.clientX, py: ev.clientY, ...boxOf(el) };
+  const others = design.elements.filter((o, j) => j !== i && o.type !== "border" && !o.hidden).map(boxOf);
+  const xLines = others.flatMap((b) => [b.x, b.x + b.w / 2, b.x + b.w]), yLines = others.flatMap((b) => [b.y, b.y + b.h / 2, b.y + b.h]);
   let moved = false;
   const move = (e) => {
     const dx = (e.clientX - start.px) / scale, dy = (e.clientY - start.py) / scale;
@@ -169,10 +178,15 @@ function startDrag(ev, i, box) {
       if (resizing) {
         el.w = Math.max(1, snap(start.w + dx));
         el.h = Math.max(1, snap(start.h + dy));
-      } else {
-        el.x = snap(start.x + dx);
-        el.y = snap(start.y + dy);
+      } else if (e.altKey) {
+        el.x = snap(start.x + dx); el.y = snap(start.y + dy);
         el.w = start.w; el.h = start.h;
+        showGuides();
+      } else {
+        const [x, gx] = snapAxis(start.x + dx, start.w, W(), xLines), [y, gy] = snapAxis(start.y + dy, start.h, H(), yLines);
+        el.x = x; el.y = y;
+        el.w = start.w; el.h = start.h;
+        showGuides(gx, gy);
       }
     };
     if (!moved) { change(apply, null); moved = true; } else { apply(); }
@@ -183,20 +197,40 @@ function startDrag(ev, i, box) {
   const up = () => {
     window.removeEventListener("pointermove", move);
     window.removeEventListener("pointerup", up);
+    showGuides();
     if (moved) localStorage.setItem("zlp-draft", JSON.stringify({ design, name: $("#designName").value }));
   };
   window.addEventListener("pointermove", move);
   window.addEventListener("pointerup", up);
 }
-const overlayIndex = (i) => design.elements.slice(0, i).filter((e) => e.type !== "border").length;
+const overlayIndex = (i) => design.elements.slice(0, i).filter((e) => e.type !== "border" && !e.hidden).length;
+
+// Snap a dragged box to the label centre and to the edges and centres of the other elements.
+function snapAxis(pos, size, total, lines) {
+  const tol = 5 / scale;
+  let best = null;
+  for (const line of [0, total / 2, total, ...lines])
+    for (const off of [0, size / 2, size]) {
+      const d = line - (pos + off);
+      if (Math.abs(d) < tol && (!best || Math.abs(d) < Math.abs(best.d))) best = { d, line };
+    }
+  return best ? [Math.round((pos + best.d) * 100) / 100, best.line] : [snap(pos), null];
+}
+function showGuides(gx, gy) {
+  document.querySelectorAll(".guide").forEach((g) => g.remove());
+  if (gx != null) $("#overlays").append(h("div", { class: "guide", style: `left:${gx * scale}px;top:0;bottom:0;width:1px` }));
+  if (gy != null) $("#overlays").append(h("div", { class: "guide", style: `top:${gy * scale}px;left:0;right:0;height:1px` }));
+}
 
 $("#stage").addEventListener("pointerdown", () => { if (sel !== -1) { sel = -1; refresh(); } });
 
 // ------------------------------------------------------------------ layers
-const LABELS = { text: "Text", image: "Picture", icon: "Icon", qr: "QR code", barcode: "Barcode", rect: "Box", ellipse: "Circle", line: "Line", border: "Border" };
+const LABELS = { text: "Text", image: "Picture", icon: "Icon", qr: "QR code", barcode: "Barcode", table: "Table", rect: "Box", ellipse: "Circle", line: "Line", border: "Border" };
+const iconName = (id) => String(id || "").split(":").pop().replaceAll("_", " ");
 function describe(el) {
   if (el.type === "text") return (el.text || "").split("\n")[0].slice(0, 24) || "Text";
-  if (el.type === "icon") return "Icon: " + el.name;
+  if (el.type === "icon") return "Icon: " + iconName(el.name);
+  if (el.type === "table") return "Table: " + ((el.rows || [[]])[0] || []).join(", ").slice(0, 18);
   if (el.type === "qr" || el.type === "barcode") return LABELS[el.type] + ": " + (el.data || "").slice(0, 16);
   return LABELS[el.type] || el.type;
 }
@@ -208,8 +242,11 @@ function renderLayers() {
   // top-most element first, like a stack of paper
   for (let i = design.elements.length - 1; i >= 0; i--) {
     const el = design.elements[i];
-    ul.append(h("li", { class: i === sel ? "sel" : "", onclick: () => { sel = i; refresh(); } },
+    const flag = (key, on, off, title) => h("button", { title, class: el[key] ? "on" : "", onclick: (e) => { e.stopPropagation(); change(() => { if (el[key]) delete el[key]; else el[key] = true; }); refresh(); } }, el[key] ? on : off);
+    ul.append(h("li", { class: (i === sel ? "sel" : "") + (el.hidden ? " off" : ""), onclick: () => { sel = i; refresh(); } },
       h("span", {}, describe(el)),
+      flag("hidden", "◌", "👁", el.hidden ? "Hidden: click to show (hidden things do not print)" : "Hide"),
+      flag("locked", "🔒", "🔓", el.locked ? "Locked: click to unlock" : "Lock in place"),
       h("button", { title: "Delete", onclick: (e) => { e.stopPropagation(); removeElement(i); } }, "✕")));
   }
 }
@@ -284,7 +321,8 @@ function renderProps() {
   if (!el) {
     $("#propsTitle").textContent = "Nothing selected";
     root.append(h("p", { class: "hint" }, "Click something on the label, or add an element from the left."),
-      h("p", { class: "hint" }, "Drag to move, drag the corner square to resize. Arrow keys nudge, Delete removes, Ctrl+Z undoes."));
+      h("p", { class: "hint" }, "Drag to move (it snaps to the centre and to other things; hold Alt to move freely). Drag the corner square to resize."),
+      h("p", { class: "hint" }, "Arrow keys nudge · Delete removes · Ctrl+Z undo · Ctrl+C / Ctrl+V copy · Ctrl+D duplicate · paste or drop a picture straight onto the label."));
     return;
   }
   $("#propsTitle").textContent = LABELS[el.type] || el.type;
@@ -292,8 +330,12 @@ function renderProps() {
 
   if (t === "text") {
     root.append(...field("Text", textInput(el, "text", true)));
-    if (bulk) root.append(h("div", { class: "checks" }, bulk.columns.map((c) =>
-      h("button", { type: "button", title: "Insert this column", onclick: () => { change(() => (el.text = (el.text || "") + `{{${c}}}`)); refresh(); } }, `{{${c}}}`))));
+    const insert = (code) => () => { change(() => (el.text = (el.text || "") + code)); refresh(); };
+    const smart = [["Today", "{{date}}", "Today's date, filled in when you print"], ["+7 days", "{{date+7d}}", "A date 7 days from the print day. Change the 7, or use w, m, y: {{date+3m}}"],
+      ["Day Mon", "{{date:DD MMM}}", "Date written your way: DD MM MMM MMMM YYYY dddd"], ["Time", "{{time}}", "The time when you print"], ["Counter", "{{counter:3}}", "A number that goes up with every label: 001, 002…"]];
+    root.append(h("div", { class: "chips" }, h("small", {}, "Insert:"),
+      smart.map(([label, code, title]) => h("button", { type: "button", title, onclick: insert(code) }, label)),
+      bulk ? bulk.columns.map((c) => h("button", { type: "button", class: "col", title: "Insert this column from your list", onclick: insert(`{{${c}}}`) }, c)) : null));
     root.append(...field("Font", select(el, "font", [["", "(default)"], ...fonts], "")));
     const auto = el.size === "auto" || el.size == null;
     const autoBox = h("input", { type: "checkbox" });
@@ -309,7 +351,7 @@ function renderProps() {
   if (t === "image") {
     root.append(h("div", { class: "actions" }, h("button", { type: "button", onclick: () => pickImage((src) => { change(() => (el.src = src)); refresh(); }) }, "Choose another picture…")));
     root.append(...field("Fit", select(el, "fit", [["contain", "Show all of it"], ["cover", "Fill the box (crop)"], ["stretch", "Stretch"]], "contain")));
-    root.append(...field("Convert to black & white", select(el, "mode", [["dither", "Dots (photos)"], ["threshold", "Solid (logos, drawings)"]], "dither")));
+    root.append(...field("Convert to black & white", select(el, "mode", [["dither", "Fine dots (photos)"], ["halftone", "Even dots (newspaper look)"], ["threshold", "Solid (logos, drawings)"]], "dither")));
     if (el.mode === "threshold") root.append(...field("Black/white cut-off", range(el, "threshold", 20, 235, 1, 128)));
     root.append(...field("Brightness", range(el, "brightness", 0.4, 2, 0.05, 1)));
     root.append(...field("Contrast", range(el, "contrast", 0.4, 2.5, 0.05, 1)));
@@ -317,9 +359,10 @@ function renderProps() {
   }
   if (t === "icon") {
     root.append(h("button", { type: "button", class: "iconbtn", onclick: () => pickIcon((name) => { change(() => (el.name = name)); refresh(); }) },
-      h("img", { src: `/api/icon/${encodeURIComponent(el.name)}.png?size=56`, alt: "" }), el.name, h("span", { class: "spacer" }), "Change…"));
+      h("img", { src: iconUrl(el.name, 56), alt: "" }), iconName(el.name), h("span", { class: "spacer" }), "Change…"));
   }
   if (t === "qr") {
+    root.append(h("div", { class: "actions" }, h("button", { type: "button", onclick: () => qrHelper((data) => { change(() => (el.data = data)); refresh(); }) }, "Wi-Fi, contact, phone, email…")));
     root.append(...field("What the code says (text or web address)", textInput(el, "data", true)));
     root.append(...field("Damage tolerance", select(el, "error", [["l", "Low (smallest code)"], ["m", "Medium"], ["q", "High"], ["h", "Highest"]], "m")));
   }
@@ -328,9 +371,22 @@ function renderProps() {
     root.append(...field("Type", select(el, "symbology", [["code128", "Code 128 (anything)"], ["code39", "Code 39"], ["ean13", "EAN-13 (12 digits)"], ["ean8", "EAN-8 (7 digits)"], ["upca", "UPC-A (11 digits)"], ["itf", "ITF (digits)"]], "code128")));
     root.append(h("div", { class: "checks" }, check(el, "show_text", "Show the value underneath", true)));
   }
+  if (t === "table") {
+    const ta = h("textarea", { rows: 6, spellcheck: "false" });
+    ta.value = (el.rows || []).map((r) => r.join(" | ")).join("\n");
+    ta.addEventListener("input", () => {
+      change(() => (el.rows = ta.value.split("\n").filter((l) => l.trim()).map((l) => l.split(/\s*\|\s*|\t/))), "p:rows");
+      renderLayers(); schedulePreview();
+    });
+    root.append(...field("Rows: one per line, cells separated by |", ta));
+    root.append(h("div", { class: "checks" }, check(el, "header", "First row is a heading", true), check(el, "bold_first_column", "Bold first column", true)));
+    root.append(...field("Lines", select(el, "grid", [["rows", "Between rows"], ["all", "Full grid"], ["outer", "Outline only"], ["none", "None"]], "rows")));
+    root.append(...field("Font", select(el, "font", [["", "(default)"], ...fonts], "")));
+  }
   if (t === "rect" || t === "ellipse" || t === "line" || t === "border") {
     if (t === "border") {
-      root.append(...field("Style", select(el, "style", [["rounded", "Rounded"], ["plain", "Square"], ["double", "Double"], ["thick", "Thick"], ["dashed", "Dashed"]], "rounded")));
+      root.append(h("button", { type: "button", class: "iconbtn borderbtn", onclick: () => pickBorder((style) => { change(() => (el.style = style)); refresh(); }) },
+        h("img", { src: `/api/border/${encodeURIComponent(el.style || "line_rounded")}.png`, alt: "" }), h("span", { class: "spacer" }), "Change style…"));
       root.append(...field("Distance from edge (mm)", numInput(el, "margin", { min: 0, max: 10, fallback: 1 })));
     }
     if (t === "line") root.append(...field("Direction", select(el, "direction", [["horizontal", "Horizontal"], ["vertical", "Vertical"], ["down", "Diagonal ╲"], ["up", "Diagonal ╱"]], "horizontal")));
@@ -342,9 +398,16 @@ function renderProps() {
   if (t !== "border") {
     const b = boxOf(el);
     for (const k of ["x", "y", "w", "h"]) if (el[k] == null) el[k] = b[k];
-    root.append(h("label", {}, "Position and size (mm): left, top, width, height"),
-      h("div", { class: "row4" }, numInput(el, "x"), numInput(el, "y"), numInput(el, "w", { min: 1 }), numInput(el, "h", { min: 1 })));
-    if (t !== "line") root.append(...field("Turn", select(el, "rotate", [[0, "Upright"], [90, "90° clockwise"], [180, "Upside down"], [270, "90° anticlockwise"]], 0)));
+    const adv = h("details", { class: "adv" }, h("summary", {}, "Advanced: exact position, size, turn"),
+      h("label", {}, "Position and size (mm): left, top, width, height"),
+      h("div", { class: "row4" }, numInput(el, "x"), numInput(el, "y"), numInput(el, "w", { min: 1 }), numInput(el, "h", { min: 1 })),
+      t !== "line" ? field("Turn", select(el, "rotate", [[0, "Upright"], [90, "90° clockwise"], [180, "Upside down"], [270, "90° anticlockwise"]], 0)) : null,
+      h("div", { class: "actions" },
+        h("button", { type: "button", title: "Make it as wide as the label", onclick: () => { change(() => { el.x = 1.5; el.w = W() - 3; }); refresh(); } }, "Full width"),
+        h("button", { type: "button", title: "Make it fill the label", onclick: () => { change(() => { el.x = 1.5; el.y = 1.5; el.w = W() - 3; el.h = H() - 3; }); refresh(); } }, "Fill label")));
+    adv.open = stored("zlp-adv", false);
+    adv.addEventListener("toggle", () => localStorage.setItem("zlp-adv", JSON.stringify(adv.open)));
+    root.append(adv);
   }
 
   const i = sel;
@@ -377,55 +440,173 @@ function refresh() {
 }
 
 // ------------------------------------------------------------------ dialogs
-function dialog(title, build) {
+function dialog(title, build, cls) {
   const dlg = $("#dlg"), body = $("#dlgBody");
   const close = () => dlg.close();
+  dlg.className = cls || "";
   body.replaceChildren(h("h2", {}, title), ...[build(close)].flat());
   if (!dlg.open) dlg.showModal();
   return close;
 }
 const dlgActions = (...buttons) => h("div", { class: "dlg-actions" }, buttons);
 
+function loadImageFile(file, done) {
+  const img = new Image();
+  img.onload = () => {
+    // keep saved designs small: labels never need more than about 1000 dots
+    const k = Math.min(1, 1000 / Math.max(img.width, img.height));
+    const c = h("canvas", { width: Math.round(img.width * k), height: Math.round(img.height * k) });
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(img, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(img.src);
+    done(c.toDataURL("image/png"), img.width / img.height);
+  };
+  img.onerror = () => toast("That file is not a picture this app can read", true);
+  img.src = URL.createObjectURL(file);
+}
+
 function pickImage(done) {
   const input = $("#imageFile");
   input.value = "";
-  input.onchange = () => {
-    const file = input.files[0];
-    if (!file) return;
-    const img = new Image();
-    img.onload = () => {
-      // keep saved designs small: labels never need more than about 1000 dots
-      const k = Math.min(1, 1000 / Math.max(img.width, img.height));
-      const c = h("canvas", { width: Math.round(img.width * k), height: Math.round(img.height * k) });
-      const ctx = c.getContext("2d");
-      ctx.fillStyle = "#fff";
-      ctx.fillRect(0, 0, c.width, c.height);
-      ctx.drawImage(img, 0, 0, c.width, c.height);
-      URL.revokeObjectURL(img.src);
-      done(c.toDataURL("image/png"), img.width / img.height);
-    };
-    img.onerror = () => toast("That file is not a picture this browser can read", true);
-    img.src = URL.createObjectURL(file);
-  };
+  input.onchange = () => { if (input.files[0]) loadImageFile(input.files[0], done); };
   input.click();
 }
 
+function addImage(src, ratio) {
+  const w = W(), ht = H();
+  let bw = w * 0.7, bh = bw / ratio;
+  if (bh > ht * 0.8) { bh = ht * 0.8; bw = bh * ratio; }
+  change(() => design.elements.push({ type: "image", src, x: snap((w - bw) / 2), y: snap((ht - bh) / 2), w: snap(bw), h: snap(bh), fit: "contain", mode: "dither" }));
+  sel = design.elements.length - 1;
+  refresh();
+}
+
+const chip = (label, on, onclick, title) => h("button", { type: "button", class: "chip" + (on ? " on" : ""), onclick, title }, label);
+
+// Icon picker: search by word, narrow by collection or topic, keep favourites and recent picks.
 function pickIcon(done) {
-  let timer;
+  let timer, set = "", category = "", view = "all", meta = null, seq = 0;
+  const favs = () => stored("zlp-icon-favs", []);
   const grid = h("div", { class: "icon-grid" });
   const count = h("span", { class: "hint" });
-  const load = async (q) => {
-    const r = await api("/api/icons?q=" + encodeURIComponent(q));
-    count.textContent = q ? `${r.names.length} shown` : `${r.total} icons, type to search`;
-    grid.replaceChildren(...r.names.map((name) =>
-      h("button", { type: "button", title: name, onclick: () => { close(); done(name); } },
-        h("img", { src: `/api/icon/${encodeURIComponent(name)}.png?size=40`, loading: "lazy", alt: "" }), h("span", {}, name.replaceAll("_", " ")))));
+  const bar = h("div", { class: "chips" });
+  const cats = h("select", {}, h("option", { value: "" }, "All topics"));
+  const search = h("input", { type: "search", placeholder: "Search 12,000 icons: fridge, cable, fragile, dog, warning…", style: "flex:1" });
+  const choose = (id) => {
+    localStorage.setItem("zlp-icon-recent", JSON.stringify([id, ...stored("zlp-icon-recent", []).filter((x) => x !== id)].slice(0, 48)));
+    close();
+    done(id);
   };
-  const search = h("input", { type: "text", placeholder: "Search icons: home, wifi, warning, pets…", style: "width:100%" });
-  search.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => load(search.value).catch(fail), 180); });
-  const close = dialog("Choose an icon", () => [search, count, grid, dlgActions(h("button", {}, "Cancel"))]);
-  load("").catch(fail);
+  const cell = (id) => {
+    const star = h("i", { class: "star" + (favs().includes(id) ? " on" : ""), title: "Favourite", onclick: (e) => {
+      e.stopPropagation();
+      const list = favs();
+      localStorage.setItem("zlp-icon-favs", JSON.stringify(list.includes(id) ? list.filter((x) => x !== id) : [id, ...list]));
+      star.classList.toggle("on");
+    } }, "★");
+    return h("button", { type: "button", title: id, onclick: () => choose(id) }, star,
+      h("img", { src: iconUrl(id, 48), loading: "lazy", alt: "" }), h("span", {}, iconName(id)));
+  };
+  const drawBar = () => bar.replaceChildren(
+    chip("All", view === "all" && !set, () => { view = "all"; set = ""; load(); }),
+    chip("★ Favourites", view === "favs", () => { view = "favs"; load(); }),
+    chip("Recent", view === "recent", () => { view = "recent"; load(); }),
+    h("span", { class: "sep" }),
+    ...(meta ? meta.sets.map((s) => chip(s.label, view === "all" && set === s.id, () => { view = "all"; set = s.id; load(); }, `${s.count} icons`)) : []));
+  const load = async () => {
+    const mine = ++seq;
+    drawBar();
+    if (view !== "all") {
+      const ids = view === "favs" ? favs() : stored("zlp-icon-recent", []);
+      count.textContent = ids.length ? plural(ids.length, "icon") : view === "favs" ? "No favourites yet: click the star on any icon." : "Icons you use will show up here.";
+      return grid.replaceChildren(...ids.map(cell));
+    }
+    const q = search.value.trim();
+    const r = await api(`/api/icons?q=${encodeURIComponent(q)}&set=${set}&category=${encodeURIComponent(category)}`);
+    if (mine !== seq) return;
+    if (!meta) {
+      meta = r;
+      cats.append(...r.categories.map((c) => h("option", { value: c.name }, `${c.name} (${c.count})`)));
+      drawBar();
+    }
+    count.textContent = r.icons.length ? (q || set || category ? `${r.icons.length}${r.icons.length >= 300 ? "+" : ""} found` : `${r.total.toLocaleString()} icons. Type a word, or pick a topic.`) : "Nothing found. Try another word, or fewer words.";
+    grid.replaceChildren(...r.icons.map((i) => cell(i.id)));
+  };
+  search.addEventListener("input", () => { view = "all"; clearTimeout(timer); timer = setTimeout(() => load().catch(fail), 160); });
+  cats.addEventListener("change", () => { category = cats.value; view = "all"; load().catch(fail); });
+  const close = dialog("Choose an icon", () => [h("div", { class: "pickbar" }, search, cats), bar, count, grid, dlgActions(h("button", {}, "Cancel"))], "wide");
+  load().catch(fail);
   search.focus();
+}
+
+// Border picker: every frame as a little picture.
+function pickBorder(done) {
+  let category = "", timer, meta = null;
+  const grid = h("div", { class: "border-grid" });
+  const bar = h("div", { class: "chips" });
+  const count = h("span", { class: "hint" });
+  const search = h("input", { type: "search", placeholder: "Search borders: double, dotted, hearts, ticket, warning…", style: "flex:1" });
+  const load = async () => {
+    const r = await api(`/api/borders?q=${encodeURIComponent(search.value.trim())}&category=${encodeURIComponent(category)}`);
+    meta = meta || r;
+    bar.replaceChildren(chip("All", !category, () => { category = ""; load(); }), ...meta.categories.map((c) => chip(c.name, category === c.name, () => { category = c.name; load(); }, `${c.count} borders`)));
+    count.textContent = r.borders.length ? `${r.borders.length} of ${r.total} borders` : "Nothing found. Try another word.";
+    grid.replaceChildren(...r.borders.map((b) => h("button", { type: "button", title: b.name, onclick: () => { close(); done(b.id); } },
+      h("img", { src: `/api/border/${b.id}.png`, loading: "lazy", alt: "" }), h("span", {}, b.name))));
+  };
+  search.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => load().catch(fail), 160); });
+  const close = dialog("Choose a border", () => [h("div", { class: "pickbar" }, search), bar, count, grid, dlgActions(h("button", {}, "Cancel"))], "wide");
+  load().catch(fail);
+  search.focus();
+}
+
+// QR helper: builds the text that phones understand for Wi-Fi, contacts and so on.
+function qrHelper(done) {
+  const kinds = {
+    wifi: ["Wi-Fi network (scan to join)", [["ssid", "Network name"], ["pass", "Password"], ["sec", "Security", ["WPA", "WEP", "nopass"]]]],
+    url: ["Web address", [["url", "Address", null, "https://"]]],
+    phone: ["Phone number", [["tel", "Number"]]],
+    sms: ["Text message", [["tel", "Number"], ["body", "Message"]]],
+    email: ["Email", [["to", "To"], ["subject", "Subject"]]],
+    contact: ["Contact card", [["name", "Name"], ["tel", "Phone"], ["mail", "Email"], ["org", "Company"]]],
+    geo: ["Map location", [["lat", "Latitude"], ["lon", "Longitude"]]],
+  };
+  const kind = h("select", {}, Object.entries(kinds).map(([k, v]) => h("option", { value: k }, v[0])));
+  const form = h("div", { class: "dlg-form" });
+  let inputs = {};
+  const draw = () => {
+    inputs = {};
+    form.replaceChildren(...kinds[kind.value][1].flatMap(([key, label, options, value]) => {
+      inputs[key] = options ? h("select", {}, options.map((o) => h("option", {}, o))) : h("input", { type: "text", value: value || "" });
+      return [h("label", {}, label), inputs[key]];
+    }));
+  };
+  const esc = (v) => v.replace(/([\\;,:"])/g, "\\$1");
+  const build = () => {
+    const v = Object.fromEntries(Object.entries(inputs).map(([k, i]) => [k, i.value.trim()]));
+    switch (kind.value) {
+      case "wifi": return v.ssid && `WIFI:T:${v.sec};S:${esc(v.ssid)};${v.sec === "nopass" ? "" : `P:${esc(v.pass)};`};`;
+      case "url": return v.url.length > 8 && v.url;
+      case "phone": return v.tel && `tel:${v.tel.replace(/[^+\d]/g, "")}`;
+      case "sms": return v.tel && `SMSTO:${v.tel.replace(/[^+\d]/g, "")}:${v.body}`;
+      case "email": return v.to && `mailto:${v.to}${v.subject ? "?subject=" + encodeURIComponent(v.subject) : ""}`;
+      case "contact": return v.name && `MECARD:N:${esc(v.name)};${v.tel ? `TEL:${esc(v.tel)};` : ""}${v.mail ? `EMAIL:${esc(v.mail)};` : ""}${v.org ? `ORG:${esc(v.org)};` : ""};`;
+      case "geo": return v.lat && v.lon && `geo:${v.lat},${v.lon}`;
+    }
+  };
+  kind.addEventListener("change", draw);
+  draw();
+  dialog("QR code helper", (close) => [
+    h("p", { class: "hint" }, "Pick what the code should do when someone scans it with a phone camera."),
+    kind, form,
+    dlgActions(h("button", {}, "Cancel"), h("button", { type: "button", class: "primary", onclick: () => {
+      const data = build();
+      if (!data) return toast("Fill in the first field", true);
+      close(); done(data);
+    } }, "Use this")),
+  ]);
 }
 
 // Enter in a one-line field must not close the dialog
@@ -444,18 +625,15 @@ function addElement(type) {
   };
   const sq = Math.min(w, ht) * 0.6;
   if (type === "text") push({ type, text: "Text", ...centred(w * 0.8, ht * 0.4), size: "auto", bold: true, align: "center", valign: "middle" });
-  else if (type === "image") pickImage((src, ratio) => {
-    let bw = w * 0.7, bh = bw / ratio;
-    if (bh > ht * 0.8) { bh = ht * 0.8; bw = bh * ratio; }
-    push({ type, src, ...centred(bw, bh), fit: "contain", mode: "dither" });
-  });
+  else if (type === "image") pickImage(addImage);
+  else if (type === "table") push({ type, rows: [["Item", "Value"], ["First", "1"], ["Second", "2"]], header: true, grid: "rows", ...centred(w * 0.85, ht * 0.75) });
   else if (type === "icon") pickIcon((name) => push({ type, name, ...centred(sq, sq) }));
   else if (type === "qr") push({ type, data: "https://example.com", ...centred(sq * 1.2, sq * 1.2) });
   else if (type === "barcode") push({ type, data: "12345678", symbology: "code128", show_text: true, ...centred(w * 0.85, ht * 0.45) });
   else if (type === "rect") push({ type, ...centred(w * 0.6, ht * 0.5), line_width: 0.4, radius: 1 });
   else if (type === "ellipse") push({ type, ...centred(sq, sq), line_width: 0.4 });
   else if (type === "line") push({ type, ...centred(w * 0.8, 2), direction: "horizontal", line_width: 0.4 });
-  else if (type === "border") push({ type, style: "rounded", margin: 1.5, line_width: 0.5 }, true);
+  else if (type === "border") pickBorder((style) => push({ type, style, margin: 1.5, line_width: 0.5 }, true));
 }
 document.querySelectorAll("[data-add]").forEach((b) => b.addEventListener("click", () => addElement(b.dataset.add)));
 
@@ -507,29 +685,173 @@ $("#btnOpen").addEventListener("click", async () => {
       try { setDesign(JSON.parse(await fileInput.files[0].text()), fileInput.files[0].name.replace(/\.json$/i, "")); close(); }
       catch { toast("That file is not a label design", true); }
     });
-    const item = (name, isTemplate) => h("div", { class: "item", onclick: () => open(name, isTemplate, close) },
-      h("span", {}, name), isTemplate ? h("small", {}, "template") :
-        h("button", { type: "button", class: "danger", title: "Delete this saved label", onclick: async (e) => {
-          e.stopPropagation();
-          if (!confirm(`Delete "${name}"?`)) return;
-          await api("/api/designs/" + encodeURIComponent(name), null, "DELETE").catch(fail);
-          e.target.closest(".item").remove();
-        } }, "Delete"));
-    return [
+    const card = (name, isTemplate) => h("div", { class: "tcard", "data-name": name.toLowerCase(), title: name, onclick: () => open(name, isTemplate, close) },
+      h("img", { src: `/api/design-thumb/${encodeURIComponent(name)}.png`, loading: "lazy", alt: "" }), h("span", {}, name),
+      isTemplate ? null : h("button", { type: "button", class: "danger", title: "Delete this saved label", onclick: async (e) => {
+        e.stopPropagation();
+        if (!confirm(`Delete "${name}"?`)) return;
+        await api("/api/designs/" + encodeURIComponent(name), null, "DELETE").catch(fail);
+        e.target.closest(".tcard").remove();
+      } }, "✕"));
+    const search = h("input", { type: "search", placeholder: "Search labels and templates…", style: "flex:1" });
+    const body = h("div", { class: "gallery-scroll" },
       h("h3", {}, "My labels"),
-      h("div", { class: "list" }, lists.designs.length ? lists.designs.map((n) => item(n, false)) : h("div", { class: "item hint" }, "Nothing saved yet")),
-      h("h3", {}, "Templates"),
-      h("div", { class: "list" }, lists.templates.map((n) => item(n, true))),
-      fileInput,
+      h("div", { class: "gallery" }, lists.designs.length ? lists.designs.map((n) => card(n, false)) : h("p", { class: "hint" }, "Nothing saved yet. Press Save to keep a label here.")),
+      h("h3", {}, `Templates (${lists.templates.length})`),
+      h("div", { class: "gallery" }, lists.templates.map((n) => card(n, true))));
+    search.addEventListener("input", () => body.querySelectorAll(".tcard").forEach((c) => (c.hidden = !search.value.toLowerCase().split(/\s+/).every((w) => c.dataset.name.includes(w)))));
+    setTimeout(() => search.focus());
+    return [
+      h("div", { class: "pickbar" }, search), body, fileInput,
       dlgActions(
         h("button", { type: "button", onclick: () => fileInput.click() }, "Import file…"),
-        h("button", { type: "button", onclick: () => {
-          const a = h("a", { href: URL.createObjectURL(new Blob([JSON.stringify(design, null, 1)], { type: "application/json" })), download: ($("#designName").value.trim() || "label") + ".json" });
-          a.click();
-        } }, "Export current…"),
+        h("button", { type: "button", onclick: () => download(URL.createObjectURL(new Blob([JSON.stringify(design, null, 1)], { type: "application/json" })), "json") }, "Export current…"),
         h("span", { class: "spacer" }), h("button", {}, "Close")),
     ];
-  });
+  }, "wide");
+});
+
+function download(href, ext) {
+  h("a", { href, download: ($("#designName").value.trim() || "label") + "." + ext }).click();
+}
+
+// ------------------------------------------------------------------ quick label
+// The simple way in: type the words, pick a look, done. Everything stays editable afterwards.
+function quickDesign(q) {
+  const w = W(), ht = H(), m = q.border ? 3.5 : 1.5;
+  const els = [];
+  if (q.border) els.push({ type: "border", style: q.border, margin: 1.5, line_width: 0.5 });
+  let x = m, y = m, bw = w - 2 * m, bh = ht - 2 * m;
+  if (q.layout === "icon-left" && q.icon) {
+    const side = snap(Math.min(bh, bw * 0.34));
+    els.push({ type: "icon", name: q.icon, x, y: snap((ht - side) / 2), w: side, h: side });
+    x += side + 1.5; bw -= side + 1.5;
+  } else if (q.layout === "icon-top" && q.icon) {
+    const side = snap(bh * 0.46);
+    els.push({ type: "icon", name: q.icon, x: snap((w - side) / 2), y, w: side, h: side });
+    y += side + 0.5; bh -= side + 0.5;
+  } else if (q.layout === "qr-right" && q.qr) {
+    const side = snap(Math.min(bh, bw * 0.42));
+    els.push({ type: "qr", data: q.qr, x: w - m - side, y: snap((ht - side) / 2), w: side, h: side });
+    bw -= side + 1.5;
+  }
+  const align = q.layout === "icon-left" || q.layout === "qr-right" ? "left" : "center";
+  const lines = (q.text || "").split("\n").filter((l) => l.trim());
+  if (lines.length > 1 && q.title) {
+    const top = snap(bh * 0.52);
+    els.push({ type: "text", text: lines[0], x, y, w: bw, h: top, size: "auto", bold: true, align, valign: "middle", wrap: false });
+    els.push({ type: "text", text: lines.slice(1).join("\n"), x, y: y + top, w: bw, h: bh - top, size: "auto", align, valign: "middle", wrap: false });
+  } else {
+    els.push({ type: "text", text: lines.join("\n") || "Text", x, y, w: bw, h: bh, size: "auto", bold: true, align, valign: "middle" });
+  }
+  return { label: { ...design.label }, elements: els };
+}
+
+$("#btnQuick").addEventListener("click", () => {
+  const q = stored("zlp-quick", { text: "", layout: "text", icon: "label:fragile_glass", border: "line_rounded", qr: "https://", title: true });
+  const text = h("textarea", { rows: 3, placeholder: "What should the label say?\nA second line becomes smaller text." });
+  text.value = q.text;
+  const img = h("img", { class: "quick-preview", alt: "Preview" });
+  const options = h("div", {});
+  let timer, seq = 0;
+  const update = () => {
+    q.text = text.value;
+    clearTimeout(timer);
+    timer = setTimeout(async () => {
+      const mine = ++seq;
+      const r = await api("/api/render", { design: quickDesign(q), data: null }).catch(() => null);
+      if (r && mine === seq) img.src = r.image;
+    }, 120);
+  };
+  const layouts = [["text", "Words only"], ["icon-left", "Icon at the left"], ["icon-top", "Icon on top"], ["qr-right", "QR code at the right"]];
+  const draw = () => {
+    const qrIn = h("input", { type: "text", value: q.qr, style: "width:100%", oninput: (e) => { q.qr = e.target.value; update(); } });
+    options.replaceChildren(...[
+      h("label", {}, "Layout"),
+      h("div", { class: "chips" }, layouts.map(([id, label]) => chip(label, q.layout === id, () => { q.layout = id; draw(); }))),
+      q.layout.startsWith("icon") ? h("button", { type: "button", class: "iconbtn", onclick: () => pickIcon((id) => { q.icon = id; reopen(); }) },
+        h("img", { src: iconUrl(q.icon, 56), alt: "" }), iconName(q.icon), h("span", { class: "spacer" }), "Change icon…") : null,
+      q.layout === "qr-right" ? h("div", {}, h("label", {}, "The QR code opens"), qrIn,
+        h("button", { type: "button", style: "margin-top:6px", onclick: () => qrHelper((data) => { q.qr = data; reopen(); }) }, "Wi-Fi, contact, phone…")) : null,
+      h("label", {}, "Border"),
+      h("div", { class: "chips" },
+        chip("None", !q.border, () => { q.border = ""; draw(); }),
+        ...["line_rounded", "double_rounded", "thick_thin_rounded", "dashed_rounded", "corner_brackets", "header_band", "hazard"].map((b) =>
+          h("button", { type: "button", class: "chip bchip" + (q.border === b ? " on" : ""), title: b.replaceAll("_", " "), onclick: () => { q.border = b; draw(); } }, h("img", { src: `/api/border/${b}.png`, alt: b }))),
+        chip("More…", false, () => pickBorder((b) => { q.border = b; reopen(); }))),
+      h("div", { class: "checks" }, h("label", {}, h("input", { type: "checkbox", checked: q.title, onchange: (e) => { q.title = e.target.checked; update(); } }), "Make the first line a big title"))].filter(Boolean));
+    update();
+  };
+  const reopen = () => { localStorage.setItem("zlp-quick", JSON.stringify(q)); $("#btnQuick").click(); };
+  text.addEventListener("input", update);
+  dialog("Quick label", (close) => [
+    h("div", { class: "quick" },
+      h("div", {}, text, options),
+      h("div", { class: "quick-side" }, img, h("p", { class: "hint" }, `${W()} × ${H()} mm. Change the size at the top of the main screen.`))),
+    dlgActions(h("button", {}, "Cancel"),
+      h("button", { type: "button", title: "Open it in the designer to move things around", onclick: () => use(close, false) }, "Edit in designer"),
+      h("button", { type: "button", class: "primary", onclick: () => use(close, true) }, "Print it")),
+  ], "wide");
+  const use = (close, print) => {
+    if (!text.value.trim()) return toast("Type what the label should say", true);
+    if (dirty && !confirm("Replace the label you are working on?")) return;
+    localStorage.setItem("zlp-quick", JSON.stringify(q));
+    const d = quickDesign(q);
+    setBulkQuiet();
+    setDesign(d, text.value.split("\n")[0].slice(0, 40));
+    dirty = true;
+    close();
+    if (print) startPrint({ copies: +$("#copies").value || 1, data: null });
+  };
+  draw();
+  text.focus();
+});
+const setBulkQuiet = () => { if (bulk) setBulk(null); };
+
+// ------------------------------------------------------------------ history and export
+$("#btnHistory").addEventListener("click", async () => {
+  const r = await api("/api/history").catch(fail);
+  if (!r) return;
+  dialog("Print history", (close) => [
+    h("p", { class: "hint" }, r.history.length ? "Everything you printed lately. Print it again, or open it to change it." : "Nothing printed yet. Labels you print will be listed here."),
+    h("div", { class: "list tall" }, r.history.map((e) => h("div", { class: "item hist" },
+      h("img", { src: `/api/history/${e.id}.png`, alt: "" }),
+      h("span", {}, h("b", {}, e.title || "Untitled label"), h("br"), h("small", {}, `${e.time} · ${plural(e.labels, "label")}${e.rows ? ` from ${plural(e.rows, "row")}` : ""}`)),
+      h("button", { type: "button", onclick: async () => {
+        if (dirty && !confirm("Open this label? Unsaved changes will be lost.")) return;
+        const full = await api("/api/history/" + e.id).catch(fail);
+        if (!full) return;
+        setBulkQuiet();
+        setDesign(full.design, full.title || "");
+        close();
+      } }, "Open"),
+      h("button", { type: "button", class: "primary", onclick: () => {
+        if (!confirm(`Print ${plural(e.labels, "label")} again?`)) return;
+        close();
+        runJob(() => api("/api/history/" + e.id, {}));
+      } }, "Print again")))),
+    dlgActions(r.history.length ? h("button", { type: "button", class: "danger", onclick: async () => { if (confirm("Forget all printed labels?")) { await api("/api/history", null, "DELETE").catch(fail); close(); } } }, "Clear history") : null,
+      h("span", { class: "spacer" }), h("button", {}, "Close")),
+  ]);
+});
+
+$("#btnExport").addEventListener("click", () => {
+  const go = async (format, all, close) => {
+    try {
+      const r = await api("/api/export", { design, format, ...(all ? { rows: bulk.rows } : { data: rowData() }) });
+      download(r.data, r.ext);
+      toast(r.ext === "pdf" ? `Saved a PDF with ${plural(r.pages, "page")}` : "Saved the picture");
+      close();
+    } catch (e) { fail(e); }
+  };
+  dialog("Export", (close) => [
+    h("p", { class: "hint" }, "Save the label exactly as it would print, to share it or print it somewhere else."),
+    h("div", { class: "dlg-form col" },
+      h("button", { type: "button", onclick: () => go("png", false, close) }, "Picture (PNG) of this label"),
+      h("button", { type: "button", onclick: () => go("pdf", false, close) }, "PDF of this label, at true size"),
+      bulk ? h("button", { type: "button", onclick: () => go("pdf", true, close) }, `PDF of all ${bulk.rows.length} labels in the list, one per page`) : null),
+    dlgActions(h("button", {}, "Close")),
+  ]);
 });
 
 // ------------------------------------------------------------------ bulk
@@ -619,8 +941,8 @@ function setJobStatus(text, isError) {
   s.className = isError ? "err" : "";
 }
 
-async function startPrint(body) {
-  if (jobTimer) return;
+async function runJob(start) {
+  if (jobTimer) return toast("A print job is already running", true);
   $("#btnPrint").disabled = $("#btnPrintAll").disabled = true;
   setJobStatus("Connecting to the printer…");
   const finish = () => {
@@ -630,30 +952,37 @@ async function startPrint(body) {
     $("#btnCancel").hidden = true;
   };
   try {
-    const job = await api("/api/print", { ...body, design, density: +$("#density").value });
+    const job = await start();
     jobId = job.id;
     $("#btnCancel").hidden = false;
     jobTimer = setInterval(async () => {
       try {
         const j = await api("/api/jobs/" + jobId);
-        if (j.state === "printing") return setJobStatus(j.done ? `Printing ${j.done} of ${j.total}…` : `Sending to the printer… (${j.total} label${j.total > 1 ? "s" : ""})`);
+        if (j.state === "printing") return setJobStatus(j.done ? `Printing ${j.done} of ${j.total}…` : `Sending to the printer… (${plural(j.total, "label")})`);
         finish();
-        if (j.state === "done") { setJobStatus(`Printed ${j.total} label${j.total > 1 ? "s" : ""}`); refreshPrinter(false); }
-        else setJobStatus(j.error || "Printing stopped", true);
+        if (j.state === "done") {
+          setJobStatus(`Printed ${plural(j.total, "label")}`);
+          refreshPrinter(true);
+          api("/api/state").then((st) => { app = st; $("#counter").value = app.config.counter; }).catch(() => {});
+        } else setJobStatus(j.error || "Printing stopped", true);
       } catch (e) { finish(); setJobStatus(e.message, true); }
     }, 500);
   } catch (e) { finish(); setJobStatus(e.message, true); }
 }
+const startPrint = (body) => runJob(() => api("/api/print", { ...body, design, density: +$("#density").value, title: $("#designName").value.trim() }));
 
 $("#btnPrint").addEventListener("click", () => startPrint({ copies: +$("#copies").value || 1, data: rowData() }));
 $("#btnPrintAll").addEventListener("click", () => {
   const copies = +$("#copies").value || 1, column = $("#copiesColumn").value;
   const total = bulk.rows.reduce((sum, r) => sum + (column && String(r[column]).trim() !== "" ? Math.max(0, parseInt(r[column]) || 0) : copies), 0);
-  if (!confirm(`Print ${total} label${total === 1 ? "" : "s"} from ${bulk.rows.length} rows?`)) return;
+  const left = lastStatus && lastStatus.label_roll ? lastStatus.label_roll.labels_left : null;
+  const short = left != null && left < total ? `\n\nThe roll in the printer only has about ${plural(left, "label")} left, so it will run out part-way.` : "";
+  if (!confirm(`Print ${plural(total, "label")} from ${plural(bulk.rows.length, "row")}?${short}`)) return;
   startPrint({ copies, rows: bulk.rows, copies_column: column || null });
 });
 $("#btnCancel").addEventListener("click", () => jobId && api("/api/jobs/" + jobId, null, "DELETE").catch(fail));
 
+$("#counter").addEventListener("change", (e) => api("/api/config", { counter: Math.max(0, +e.target.value || 0) }).then((st) => (app = st)).catch(fail));
 $("#density").addEventListener("input", (e) => ($("#densityVal").textContent = e.target.value));
 $("#density").addEventListener("change", (e) => api("/api/config", { density: +e.target.value }).catch(fail));
 
@@ -666,7 +995,7 @@ function showPrinter() {
 
 async function refreshPrinter(quiet) {
   try {
-    const s = await api("/api/printer/status");
+    const s = lastStatus = await api("/api/printer/status");
     const roll = s.label_roll && s.label_roll.labels_left != null ? ` · ${s.label_roll.labels_left} labels left` : "";
     const batt = s.battery_percent != null ? ` · battery ${s.battery_percent}%` : "";
     $("#printerLabel").textContent = `${s.name}${batt}${roll}`;
@@ -725,7 +1054,13 @@ $("#btnPrinter").addEventListener("click", () => {
         h("div", {}, h("label", {}, "Model"), model),
         h("div", {}, h("label", {}, "Shift print right (mm)"), offX),
         h("div", {}, h("label", {}, "Shift print down (mm)"), offY)),
-      h("p", { class: "hint" }, "The shift settings fix prints that come out off-centre.")),
+      h("p", { class: "hint" }, "The shift settings fix prints that come out off-centre. The test label has a frame that should sit 1 mm from every edge."),
+      h("div", { class: "row" }, h("button", { type: "button", onclick: async () => {
+        if (!confirm("Print one test label?")) return;
+        try { await api("/api/config", { offset_x_mm: +offX.value || 0, offset_y_mm: +offY.value || 0 }); } catch (e) { return fail(e); }
+        $("#dlg").close();
+        runJob(() => api("/api/alignment", { label: design.label, density: +$("#density").value }));
+      } }, "Print alignment test"))),
     dlgActions(h("button", { type: "button", onclick: async () => {
       try {
         const p = app.config.printer;
@@ -747,8 +1082,12 @@ window.addEventListener("keydown", (e) => {
   if (typing) return;
   if (mod && e.key.toLowerCase() === "z") { e.preventDefault(); restore(e.shiftKey ? redoStack : undoStack, e.shiftKey ? undoStack : redoStack); return; }
   if (mod && e.key.toLowerCase() === "y") { e.preventDefault(); restore(redoStack, undoStack); return; }
+  if (mod && e.key.toLowerCase() === "v" && clip) { e.preventDefault(); pasteElement(JSON.parse(clip)); return; }
   const el = design.elements[sel];
   if (!el) return;
+  if (mod && e.key.toLowerCase() === "c") { clip = JSON.stringify(el); toast("Copied"); return; }
+  if (mod && e.key.toLowerCase() === "x") { clip = JSON.stringify(el); removeElement(sel); return; }
+  if (mod && e.key.toLowerCase() === "d") { e.preventDefault(); pasteElement(JSON.parse(JSON.stringify(el))); return; }
   if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); removeElement(sel); }
   else if (e.key === "Escape") { sel = -1; refresh(); }
   else if (e.key.startsWith("Arrow") && el.type !== "border") {
@@ -764,6 +1103,32 @@ window.addEventListener("keydown", (e) => {
     layoutStage(); syncBoxInputs(); schedulePreview();
   }
 });
+function pasteElement(el) {
+  if (el.type !== "border") { el.x = (+el.x || 0) + 2; el.y = (+el.y || 0) + 2; }
+  delete el.locked;
+  change(() => design.elements.push(el));
+  sel = design.elements.length - 1;
+  clip = JSON.stringify(el); // the next paste lands a step further on
+  refresh();
+}
+
+// pictures: paste from the clipboard or drop a file on the label
+window.addEventListener("paste", (e) => {
+  if ($("#dlg").open) return;
+  const file = [...(e.clipboardData?.files || [])].find((f) => f.type.startsWith("image/"));
+  if (file) { e.preventDefault(); loadImageFile(file, addImage); }
+});
+const dropZone = document.querySelector(".stage-wrap");
+dropZone.addEventListener("dragover", (e) => { e.preventDefault(); dropZone.classList.add("drop"); });
+dropZone.addEventListener("dragleave", () => dropZone.classList.remove("drop"));
+dropZone.addEventListener("drop", (e) => {
+  e.preventDefault();
+  dropZone.classList.remove("drop");
+  const file = [...e.dataTransfer.files].find((f) => f.type.startsWith("image/"));
+  if (file) loadImageFile(file, addImage);
+  else toast("Drop a picture file (PNG, JPG…)", true);
+});
+
 window.addEventListener("beforeunload", (e) => { if (dirty) e.preventDefault(); });
 $("#designName").addEventListener("input", () => localStorage.setItem("zlp-draft", JSON.stringify({ design, name: $("#designName").value })));
 
@@ -773,6 +1138,7 @@ $("#designName").addEventListener("input", () => localStorage.setItem("zlp-draft
     app = await api("/api/state");
   } catch (e) { return fail(e); }
   $("#sizeSelect").replaceChildren(...app.label_sizes.map((s, i) => h("option", { value: i }, s.name)), h("option", { value: "custom" }, "Custom size"));
+  $("#counter").value = app.config.counter;
   $("#density").max = app.model.max_density;
   $("#density").value = $("#densityVal").textContent = Math.min(app.config.density, app.model.max_density);
   showPrinter();

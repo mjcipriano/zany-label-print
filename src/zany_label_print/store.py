@@ -14,7 +14,9 @@ DEFAULT_CONFIG = {
     "density": 3,
     "offset_x_mm": 0.0,
     "offset_y_mm": 0.0,
+    "counter": 1,
 }
+HISTORY_KEEP = 60
 
 
 def data_dir() -> Path:
@@ -27,6 +29,7 @@ def data_dir() -> Path:
     else:
         base = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "zany-label-print"
     (base / "designs").mkdir(parents=True, exist_ok=True)
+    (base / "history").mkdir(parents=True, exist_ok=True)
     return base
 
 
@@ -89,3 +92,50 @@ def delete_design(name: str) -> bool:
         path.unlink()
         return True
     return False
+
+
+# ---------------------------------------------------------------- print history
+
+
+def add_history(entry: dict, thumbnail_png: bytes | None = None) -> dict:
+    """Remember a finished print job so it can be printed again. Keeps the newest HISTORY_KEEP."""
+    import time
+
+    folder = data_dir() / "history"
+    entry = {**entry, "id": f"{int(time.time() * 1000)}", "time": time.strftime("%Y-%m-%d %H:%M")}
+    (folder / f"{entry['id']}.json").write_text(json.dumps(entry), encoding="utf-8")
+    if thumbnail_png:
+        (folder / f"{entry['id']}.png").write_bytes(thumbnail_png)
+    for old in sorted(folder.glob("*.json"), reverse=True)[HISTORY_KEEP:]:
+        old.unlink(missing_ok=True)
+        old.with_suffix(".png").unlink(missing_ok=True)
+    return entry
+
+
+def list_history() -> list[dict]:
+    """Newest first, without the designs themselves."""
+    out = []
+    for path in sorted((data_dir() / "history").glob("*.json"), reverse=True):
+        try:
+            e = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        out.append({k: e.get(k) for k in ("id", "time", "title", "labels", "rows")})
+    return out
+
+
+def load_history(entry_id: str) -> dict:
+    path = data_dir() / "history" / f"{re.sub(r'[^0-9]', '', str(entry_id))}.json"
+    if not path.is_file():
+        raise KeyError("That print is no longer in the history")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def history_thumbnail(entry_id: str) -> bytes | None:
+    path = data_dir() / "history" / f"{re.sub(r'[^0-9]', '', str(entry_id))}.png"
+    return path.read_bytes() if path.is_file() else None
+
+
+def clear_history():
+    for path in (data_dir() / "history").glob("*"):
+        path.unlink(missing_ok=True)

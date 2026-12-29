@@ -1,0 +1,48 @@
+{
+ "label": {
+  "width_mm": 50,
+  "height_mm": 30,
+  "rotate": 0
+ },
+ "elements": [
+  {
+   "type": "border",
+   "style": "double_rounded",
+   "margin": 1.5,
+   "line_width": 0.5
+  },
+  {
+   "type": "icon",
+   "name": "label:spice_jar",
+   "x": 4,
+   "y": 7,
+   "w": 12,
+   "h": 12
+  },
+  {
+   "type": "text",
+   "text": "Paprika",
+   "x": 17,
+   "y": 5,
+   "w": 29,
+   "h": 11,
+   "size": "auto",
+   "align": "left",
+   "valign": "middle",
+   "bold": true,
+   "wrap": false
+  },
+  {
+   "type": "text",
+   "text": "Best before {{date+1y:MM/YYYY}}",
+   "x": 17,
+   "y": 17,
+   "w": 29,
+   "h": 6,
+   "size": "auto",
+   "align": "left",
+   "valign": "middle",
+   "wrap": false
+  }
+ ]
+}

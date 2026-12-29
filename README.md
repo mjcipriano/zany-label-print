@@ -3,9 +3,15 @@
 Design labels, print them one at a time or by the hundred from a spreadsheet, and let an AI
 agent do either for you. For Niimbot Bluetooth label printers on Windows.
 
-- **Designer** – drag-and-drop text, pictures, 2,200+ icons, QR codes, barcodes, boxes, lines and borders.
+- **Quick label** – type the words, pick a look, print. No design skills needed.
+- **Designer** – drag-and-drop text, pictures, tables, QR codes, barcodes, boxes and lines.
+- **12,500+ icons** – searchable by plain words, including a pack drawn for labels (shipping,
+  pantry, freezer, allergens, laundry, cables, workshop, garden, kids, signs, holidays).
+- **155 borders** – lines, patterns, hearts and stars, corner marks, header bands, tags, tickets and more.
+- **Smart fields** – today's date, dates in the future (`{{date+3m}}`) and a serial number that keeps counting.
 - **Bulk printing** – paste a list or open a CSV/Excel file; `{{column}}` placeholders fill each label.
-- **Templates and saved designs** – name badges, price tags, asset tags, address labels and more.
+- **33 templates** – freezer and pantry, moving boxes, cables, parts bins, Wi-Fi, gift tags and more.
+- **Print history and export** – print an old job again, or save labels as PNG or PDF.
 - **MCP connector** – Claude and other AI agents can design, preview and print through the same engine.
 - **Command line** – for scripts and scheduled jobs.
 
@@ -41,23 +47,49 @@ If prints come out off-centre, the printer dialog has *shift right / shift down*
 
 ## Using the designer
 
-- **Add** elements from the left; drag to move, drag the corner square to resize.
+**The quick way:** press **✨ Quick label**, type what the label should say (a second line
+becomes smaller text), choose a layout (words only, with an icon, or with a QR code) and a
+border, then **Print it** – or **Edit in designer** to fine-tune.
+
+**The full designer:**
+
+- **Add** elements from the left; drag to move, drag the corner square to resize. Things snap to
+  the centre of the label and to each other (pink guide lines); hold `Alt` to move freely.
+- **Icons** – search with everyday words (`fridge`, `cable`, `fragile`, `dog`), narrow by topic or
+  collection, star your favourites. Recently used icons are kept.
+- **Borders** – 155 styles shown as pictures, with search and categories.
+- **Tables** – type one row per line with `|` between cells.
+- **QR codes** – the helper builds Wi-Fi join codes, contact cards, phone, email and map codes.
+- **Pictures** – add from a file, paste from the clipboard, or drop a file on the label. *Fine dots*
+  suits photos, *Even dots* gives a newspaper look, *Solid* suits logos.
+- **Smart fields** – under any text, *Insert* adds today's date, a date some days ahead, the time
+  or a counter. Examples: `{{date+7d}}`, `{{date+3m:DD MMM YYYY}}`, `{{counter:3}}` → `001`.
+  The counter goes up with every printed label and is remembered; change it next to the Print button.
+- **Layers** – hide (👁) or lock (🔒) anything; hidden things do not print.
 - Text set to **Fit to box** grows to the largest size that fits.
-- Pictures are converted to black and white: *Dots* suits photos, *Solid* suits logos.
 - **Feeds sideways** is for rolls where the label comes out of the printer turned 90°.
-- Arrow keys nudge, `Delete` removes, `Ctrl+Z` / `Ctrl+Y` undo and redo, `Ctrl+S` saves.
-- **Open…** has your saved labels, the templates, and import/export of design files.
+- **Advanced** (in the right panel) has exact position, size and rotation.
+- **Open…** shows your saved labels and the templates as pictures, with import/export of design files.
+- **History** lists what you printed; **Print again** repeats a job, **Open** loads its design.
+- **Export…** saves the label as a PNG, or a PDF at true size (a whole list becomes one page per label).
+- In the printer dialog, **Print alignment test** prints a frame that should sit 1 mm from every
+  edge; adjust the two shift settings if it does not.
+
+Keys: arrows nudge · `Delete` removes · `Ctrl+Z` / `Ctrl+Y` undo and redo · `Ctrl+C` / `Ctrl+V`
+copy and paste · `Ctrl+D` duplicate · `Ctrl+S` save.
 
 ### Printing many labels
 
-1. Write placeholders such as `{{name}}` in a text, QR code or barcode.
+1. Write placeholders such as `{{name}}` in a text, table, QR code or barcode
+   (`{{name:upper}}` and `{{price:%.2f}}` format the value).
 2. Under *Print many labels from a list*, paste rows from a spreadsheet, open a `.csv`/`.xlsx`
    file, or generate a number sequence (`BOX-001`, `BOX-002`, …). The first row holds the column names.
 3. Step through the previews, then **Print all**.
 
 A column named `copies` (or `qty`) can set how many of each row to print. `{{date}}`, `{{time}}`,
 `{{datetime}}` and `{{n}}` (row number) are always available. Every row is checked before the
-first label prints, so a bad row cannot waste half a roll.
+first label prints, so a bad row cannot waste half a roll, and you are warned when the list is
+longer than the roll in the printer.
 
 ## AI agents (MCP connector)
 
@@ -98,7 +130,11 @@ Then ask for things like:
 | `print_label` | Prints a design (with copies and placeholder values) |
 | `print_bulk` | One label per row from rows, CSV text or a CSV/Excel file; dry run by default |
 | `print_image` | Prints a picture file as a label |
-| `search_icons`, `list_fonts` | Find icon names and installed fonts |
+| `search_icons`, `search_borders`, `list_fonts` | Find icons, border styles and installed fonts |
+| `preview_choices` | Shows candidate icons and borders as one picture, to choose between |
+| `export_labels` | Saves labels as a PNG or a PDF instead of printing |
+| `print_history`, `reprint` | Lists recent jobs and prints one again |
+| `set_counter`, `print_alignment_test` | Sets the serial number; prints the centring test |
 | `list_designs`, `get_design`, `save_design` | Work with saved designs and templates |
 | `scan_printers`, `select_printer`, `printer_status` | Find, choose and check the printer |
 
@@ -125,19 +161,19 @@ A design is plain JSON with sizes in millimetres:
 {
   "label": {"width_mm": 50, "height_mm": 30, "rotate": 0},
   "elements": [
-    {"type": "border", "style": "double", "margin": 1.5},
-    {"type": "icon", "name": "inventory_2", "x": 4, "y": 7, "w": 14, "h": 16},
+    {"type": "border", "style": "double_rounded", "margin": 1.5},
+    {"type": "icon", "name": "label:box_books", "x": 4, "y": 7, "w": 14, "h": 16},
     {"type": "text", "text": "{{contents}}", "x": 19, "y": 5, "w": 27, "h": 20,
      "size": "auto", "bold": true, "align": "left"}
   ]
 }
 ```
 
-Element types: `text`, `image`, `icon`, `qr`, `barcode`, `rect`, `ellipse`, `line`, `border`.
+Element types: `text`, `image`, `icon`, `qr`, `barcode`, `table`, `rect`, `ellipse`, `line`, `border`.
 The full reference is `DESIGN_GUIDE` in [`src/zany_label_print/render.py`](src/zany_label_print/render.py),
 which is also what the `get_design_guide` tool returns.
 
-Saved designs and settings live in `%USERPROFILE%\.zany-label-print` (`designs` and `config.json`).
+Saved designs and settings live in `%USERPROFILE%\.zany-label-print` (`designs`, `history` and `config.json`).
 
 ## Troubleshooting
 
@@ -161,7 +197,7 @@ The program is written in Python and packaged into the `.exe` files with PyInsta
   ```
 
 - **Build the executables:** run `packaging\build.bat` on Windows; they land in `dist`. Pushing
-  a tag such as `v0.1.0` makes GitHub Actions build them and attach them to a release.
+  a tag such as `v0.2.0` makes GitHub Actions build them and attach them to a release.
 
 ## Credits
 
