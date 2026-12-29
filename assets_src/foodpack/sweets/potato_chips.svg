@@ -1,20 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <g transform="rotate(6 23 37)">
-    <path fill="#000" d="M6 16L10 19L14 17L18 20L22 18L26 21L31 17L30 23L40 19L38 26Q43 39 38 51L40 58L35 55L30 58L25 55L20 58L15 55L10 58L6 55L8 50Q3 37 8 24Z"/>
-    <ellipse fill="#fff" cx="23" cy="38" rx="13" ry="14"/>
-    <path fill="#000" d="M14 40C13 33 17 27 23 30C27 32 30 28 32 34C35 42 27 49 21 46Q14 46 14 40Z"/>
-    <path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M18 36Q22 33 28 36M19 42Q23 39 27 42"/>
+  <g transform="translate(-5 0) rotate(-15 28 19)">
+    <path fill="#000" d="M10 17C10 3 43 1 46 16C49 33 9 37 10 17Z"/>
+    <path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M18 14Q16 18 20 22M25 11Q22 18 27 23M32 11Q29 18 34 20M39 13Q37 17 40 17"/>
   </g>
-  <g transform="translate(0 .5) rotate(-20 23 9)">
-    <ellipse fill="#000" cx="23" cy="9" rx="9" ry="5.5"/>
-    <path fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M20 7Q22 9 20 11M26 7Q28 9 26 11"/>
+  <g transform="translate(-1.5 -1) rotate(25 44 36)">
+    <path fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M29 32C32 21 59 20 59 35C59 51 26 53 29 32Z"/>
+    <path fill="#000" d="M29 32C32 21 59 20 59 35C59 51 26 53 29 32Z"/>
+    <path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M35 31Q34 33 36 34M41 29Q40 32 42 34M47 29Q45 35 49 38M53 31Q52 35 54 36"/>
   </g>
-  <g transform="rotate(26 46 11)">
-    <ellipse fill="#000" cx="46" cy="11" rx="10" ry="7"/>
-    <path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M42 8Q45 11 42 14M48 8Q51 11 48 14"/>
+  <g transform="translate(0 2)">
+    <path fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M7 38C11 30 27 42 37 34C45 58 4 66 7 38Z"/>
+    <path fill="#000" d="M7 38C11 30 27 42 37 34C45 58 4 66 7 38Z"/>
+    <path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M13 41Q12 46 15 49M19 42Q18 48 22 52M26 43Q25 47 28 49M33 42Q33 44 34 45"/>
   </g>
-  <g transform="rotate(-30 52 30)">
-    <ellipse fill="#000" cx="52" cy="30" rx="9" ry="6"/>
-    <path fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M49 28Q51 30 49 32M55 28Q57 30 55 32"/>
+  <g fill="#000">
+    <circle cx="44" cy="55" r="2"/>
+    <circle cx="52" cy="57" r="2"/>
+    <circle cx="57" cy="51" r="2"/>
   </g>
 </svg>

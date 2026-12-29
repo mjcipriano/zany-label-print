@@ -1,10 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect fill="#000" x="4" y="9" width="38" height="9" rx="2"/>
-  <path fill="#fff" d="M8 11H11V16H8ZM15 11H18V16H15ZM22 11H25V16H22ZM29 11H32V16H29ZM36 11H39V16H36Z"/>
-  <path fill="#000" d="M9 21H37Q42 23 42 28V49Q42 55 36 55H10Q4 55 4 49V28Q4 23 9 21Z"/>
-  <path fill="#fff" d="M7.5 38C7.5 27 14 23 20 28Q23 31 26 28C32 23 38.5 27 38.5 38S32 53 26 48Q23 45 20 48C14 53 7.5 49 7.5 38Z"/>
-  <path fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M12 39L18 45M16 31L30 45M28 31L34 37M12 42L20 34M22 42L33 31"/>
-  <path fill="#000" d="M50 36V10Q50 3 56 4Q61 5 61 12V26Q61 31 55 35V39Q57 40 57 43V56A4.5 4.5 0 0 1 48 56V43Q48 40 50 39Z"/>
-  <path fill="#000" d="M53 7C40 10 51 17 46 21Q42 28 53 31Z"/>
-  <path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M55 10C50 15 59 18 52 25"/>
+  <rect fill="#000" x="12" y="5" width="40" height="13" rx="2"/>
+  <path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M18 10V13M25 10V13M32 10V13M39 10V13M46 10V13"/>
+  <rect fill="#000" x="14" y="21" width="36" height="38" rx="6"/>
+  <rect fill="#fff" x="17" y="28" width="30" height="24" rx="4"/>
+  <path fill="#000" d="M33 35C39 31 44 35 44 40S39 49 33 45C27 50 20 47 20 40S27 30 33 35Z"/>
+  <g fill="#fff">
+    <circle cx="25.5" cy="41.5" r="1.5"/>
+    <circle cx="30.5" cy="37.5" r="1.5"/>
+    <circle cx="38.5" cy="40.5" r="1.5"/>
+  </g>
 </svg>

@@ -1,11 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <g transform="translate(32 32) rotate(45)">
-    <g id="stalk">
-      <path fill="#000" d="M-2 27V24Q-4.5 23-4.5 19Q-4.5-2-2.5-9Q-3-17-4.5-23Q-1-20 0-13Q1-20 4.5-23Q3-17 2.5-9Q4.5-2 4.5 19Q4.5 23 2 24V27Z"/>
-      <path fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M0 7V-1"/>
-      <path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M-4.5 18Q0 20 4.5 18M-4.5 12Q0 14 4.5 12"/>
-    </g>
-    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#stalk" x="-12"/>
-    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#stalk" x="12"/>
-  </g>
+  <path fill="#000" d="M14 60C14 46 16 48 16 38V30Q12 15 3 5Q14 9 18 27Q17 12 18 4Q23 16 22 30V38C22 48 24 46 24 60Z"/>
+  <path fill="#000" d="M27 60C27 46 29 48 29 38V30Q27 14 24 4Q30 7 32 28Q34 7 40 4Q37 14 35 30V38C35 48 37 46 37 60Z"/>
+  <path fill="#000" d="M40 60C40 46 42 48 42 38V30Q41 16 46 4Q47 12 46 27Q50 9 61 5Q52 15 48 30V38C48 48 50 46 50 60Z"/>
+  <path fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M17.5 51l3-2M17.5 57l3-2M30.5 51l3-2M30.5 57l3-2M43.5 51l3-2M43.5 57l3-2"/>
 </svg>
