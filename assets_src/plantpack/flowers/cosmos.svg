@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <path fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M32 40V59M32 57L7 37M16 44L15 37M21 48L10 48M26 52L24 45M32 57L57 37M48 44L49 37M43 48H54M38 52L40 45"/>
+  <g fill="#000">
+    <path d="M29 20Q24 11 26 4L30 4L32 7L34 4H38Q40 11 35 20Z"/>
+    <path d="M29 20Q24 11 26 4L30 4L32 7L34 4H38Q40 11 35 20Z" transform="rotate(45 32 24)"/>
+    <path d="M29 20Q24 11 26 4L30 4L32 7L34 4H38Q40 11 35 20Z" transform="rotate(90 32 24)"/>
+    <path d="M29 20Q24 11 26 4L30 4L32 7L34 4H38Q40 11 35 20Z" transform="rotate(135 32 24)"/>
+    <path d="M29 20Q24 11 26 4L30 4L32 7L34 4H38Q40 11 35 20Z" transform="rotate(180 32 24)"/>
+    <path d="M29 20Q24 11 26 4L30 4L32 7L34 4H38Q40 11 35 20Z" transform="rotate(225 32 24)"/>
+    <path d="M29 20Q24 11 26 4L30 4L32 7L34 4H38Q40 11 35 20Z" transform="rotate(270 32 24)"/>
+    <path d="M29 20Q24 11 26 4L30 4L32 7L34 4H38Q40 11 35 20Z" transform="rotate(315 32 24)"/>
+  </g>
+  <circle fill="#fff" cx="32" cy="24" r="7"/>
+  <circle fill="#000" cx="32" cy="24" r="4"/>
+</svg>

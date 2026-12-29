@@ -15,6 +15,7 @@ With --sheets it also saves one contact sheet per category for checking by eye, 
 """
 import io
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -23,8 +24,11 @@ import resvg_py
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "assets_src" / "labelpack"
-OUT = ROOT / "src" / "zany_label_print" / "assets" / "labelpack"
+# LABELPACK_SRC / LABELPACK_OUT build a pack that is still being drawn somewhere else
+# By default every assets_src/*pack folder that has a manifest.json goes into the one pack.
+SRCS = [Path(os.environ["LABELPACK_SRC"])] if os.environ.get("LABELPACK_SRC") else sorted(
+    p for p in (ROOT / "assets_src").glob("*pack") if (p / "manifest.json").is_file())
+OUT = Path(os.environ.get("LABELPACK_OUT") or ROOT / "src" / "zany_label_print" / "assets" / "labelpack")
 SIZE = 256
 
 
@@ -45,8 +49,10 @@ def rasterize(svg: Path) -> Image.Image:
 
 def main():
     sheets = Path(sys.argv[sys.argv.index("--sheets") + 1]) if "--sheets" in sys.argv else None
-    manifest = json.loads((SRC / "manifest.json").read_text(encoding="utf-8"))
-    files = {p.stem: p for p in SRC.rglob("*.svg")}
+    manifest, files = [], {}
+    for src in SRCS:
+        manifest += json.loads((src / "manifest.json").read_text(encoding="utf-8"))
+        files.update({p.stem: p for p in src.rglob("*.svg")})
     OUT.mkdir(parents=True, exist_ok=True)
     for old in OUT.glob("*.png"):
         old.unlink()
@@ -67,7 +73,8 @@ def main():
             problems.append(f"{name}: {e}")
             continue
         img.save(OUT / f"{name}.png", optimize=True)
-        index.append({"name": name, "category": entry["category"], "tags": sorted(set(entry.get("tags", [])))})
+        index.append({"name": name, "category": entry["category"], "tags": sorted(set(entry.get("tags", []))),
+                      **({"scientific": entry["scientific"]} if entry.get("scientific") else {})})
         by_cat.setdefault(entry["category"], []).append((name, img))
     (OUT / "index.json").write_text(json.dumps(index, indent=0), encoding="utf-8")
     for extra in sorted(set(files) - seen):

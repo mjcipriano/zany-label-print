@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <path fill="#000" d="M7.5 12H56Q61 12 61 17V47Q61 52 56 52H8Q3 52 3 47V16.5Z"/>
+  <g fill="#fff">
+    <circle cx="9.5" cy="18.5" r="3"/><circle cx="18.5" cy="18.5" r="3"/><circle cx="27.5" cy="18.5" r="3"/><circle cx="36.5" cy="18.5" r="3"/><circle cx="45.5" cy="18.5" r="3"/><circle cx="54.5" cy="18.5" r="3"/>
+    <circle cx="9.5" cy="27.5" r="3"/><circle cx="18.5" cy="27.5" r="3"/><circle cx="27.5" cy="27.5" r="3"/><circle cx="36.5" cy="27.5" r="3"/><circle cx="45.5" cy="27.5" r="3"/><circle cx="54.5" cy="27.5" r="3"/>
+    <circle cx="9.5" cy="36.5" r="3"/><circle cx="18.5" cy="36.5" r="3"/><circle cx="27.5" cy="36.5" r="3"/><circle cx="36.5" cy="36.5" r="3"/><circle cx="45.5" cy="36.5" r="3"/><circle cx="54.5" cy="36.5" r="3"/>
+    <circle cx="9.5" cy="45.5" r="3"/><circle cx="18.5" cy="45.5" r="3"/><circle cx="27.5" cy="45.5" r="3"/><circle cx="36.5" cy="45.5" r="3"/><circle cx="45.5" cy="45.5" r="3"/><circle cx="54.5" cy="45.5" r="3"/>
+  </g>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <path fill="#000" d="M4 55L25 51L21 39L26 37L31 49L43 46L51 20L55 21L51 43L59 40L61 45L31 55L5 61ZM51 24Q43 17 55 7Q65 21 51 24"/>
+  <g fill="#000" transform="translate(24 24)">
+    <path d="M0 3C-10-5-12-20-4-21L0-17L4-21C12-20 10-5 0 3"/>
+    <path transform="rotate(72)" d="M0 3C-10-5-12-20-4-21L0-17L4-21C12-20 10-5 0 3"/>
+    <path transform="rotate(144)" d="M0 3C-10-5-12-20-4-21L0-17L4-21C12-20 10-5 0 3"/>
+    <path transform="rotate(216)" d="M0 3C-10-5-12-20-4-21L0-17L4-21C12-20 10-5 0 3"/>
+    <path transform="rotate(288)" d="M0 3C-10-5-12-20-4-21L0-17L4-21C12-20 10-5 0 3"/>
+    <path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M0-10V0L10-3M6 8L0 0L-6 8M0 0L-10-3"/>
+    <g fill="#fff"><circle cy="-10" r="3"/><circle cx="10" cy="-3" r="3"/><circle cx="6" cy="8" r="3"/><circle cx="-6" cy="8" r="3"/><circle cx="-10" cy="-3" r="3"/></g>
+  </g>
+  <circle fill="#fff" cx="48" cy="45" r="16"/>
+  <path fill="#000" d="M43 38Q41 29 48 34Q55 29 53 38Q63 36 59 44Q61 50 54 49Q59 57 51 56Q46 61 46 53Q38 60 38 52Q32 48 41 45Q32 40 39 39Z"/>
+  <circle fill="#fff" cx="48" cy="45" r="4"/>
+</svg>

@@ -5,12 +5,14 @@ agent do either for you. For Niimbot Bluetooth label printers on Windows.
 
 - **Quick label** – type the words, pick a look, print. No design skills needed.
 - **Designer** – drag-and-drop text, pictures, tables, QR codes, barcodes, boxes and lines.
-- **12,500+ icons** – searchable by plain words, including a pack drawn for labels (shipping,
-  pantry, freezer, allergens, laundry, cables, workshop, garden, kids, signs, holidays).
+- **12,800 icons** – searchable by plain words, including 460 drawn for labels: household
+  (shipping, pantry, freezer, allergens, laundry, cables, workshop, kids, signs, holidays),
+  science (lab equipment and instruments, biology, molecular, chemistry, therapeutics, lab safety
+  and storage) and 150 plants found by common or scientific name (`basil`, `Ocimum basilicum`).
 - **155 borders** – lines, patterns, hearts and stars, corner marks, header bands, tags, tickets and more.
 - **Smart fields** – today's date, dates in the future (`{{date+3m}}`) and a serial number that keeps counting.
 - **Bulk printing** – paste a list or open a CSV/Excel file; `{{column}}` placeholders fill each label.
-- **33 templates** – freezer and pantry, moving boxes, cables, parts bins, Wi-Fi, gift tags and more.
+- **41 templates** – freezer and pantry, moving boxes, cables, parts bins, lab samples and reagents, plant markers, Wi-Fi, gift tags and more.
 - **Print history and export** – print an old job again, or save labels as PNG or PDF.
 - **MCP connector** – Claude and other AI agents can design, preview and print through the same engine.
 - **Command line** – for scripts and scheduled jobs.
@@ -55,7 +57,7 @@ border, then **Print it** – or **Edit in designer** to fine-tune.
 
 - **Add** elements from the left; drag to move, drag the corner square to resize. Things snap to
   the centre of the label and to each other (pink guide lines); hold `Alt` to move freely.
-- **Icons** – search with everyday words (`fridge`, `cable`, `fragile`, `dog`), narrow by topic or
+- **Icons** – search with everyday words (`fridge`, `cable`, `fragile`, `pipette`) or a plant's Latin name, narrow by topic or
   collection, star your favourites. Recently used icons are kept.
 - **Borders** – 155 styles shown as pictures, with search and categories.
 - **Tables** – type one row per line with `|` between cells.

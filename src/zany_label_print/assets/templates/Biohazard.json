@@ -1,0 +1,49 @@
+{
+ "label": {
+  "width_mm": 50,
+  "height_mm": 30,
+  "rotate": 0
+ },
+ "elements": [
+  {
+   "type": "border",
+   "style": "hazard",
+   "margin": 1,
+   "line_width": 0.5
+  },
+  {
+   "type": "icon",
+   "name": "label:biohazard",
+   "x": 5.5,
+   "y": 7,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "type": "text",
+   "text": "BIOHAZARD",
+   "x": 23,
+   "y": 7.5,
+   "w": 22,
+   "h": 7,
+   "size": "auto",
+   "align": "center",
+   "valign": "middle",
+   "wrap": false,
+   "bold": true
+  },
+  {
+   "type": "text",
+   "text": "BSL-2",
+   "x": 23,
+   "y": 15,
+   "w": 22,
+   "h": 8,
+   "size": "auto",
+   "align": "center",
+   "valign": "middle",
+   "wrap": false,
+   "bold": true
+  }
+ ]
+}

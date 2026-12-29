@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <path fill="#000" d="M28 10Q32 -3 36 10Q32 13 28 10Z
+    M24 16Q25 11 32 15Q39 11 40 16Q41 22 32 20Q23 22 24 16Z
+    M20 26Q21 20 28 24Q32 22 36 24Q43 20 44 26Q43 31 32 29Q21 31 20 26Z
+    M16 35Q16 29 26 33Q32 31 38 33Q48 29 48 35Q48 40 38 38Q32 41 26 38Q16 40 16 35Z
+    M30 42H34V60H30Z M32 56Q17 57 6 43Q23 42 32 56Z"/>
+  <g fill="#000">
+    <ellipse cx="46" cy="44.5" rx="2.3" ry="5.5"/>
+    <ellipse cx="46" cy="44.5" rx="2.3" ry="5.5" transform="rotate(45 46 50)"/>
+    <ellipse cx="46" cy="44.5" rx="2.3" ry="5.5" transform="rotate(90 46 50)"/>
+    <ellipse cx="46" cy="44.5" rx="2.3" ry="5.5" transform="rotate(135 46 50)"/>
+    <ellipse cx="46" cy="44.5" rx="2.3" ry="5.5" transform="rotate(180 46 50)"/>
+    <ellipse cx="46" cy="44.5" rx="2.3" ry="5.5" transform="rotate(225 46 50)"/>
+    <ellipse cx="46" cy="44.5" rx="2.3" ry="5.5" transform="rotate(270 46 50)"/>
+    <ellipse cx="46" cy="44.5" rx="2.3" ry="5.5" transform="rotate(315 46 50)"/>
+  </g>
+  <path fill="#000" d="M32 53L45 48L47 51L32 57Z"/>
+</svg>

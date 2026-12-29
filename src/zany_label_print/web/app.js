@@ -493,21 +493,21 @@ function pickIcon(done) {
   const count = h("span", { class: "hint" });
   const bar = h("div", { class: "chips" });
   const cats = h("select", {}, h("option", { value: "" }, "All topics"));
-  const search = h("input", { type: "search", placeholder: "Search 12,000 icons: fridge, cable, fragile, dog, warning…", style: "flex:1" });
+  const search = h("input", { type: "search", placeholder: "Search 12,000 icons: fridge, cable, fragile, basil, Solanum, pipette…", style: "flex:1" });
   const choose = (id) => {
     localStorage.setItem("zlp-icon-recent", JSON.stringify([id, ...stored("zlp-icon-recent", []).filter((x) => x !== id)].slice(0, 48)));
     close();
     done(id);
   };
-  const cell = (id) => {
+  const cell = (id, sci) => {
     const star = h("i", { class: "star" + (favs().includes(id) ? " on" : ""), title: "Favourite", onclick: (e) => {
       e.stopPropagation();
       const list = favs();
       localStorage.setItem("zlp-icon-favs", JSON.stringify(list.includes(id) ? list.filter((x) => x !== id) : [id, ...list]));
       star.classList.toggle("on");
     } }, "★");
-    return h("button", { type: "button", title: id, onclick: () => choose(id) }, star,
-      h("img", { src: iconUrl(id, 48), loading: "lazy", alt: "" }), h("span", {}, iconName(id)));
+    return h("button", { type: "button", title: sci ? `${iconName(id)} (${sci})` : id, onclick: () => choose(id) }, star,
+      h("img", { src: iconUrl(id, 48), loading: "lazy", alt: "" }), h("span", {}, iconName(id)), sci ? h("em", {}, sci) : null);
   };
   const drawBar = () => bar.replaceChildren(
     chip("All", view === "all" && !set, () => { view = "all"; set = ""; load(); }),
@@ -521,7 +521,7 @@ function pickIcon(done) {
     if (view !== "all") {
       const ids = view === "favs" ? favs() : stored("zlp-icon-recent", []);
       count.textContent = ids.length ? plural(ids.length, "icon") : view === "favs" ? "No favourites yet: click the star on any icon." : "Icons you use will show up here.";
-      return grid.replaceChildren(...ids.map(cell));
+      return grid.replaceChildren(...ids.map((id) => cell(id)));
     }
     const q = search.value.trim();
     const r = await api(`/api/icons?q=${encodeURIComponent(q)}&set=${set}&category=${encodeURIComponent(category)}`);
@@ -532,7 +532,7 @@ function pickIcon(done) {
       drawBar();
     }
     count.textContent = r.icons.length ? (q || set || category ? `${r.icons.length}${r.icons.length >= 300 ? "+" : ""} found` : `${r.total.toLocaleString()} icons. Type a word, or pick a topic.`) : "Nothing found. Try another word, or fewer words.";
-    grid.replaceChildren(...r.icons.map((i) => cell(i.id)));
+    grid.replaceChildren(...r.icons.map((i) => cell(i.id, i.scientific)));
   };
   search.addEventListener("input", () => { view = "all"; clearTimeout(timer); timer = setTimeout(() => load().catch(fail), 160); });
   cats.addEventListener("change", () => { category = cats.value; view = "all"; load().catch(fail); });
@@ -649,6 +649,9 @@ for (const [id, key] of [["#labelW", "width_mm"], ["#labelH", "height_mm"]])
     refresh();
   });
 $("#labelRotate").addEventListener("change", (e) => { change(() => (design.label.rotate = e.target.checked ? 90 : 0)); refresh(); });
+$("#showDots").checked = stored("zlp-dots", false);
+$("#preview").classList.toggle("dots", $("#showDots").checked);
+$("#showDots").addEventListener("change", (e) => { $("#preview").classList.toggle("dots", e.target.checked); localStorage.setItem("zlp-dots", JSON.stringify(e.target.checked)); });
 $("#zoom").addEventListener("input", (e) => { scale = +e.target.value; layoutStage(); });
 
 // ------------------------------------------------------------------ files

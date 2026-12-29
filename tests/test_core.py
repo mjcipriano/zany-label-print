@@ -171,7 +171,11 @@ def test_icons():
 
 def test_label_pack_icons_all_draw():
     pack = [r["id"] for r in icons.search("", 1000, set_id="label")]
-    assert len(pack) >= 150
+    assert len(pack) >= 450
+    assert [r["id"] for r in icons.search("ocimum basilicum")] == ["label:basil"]
+    assert icons.search("aubergine", 1)[0]["scientific"] == "Solanum melongena"
+    assert icons.scientific_name("label:oak") and icons.scientific_name("mdi:fridge") is None
+    assert icons.search("pipette", 1)[0]["set"] == "label" and icons.search("antibody", 1)[0]["id"] == "label:antibody_y"
     for icon_id in pack:
         img = icons.render(icon_id, 64)
         black = sum(1 for v in img.getdata() if v == 0) / (64 * 64)

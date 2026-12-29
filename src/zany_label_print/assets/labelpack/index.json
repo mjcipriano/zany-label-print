@@ -1868,7 +1868,8 @@
 "tomato",
 "tomatoes",
 "vegetable"
-]
+],
+"scientific": "Solanum lycopersicum"
 },
 {
 "name": "carrot",
@@ -1880,7 +1881,8 @@
 "plant",
 "root",
 "vegetable"
-]
+],
+"scientific": "Daucus carota"
 },
 {
 "name": "herb_sprig",
@@ -2755,5 +2757,3772 @@
 "sparkle",
 "year"
 ]
+},
+{
+"name": "erlenmeyer_flask",
+"category": "Lab equipment",
+"tags": [
+"chemistry",
+"conical",
+"culture",
+"erlenmeyer",
+"flask",
+"glassware",
+"lab",
+"liquid",
+"media"
+]
+},
+{
+"name": "beaker_lab",
+"category": "Lab equipment",
+"tags": [
+"beaker",
+"chemistry",
+"glass",
+"glassware",
+"lab",
+"liquid",
+"measure",
+"pour"
+]
+},
+{
+"name": "round_bottom_flask",
+"category": "Lab equipment",
+"tags": [
+"boiling",
+"bottom",
+"bulb",
+"chemistry",
+"flask",
+"glassware",
+"reflux",
+"round",
+"synthesis"
+]
+},
+{
+"name": "volumetric_flask",
+"category": "Lab equipment",
+"tags": [
+"chemistry",
+"dilution",
+"flask",
+"glassware",
+"measure",
+"precise",
+"solution",
+"standard",
+"volumetric"
+]
+},
+{
+"name": "graduated_cylinder",
+"category": "Lab equipment",
+"tags": [
+"chemistry",
+"cylinder",
+"glassware",
+"graduated",
+"lab",
+"measure",
+"measuring",
+"ml",
+"volume"
+]
+},
+{
+"name": "test_tube_rack",
+"category": "Lab equipment",
+"tags": [
+"chemistry",
+"glassware",
+"holder",
+"lab",
+"rack",
+"samples",
+"test",
+"tubes",
+"vials"
+]
+},
+{
+"name": "micropipette",
+"category": "Lab equipment",
+"tags": [
+"eppendorf",
+"gilson",
+"handling",
+"lab",
+"liquid",
+"micropipette",
+"pipette",
+"pipettor",
+"volume"
+]
+},
+{
+"name": "pipette_tips",
+"category": "Lab equipment",
+"tags": [
+"box",
+"consumables",
+"filter",
+"lab",
+"pipette",
+"rack",
+"refill",
+"sterile",
+"tips"
+]
+},
+{
+"name": "petri_dish",
+"category": "Lab equipment",
+"tags": [
+"agar",
+"bacteria",
+"colonies",
+"culture",
+"dish",
+"lab",
+"microbiology",
+"petri",
+"plate"
+]
+},
+{
+"name": "microcentrifuge_tube",
+"category": "Lab equipment",
+"tags": [
+"1.5ml",
+"aliquot",
+"epi",
+"eppendorf",
+"lab",
+"microcentrifuge",
+"sample",
+"snap",
+"tube"
+]
+},
+{
+"name": "falcon_tube",
+"category": "Lab equipment",
+"tags": [
+"15ml",
+"50ml",
+"centrifuge",
+"conical",
+"falcon",
+"lab",
+"sample",
+"screw",
+"tube"
+]
+},
+{
+"name": "well_plate_96",
+"category": "Lab equipment",
+"tags": [
+"96",
+"assay",
+"elisa",
+"lab",
+"microplate",
+"multiwell",
+"plate",
+"screening",
+"well"
+]
+},
+{
+"name": "cryovial",
+"category": "Lab equipment",
+"tags": [
+"cryo",
+"cryotube",
+"cryovial",
+"freezer",
+"frozen",
+"lab",
+"sample",
+"storage",
+"vial"
+]
+},
+{
+"name": "reagent_bottle",
+"category": "Lab equipment",
+"tags": [
+"bottle",
+"buffer",
+"chemical",
+"duran",
+"lab",
+"media",
+"reagent",
+"schott",
+"storage"
+]
+},
+{
+"name": "wash_bottle",
+"category": "Lab equipment",
+"tags": [
+"bottle",
+"di",
+"ethanol",
+"lab",
+"rinse",
+"squeeze",
+"squirt",
+"wash",
+"water"
+]
+},
+{
+"name": "centrifuge",
+"category": "Lab instruments",
+"tags": [
+"benchtop",
+"centrifuge",
+"instrument",
+"lab",
+"pellet",
+"rotor",
+"rpm",
+"separate",
+"spin"
+]
+},
+{
+"name": "lab_microscope",
+"category": "Lab instruments",
+"tags": [
+"biology",
+"instrument",
+"lab",
+"light",
+"magnify",
+"microscope",
+"objective",
+"optical",
+"slide"
+]
+},
+{
+"name": "bunsen_burner",
+"category": "Lab instruments",
+"tags": [
+"bunsen",
+"burner",
+"fire",
+"flame",
+"gas",
+"heat",
+"instrument",
+"lab",
+"sterilize"
+]
+},
+{
+"name": "hot_plate_stirrer",
+"category": "Lab instruments",
+"tags": [
+"heat",
+"hot",
+"hotplate",
+"instrument",
+"lab",
+"magnetic",
+"plate",
+"stir",
+"stirrer"
+]
+},
+{
+"name": "lab_balance",
+"category": "Lab instruments",
+"tags": [
+"analytical",
+"balance",
+"grams",
+"instrument",
+"lab",
+"mass",
+"scale",
+"weigh",
+"weight"
+]
+},
+{
+"name": "ph_meter",
+"category": "Lab instruments",
+"tags": [
+"acid",
+"base",
+"electrode",
+"instrument",
+"lab",
+"measure",
+"meter",
+"ph",
+"probe"
+]
+},
+{
+"name": "thermal_cycler_pcr",
+"category": "Lab instruments",
+"tags": [
+"amplification",
+"cycler",
+"dna",
+"instrument",
+"lab",
+"pcr",
+"qpcr",
+"thermal",
+"thermocycler"
+]
+},
+{
+"name": "incubator",
+"category": "Lab instruments",
+"tags": [
+"37",
+"cabinet",
+"cells",
+"co2",
+"culture",
+"incubator",
+"instrument",
+"lab",
+"warm"
+]
+},
+{
+"name": "fume_hood",
+"category": "Lab instruments",
+"tags": [
+"cabinet",
+"chemical",
+"extraction",
+"fume",
+"hood",
+"lab",
+"safety",
+"sash",
+"ventilation"
+]
+},
+{
+"name": "biosafety_cabinet",
+"category": "Lab instruments",
+"tags": [
+"biosafety",
+"bsc",
+"cabinet",
+"culture",
+"flow",
+"hood",
+"laminar",
+"sterile",
+"tissue"
+]
+},
+{
+"name": "autoclave",
+"category": "Lab instruments",
+"tags": [
+"autoclave",
+"instrument",
+"lab",
+"pressure",
+"steam",
+"sterile",
+"sterilize",
+"sterilizer",
+"waste"
+]
+},
+{
+"name": "vortex_mixer",
+"category": "Lab instruments",
+"tags": [
+"agitate",
+"instrument",
+"lab",
+"mix",
+"mixer",
+"shake",
+"tube",
+"vortex",
+"vortexer"
+]
+},
+{
+"name": "water_bath",
+"category": "Lab instruments",
+"tags": [
+"bath",
+"heat",
+"instrument",
+"lab",
+"tank",
+"temperature",
+"thaw",
+"warm",
+"water"
+]
+},
+{
+"name": "spectrophotometer",
+"category": "Lab instruments",
+"tags": [
+"absorbance",
+"cuvette",
+"instrument",
+"lab",
+"nanodrop",
+"od",
+"spectrometer",
+"spectrophotometer",
+"uv"
+]
+},
+{
+"name": "gel_electrophoresis",
+"category": "Lab instruments",
+"tags": [
+"agarose",
+"bands",
+"dna",
+"electrophoresis",
+"gel",
+"lab",
+"run",
+"tank",
+"voltage"
+]
+},
+{
+"name": "dna_helix",
+"category": "Biology & cells",
+"tags": [
+"biology",
+"dna",
+"double",
+"gene",
+"genetics",
+"genome",
+"helix",
+"nucleic",
+"sample"
+]
+},
+{
+"name": "rna_strand",
+"category": "Biology & cells",
+"tags": [
+"biology",
+"mrna",
+"nucleic",
+"ribonucleic",
+"rna",
+"sample",
+"single",
+"strand",
+"transcript"
+]
+},
+{
+"name": "plasmid",
+"category": "Biology & cells",
+"tags": [
+"bacteria",
+"biology",
+"circular",
+"cloning",
+"construct",
+"dna",
+"map",
+"plasmid",
+"vector"
+]
+},
+{
+"name": "chromosome",
+"category": "Biology & cells",
+"tags": [
+"biology",
+"chromosome",
+"cytogenetics",
+"dna",
+"genetics",
+"karyotype",
+"metaphase",
+"x"
+]
+},
+{
+"name": "animal_cell",
+"category": "Biology & cells",
+"tags": [
+"animal",
+"biology",
+"cell",
+"culture",
+"cytoplasm",
+"eukaryote",
+"mammalian",
+"nucleus"
+]
+},
+{
+"name": "bacteria_rods",
+"category": "Biology & cells",
+"tags": [
+"bacillus",
+"bacteria",
+"biology",
+"culture",
+"ecoli",
+"germ",
+"microbe",
+"prokaryote",
+"rods"
+]
+},
+{
+"name": "virus_particle",
+"category": "Biology & cells",
+"tags": [
+"biology",
+"corona",
+"infection",
+"particle",
+"pathogen",
+"spike",
+"viral",
+"virion",
+"virus"
+]
+},
+{
+"name": "yeast_budding",
+"category": "Biology & cells",
+"tags": [
+"biology",
+"budding",
+"cerevisiae",
+"culture",
+"ferment",
+"fungus",
+"saccharomyces",
+"yeast"
+]
+},
+{
+"name": "mitochondrion",
+"category": "Biology & cells",
+"tags": [
+"atp",
+"biology",
+"cell",
+"cristae",
+"energy",
+"mitochondria",
+"mitochondrion",
+"organelle"
+]
+},
+{
+"name": "neuron",
+"category": "Biology & cells",
+"tags": [
+"axon",
+"biology",
+"brain",
+"cell",
+"dendrite",
+"nerve",
+"neuron",
+"neuroscience"
+]
+},
+{
+"name": "stem_cells_dividing",
+"category": "Biology & cells",
+"tags": [
+"biology",
+"cells",
+"culture",
+"dividing",
+"division",
+"ipsc",
+"mitosis",
+"proliferation",
+"stem"
+]
+},
+{
+"name": "tissue_section_slide",
+"category": "Biology & cells",
+"tags": [
+"biology",
+"histology",
+"microscope",
+"pathology",
+"section",
+"slide",
+"specimen",
+"stain",
+"tissue"
+]
+},
+{
+"name": "lab_mouse",
+"category": "Biology & cells",
+"tags": [
+"animal",
+"biology",
+"lab",
+"mice",
+"model",
+"mouse",
+"murine",
+"rodent",
+"vivo"
+]
+},
+{
+"name": "zebrafish",
+"category": "Biology & cells",
+"tags": [
+"animal",
+"aquatic",
+"biology",
+"danio",
+"fish",
+"lab",
+"model",
+"stripes",
+"zebrafish"
+]
+},
+{
+"name": "fruit_fly",
+"category": "Biology & cells",
+"tags": [
+"animal",
+"biology",
+"drosophila",
+"fly",
+"fruit",
+"genetics",
+"insect",
+"lab",
+"model"
+]
+},
+{
+"name": "antibody_y",
+"category": "Molecular & protein",
+"tags": [
+"antibody",
+"igg",
+"immunoglobulin",
+"immunology",
+"mab",
+"primary",
+"protein",
+"secondary",
+"y"
+]
+},
+{
+"name": "protein_fold",
+"category": "Molecular & protein",
+"tags": [
+"biology",
+"fold",
+"helix",
+"molecular",
+"protein",
+"purified",
+"ribbon",
+"sheet",
+"structure"
+]
+},
+{
+"name": "receptor_membrane",
+"category": "Molecular & protein",
+"tags": [
+"binding",
+"cell",
+"gpcr",
+"ligand",
+"membrane",
+"protein",
+"receptor",
+"signaling",
+"surface"
+]
+},
+{
+"name": "lipid_bilayer",
+"category": "Molecular & protein",
+"tags": [
+"bilayer",
+"cell",
+"fat",
+"lipid",
+"lipids",
+"liposome",
+"membrane",
+"molecular",
+"phospholipid"
+]
+},
+{
+"name": "peptide_chain",
+"category": "Molecular & protein",
+"tags": [
+"acids",
+"amino",
+"beads",
+"chain",
+"peptide",
+"polypeptide",
+"protein",
+"sequence",
+"synthetic"
+]
+},
+{
+"name": "crispr_scissors_dna",
+"category": "Molecular & protein",
+"tags": [
+"cas9",
+"crispr",
+"cut",
+"dna",
+"editing",
+"gene",
+"genome",
+"guide",
+"scissors"
+]
+},
+{
+"name": "gene_arrow",
+"category": "Molecular & protein",
+"tags": [
+"arrow",
+"cassette",
+"cds",
+"construct",
+"expression",
+"gene",
+"map",
+"orf",
+"promoter"
+]
+},
+{
+"name": "primer_pair",
+"category": "Molecular & protein",
+"tags": [
+"amplification",
+"dna",
+"forward",
+"oligo",
+"oligonucleotide",
+"pair",
+"pcr",
+"primer",
+"reverse"
+]
+},
+{
+"name": "western_blot_bands",
+"category": "Molecular & protein",
+"tags": [
+"bands",
+"blot",
+"gel",
+"immunoblot",
+"lane",
+"membrane",
+"protein",
+"sds",
+"western"
+]
+},
+{
+"name": "sequencing_trace",
+"category": "Molecular & protein",
+"tags": [
+"chromatogram",
+"dna",
+"ngs",
+"peaks",
+"reads",
+"sanger",
+"sequence",
+"sequencing",
+"trace"
+]
+},
+{
+"name": "cell_culture_flask",
+"category": "Molecular & protein",
+"tags": [
+"cell",
+"cells",
+"culture",
+"flask",
+"medium",
+"passage",
+"t25",
+"t75",
+"tissue"
+]
+},
+{
+"name": "colony_plate",
+"category": "Molecular & protein",
+"tags": [
+"agar",
+"bacteria",
+"colonies",
+"colony",
+"lb",
+"petri",
+"plate",
+"streak",
+"transformation"
+]
+},
+{
+"name": "organoid",
+"category": "Molecular & protein",
+"tags": [
+"3d",
+"cells",
+"cluster",
+"culture",
+"matrigel",
+"model",
+"organoid",
+"spheroid",
+"tissue"
+]
+},
+{
+"name": "t_cell",
+"category": "Molecular & protein",
+"tags": [
+"car",
+"cd4",
+"cd8",
+"cell",
+"immune",
+"immunology",
+"lymphocyte",
+"t",
+"tcr"
+]
+},
+{
+"name": "benzene_ring",
+"category": "Chemistry",
+"tags": [
+"aromatic",
+"benzene",
+"chemistry",
+"compound",
+"hexagon",
+"molecule",
+"organic",
+"phenyl",
+"ring"
+]
+},
+{
+"name": "molecule_ball_stick",
+"category": "Chemistry",
+"tags": [
+"atoms",
+"ball",
+"chemical",
+"chemistry",
+"compound",
+"model",
+"molecule",
+"stick",
+"structure"
+]
+},
+{
+"name": "atom_orbits",
+"category": "Chemistry",
+"tags": [
+"atom",
+"atomic",
+"chemistry",
+"electron",
+"element",
+"nucleus",
+"orbits",
+"physics",
+"science"
+]
+},
+{
+"name": "chemical_bond",
+"category": "Chemistry",
+"tags": [
+"atoms",
+"bond",
+"chemical",
+"chemistry",
+"covalent",
+"double",
+"link",
+"linker",
+"molecule"
+]
+},
+{
+"name": "crystal",
+"category": "Chemistry",
+"tags": [
+"chemistry",
+"crystal",
+"crystallization",
+"crystals",
+"lattice",
+"mineral",
+"pure",
+"salt",
+"solid"
+]
+},
+{
+"name": "powder_reagent",
+"category": "Chemistry",
+"tags": [
+"chemical",
+"chemistry",
+"dry",
+"powder",
+"reagent",
+"salt",
+"solid",
+"spatula",
+"weigh"
+]
+},
+{
+"name": "solvent_drop",
+"category": "Chemistry",
+"tags": [
+"chemistry",
+"dmso",
+"drop",
+"droplet",
+"dropper",
+"ethanol",
+"liquid",
+"solution",
+"solvent"
+]
+},
+{
+"name": "acid",
+"category": "Chemistry",
+"tags": [
+"acid",
+"acidic",
+"chemistry",
+"corrosive",
+"h",
+"hcl",
+"low",
+"ph",
+"proton"
+]
+},
+{
+"name": "base_alkali",
+"category": "Chemistry",
+"tags": [
+"alkali",
+"alkaline",
+"base",
+"chemistry",
+"high",
+"hydroxide",
+"naoh",
+"oh",
+"ph"
+]
+},
+{
+"name": "buffer_solution",
+"category": "Chemistry",
+"tags": [
+"7",
+"buffer",
+"chemistry",
+"neutral",
+"pbs",
+"ph",
+"solution",
+"stable",
+"tris"
+]
+},
+{
+"name": "distillation",
+"category": "Chemistry",
+"tags": [
+"boil",
+"chemistry",
+"condenser",
+"distill",
+"distillation",
+"evaporate",
+"purify",
+"solvent",
+"still"
+]
+},
+{
+"name": "titration_burette",
+"category": "Chemistry",
+"tags": [
+"analysis",
+"burette",
+"chemistry",
+"drip",
+"endpoint",
+"stopcock",
+"titrate",
+"titration",
+"volumetric"
+]
+},
+{
+"name": "filtration_funnel",
+"category": "Chemistry",
+"tags": [
+"chemistry",
+"filter",
+"filtrate",
+"filtration",
+"funnel",
+"paper",
+"separate",
+"sterile",
+"strain"
+]
+},
+{
+"name": "separating_funnel",
+"category": "Chemistry",
+"tags": [
+"aqueous",
+"chemistry",
+"extraction",
+"funnel",
+"layers",
+"organic",
+"phase",
+"separating",
+"separatory"
+]
+},
+{
+"name": "reaction_arrow_flask",
+"category": "Chemistry",
+"tags": [
+"arrow",
+"chemistry",
+"flask",
+"product",
+"reaction",
+"reagent",
+"step",
+"synthesis",
+"yield"
+]
+},
+{
+"name": "tablet_pill",
+"category": "Therapeutics & pharma",
+"tags": [
+"dose",
+"drug",
+"medicine",
+"oral",
+"pharma",
+"pill",
+"round",
+"scored",
+"tablet"
+]
+},
+{
+"name": "capsule",
+"category": "Therapeutics & pharma",
+"tags": [
+"capsule",
+"dose",
+"drug",
+"gelcap",
+"medicine",
+"oral",
+"pharma",
+"pill"
+]
+},
+{
+"name": "pill_blister",
+"category": "Therapeutics & pharma",
+"tags": [
+"blister",
+"dose",
+"foil",
+"medicine",
+"pack",
+"pharma",
+"pill",
+"strip",
+"tablets"
+]
+},
+{
+"name": "medicine_vial",
+"category": "Therapeutics & pharma",
+"tags": [
+"dose",
+"drug",
+"glass",
+"injection",
+"medicine",
+"pharma",
+"sterile",
+"stopper",
+"vial"
+]
+},
+{
+"name": "prefilled_syringe",
+"category": "Therapeutics & pharma",
+"tags": [
+"dose",
+"drug",
+"inject",
+"injection",
+"needle",
+"pharma",
+"prefilled",
+"shot",
+"syringe"
+]
+},
+{
+"name": "iv_bag",
+"category": "Therapeutics & pharma",
+"tags": [
+"bag",
+"drip",
+"fluid",
+"hospital",
+"infusion",
+"intravenous",
+"iv",
+"pharma",
+"saline"
+]
+},
+{
+"name": "inhaler",
+"category": "Therapeutics & pharma",
+"tags": [
+"aerosol",
+"asthma",
+"dose",
+"inhaler",
+"lung",
+"pharma",
+"puffer",
+"respiratory"
+]
+},
+{
+"name": "eye_dropper_bottle",
+"category": "Therapeutics & pharma",
+"tags": [
+"bottle",
+"dropper",
+"drops",
+"eye",
+"eyedrops",
+"liquid",
+"ophthalmic",
+"pharma",
+"solution"
+]
+},
+{
+"name": "ointment_tube",
+"category": "Therapeutics & pharma",
+"tags": [
+"cream",
+"gel",
+"ointment",
+"pharma",
+"salve",
+"skin",
+"squeeze",
+"topical",
+"tube"
+]
+},
+{
+"name": "transdermal_patch",
+"category": "Therapeutics & pharma",
+"tags": [
+"adhesive",
+"delivery",
+"dose",
+"nicotine",
+"patch",
+"pharma",
+"plaster",
+"skin",
+"transdermal"
+]
+},
+{
+"name": "vaccine_vial_syringe",
+"category": "Therapeutics & pharma",
+"tags": [
+"dose",
+"immunization",
+"jab",
+"pharma",
+"shot",
+"syringe",
+"vaccination",
+"vaccine",
+"vial"
+]
+},
+{
+"name": "drug_target",
+"category": "Therapeutics & pharma",
+"tags": [
+"aim",
+"bullseye",
+"discovery",
+"drug",
+"hit",
+"pharma",
+"target",
+"targeted",
+"therapy"
+]
+},
+{
+"name": "clinical_trial_clipboard",
+"category": "Therapeutics & pharma",
+"tags": [
+"checklist",
+"clinical",
+"clipboard",
+"patient",
+"pharma",
+"protocol",
+"record",
+"study",
+"trial"
+]
+},
+{
+"name": "mortar_pestle",
+"category": "Therapeutics & pharma",
+"tags": [
+"apothecary",
+"compounding",
+"crush",
+"grind",
+"mortar",
+"pestle",
+"pharma",
+"pharmacy",
+"powder"
+]
+},
+{
+"name": "prescription_bottle",
+"category": "Therapeutics & pharma",
+"tags": [
+"bottle",
+"container",
+"drugstore",
+"medication",
+"pharma",
+"pharmacy",
+"pills",
+"prescription",
+"rx"
+]
+},
+{
+"name": "biohazard",
+"category": "Lab safety & storage",
+"tags": [
+"biohazard",
+"biological",
+"bsl",
+"danger",
+"hazard",
+"infectious",
+"pathogen",
+"safety",
+"waste"
+]
+},
+{
+"name": "radiation_trefoil",
+"category": "Lab safety & storage",
+"tags": [
+"danger",
+"hazard",
+"ionizing",
+"isotope",
+"nuclear",
+"radiation",
+"radioactive",
+"safety",
+"trefoil"
+]
+},
+{
+"name": "flammable_flame",
+"category": "Lab safety & storage",
+"tags": [
+"danger",
+"fire",
+"flame",
+"flammable",
+"ghs",
+"hazard",
+"ignite",
+"safety",
+"solvent"
+]
+},
+{
+"name": "corrosive",
+"category": "Lab safety & storage",
+"tags": [
+"acid",
+"burn",
+"caustic",
+"corrosive",
+"danger",
+"ghs",
+"hazard",
+"safety",
+"skin"
+]
+},
+{
+"name": "toxic_skull",
+"category": "Lab safety & storage",
+"tags": [
+"acute",
+"crossbones",
+"danger",
+"deadly",
+"ghs",
+"hazard",
+"poison",
+"skull",
+"toxic"
+]
+},
+{
+"name": "oxidizer_flame_circle",
+"category": "Lab safety & storage",
+"tags": [
+"circle",
+"flame",
+"ghs",
+"hazard",
+"oxidiser",
+"oxidizer",
+"oxygen",
+"peroxide",
+"safety"
+]
+},
+{
+"name": "compressed_gas_cylinder",
+"category": "Lab safety & storage",
+"tags": [
+"bottle",
+"co2",
+"compressed",
+"cylinder",
+"gas",
+"hazard",
+"nitrogen",
+"pressure",
+"tank"
+]
+},
+{
+"name": "health_hazard",
+"category": "Lab safety & storage",
+"tags": [
+"carcinogen",
+"chronic",
+"danger",
+"ghs",
+"hazard",
+"health",
+"mutagen",
+"safety",
+"toxic"
+]
+},
+{
+"name": "environment_hazard",
+"category": "Lab safety & storage",
+"tags": [
+"aquatic",
+"ecology",
+"environment",
+"fish",
+"ghs",
+"hazard",
+"pollution",
+"toxic",
+"tree"
+]
+},
+{
+"name": "explosive",
+"category": "Lab safety & storage",
+"tags": [
+"blast",
+"bomb",
+"danger",
+"explosion",
+"explosive",
+"ghs",
+"hazard",
+"safety",
+"unstable"
+]
+},
+{
+"name": "cryogenic_liquid_nitrogen",
+"category": "Lab safety & storage",
+"tags": [
+"cold",
+"cryo",
+"cryogenic",
+"dewar",
+"frozen",
+"hazard",
+"liquid",
+"ln2",
+"nitrogen"
+]
+},
+{
+"name": "store_minus_80",
+"category": "Lab safety & storage",
+"tags": [
+"80",
+"freezer",
+"frozen",
+"low",
+"minus",
+"storage",
+"store",
+"temperature",
+"ultra"
+]
+},
+{
+"name": "store_minus_20",
+"category": "Lab safety & storage",
+"tags": [
+"20",
+"cold",
+"freezer",
+"frozen",
+"ice",
+"minus",
+"storage",
+"store",
+"temperature"
+]
+},
+{
+"name": "store_4c_fridge",
+"category": "Lab safety & storage",
+"tags": [
+"4",
+"4c",
+"chilled",
+"cold",
+"fridge",
+"refrigerator",
+"storage",
+"store",
+"temperature"
+]
+},
+{
+"name": "light_sensitive",
+"category": "Lab safety & storage",
+"tags": [
+"amber",
+"dark",
+"foil",
+"light",
+"photosensitive",
+"protect",
+"sensitive",
+"storage",
+"sun"
+]
+},
+{
+"name": "potato",
+"category": "Vegetables",
+"tags": [
+"nightshade",
+"potato",
+"root",
+"solanum",
+"spud",
+"tuber",
+"tuberosum",
+"vegetable"
+],
+"scientific": "Solanum tuberosum"
+},
+{
+"name": "onion",
+"category": "Vegetables",
+"tags": [
+"allium",
+"bulb",
+"cepa",
+"onion",
+"scallion",
+"shallot",
+"vegetable"
+],
+"scientific": "Allium cepa"
+},
+{
+"name": "garlic",
+"category": "Vegetables",
+"tags": [
+"allium",
+"amaryllis",
+"bulb",
+"clove",
+"garlic",
+"onion",
+"sativum",
+"seasoning",
+"vegetable"
+],
+"scientific": "Allium sativum"
+},
+{
+"name": "cucumber",
+"category": "Vegetables",
+"tags": [
+"cucumber",
+"cucumis",
+"cucurbit",
+"gherkin",
+"gourd",
+"pickle",
+"sativus",
+"vegetable"
+],
+"scientific": "Cucumis sativus"
+},
+{
+"name": "zucchini",
+"category": "Vegetables",
+"tags": [
+"courgette",
+"cucurbit",
+"cucurbita",
+"marrow",
+"pepo",
+"squash",
+"vegetable",
+"zucchini"
+],
+"scientific": "Cucurbita pepo"
+},
+{
+"name": "eggplant",
+"category": "Vegetables",
+"tags": [
+"aubergine",
+"brinjal",
+"eggplant",
+"melongena",
+"nightshade",
+"solanum",
+"vegetable"
+],
+"scientific": "Solanum melongena"
+},
+{
+"name": "bell_pepper",
+"category": "Vegetables",
+"tags": [
+"annuum",
+"bell",
+"capsicum",
+"nightshade",
+"paprika",
+"pepper",
+"sweet",
+"vegetable"
+],
+"scientific": "Capsicum annuum"
+},
+{
+"name": "chili_pepper",
+"category": "Vegetables",
+"tags": [
+"annuum",
+"capsicum",
+"cayenne",
+"chili",
+"chilli",
+"hot",
+"jalapeno",
+"nightshade",
+"pepper",
+"vegetable"
+],
+"scientific": "Capsicum annuum"
+},
+{
+"name": "lettuce",
+"category": "Vegetables",
+"tags": [
+"greens",
+"iceberg",
+"lactuca",
+"leaf",
+"lettuce",
+"romaine",
+"salad",
+"sativa",
+"vegetable"
+],
+"scientific": "Lactuca sativa"
+},
+{
+"name": "cabbage",
+"category": "Vegetables",
+"tags": [
+"brassica",
+"cabbage",
+"capitata",
+"cole",
+"head",
+"kraut",
+"oleracea",
+"vegetable"
+],
+"scientific": "Brassica oleracea var. capitata"
+},
+{
+"name": "broccoli",
+"category": "Vegetables",
+"tags": [
+"brassica",
+"broccoli",
+"calabrese",
+"floret",
+"italica",
+"oleracea",
+"vegetable"
+],
+"scientific": "Brassica oleracea var. italica"
+},
+{
+"name": "cauliflower",
+"category": "Vegetables",
+"tags": [
+"botrytis",
+"brassica",
+"cauliflower",
+"curd",
+"floret",
+"oleracea",
+"vegetable"
+],
+"scientific": "Brassica oleracea var. botrytis"
+},
+{
+"name": "kale",
+"category": "Vegetables",
+"tags": [
+"borecole",
+"brassica",
+"curly",
+"greens",
+"kale",
+"leaf",
+"oleracea",
+"sabellica",
+"vegetable"
+],
+"scientific": "Brassica oleracea var. sabellica"
+},
+{
+"name": "spinach",
+"category": "Vegetables",
+"tags": [
+"amaranth",
+"greens",
+"leaf",
+"oleracea",
+"spinach",
+"spinacia",
+"vegetable"
+],
+"scientific": "Spinacia oleracea"
+},
+{
+"name": "pea_pod",
+"category": "Vegetables",
+"tags": [
+"legume",
+"mangetout",
+"pea",
+"peas",
+"pisum",
+"pod",
+"sativum",
+"snap",
+"vegetable"
+],
+"scientific": "Pisum sativum"
+},
+{
+"name": "green_bean",
+"category": "Vegetables",
+"tags": [
+"bean",
+"beans",
+"french",
+"green",
+"legume",
+"phaseolus",
+"runner",
+"string",
+"vegetable",
+"vulgaris"
+],
+"scientific": "Phaseolus vulgaris"
+},
+{
+"name": "sweet_corn",
+"category": "Vegetables",
+"tags": [
+"cob",
+"corn",
+"grass",
+"maize",
+"mays",
+"sweet",
+"sweetcorn",
+"vegetable",
+"zea"
+],
+"scientific": "Zea mays"
+},
+{
+"name": "beetroot",
+"category": "Vegetables",
+"tags": [
+"beet",
+"beetroot",
+"beta",
+"chard",
+"red",
+"root",
+"vegetable",
+"vulgaris"
+],
+"scientific": "Beta vulgaris"
+},
+{
+"name": "radish",
+"category": "Vegetables",
+"tags": [
+"brassica",
+"daikon",
+"radish",
+"raphanus",
+"root",
+"sativus",
+"vegetable"
+],
+"scientific": "Raphanus sativus"
+},
+{
+"name": "pumpkin_squash",
+"category": "Vegetables",
+"tags": [
+"butternut",
+"cucurbit",
+"cucurbita",
+"gourd",
+"maxima",
+"moschata",
+"pumpkin",
+"squash",
+"vegetable",
+"winter"
+],
+"scientific": "Cucurbita maxima"
+},
+{
+"name": "leek",
+"category": "Vegetables",
+"tags": [
+"allium",
+"amaryllis",
+"ampeloprasum",
+"leek",
+"onion",
+"porrum",
+"stalk",
+"vegetable"
+],
+"scientific": "Allium ampeloprasum"
+},
+{
+"name": "celery",
+"category": "Vegetables",
+"tags": [
+"apium",
+"celeriac",
+"celery",
+"graveolens",
+"rib",
+"stalk",
+"umbellifer",
+"vegetable"
+],
+"scientific": "Apium graveolens"
+},
+{
+"name": "asparagus",
+"category": "Vegetables",
+"tags": [
+"asparagus",
+"green",
+"officinalis",
+"perennial",
+"shoot",
+"spear",
+"spears",
+"vegetable"
+],
+"scientific": "Asparagus officinalis"
+},
+{
+"name": "sweet_potato",
+"category": "Vegetables",
+"tags": [
+"batatas",
+"ipomoea",
+"kumara",
+"potato",
+"root",
+"sweet",
+"tuber",
+"vegetable",
+"yam"
+],
+"scientific": "Ipomoea batatas"
+},
+{
+"name": "brussels_sprouts",
+"category": "Vegetables",
+"tags": [
+"brassica",
+"brussels",
+"gemmifera",
+"oleracea",
+"sprout",
+"sprouts",
+"vegetable"
+],
+"scientific": "Brassica oleracea var. gemmifera"
+},
+{
+"name": "basil",
+"category": "Herbs",
+"tags": [
+"basil",
+"basilicum",
+"genovese",
+"herb",
+"mint",
+"ocimum",
+"pesto",
+"sweet"
+],
+"scientific": "Ocimum basilicum"
+},
+{
+"name": "parsley",
+"category": "Herbs",
+"tags": [
+"crispum",
+"curly",
+"garnish",
+"herb",
+"parsley",
+"petroselinum",
+"umbellifer"
+],
+"scientific": "Petroselinum crispum"
+},
+{
+"name": "cilantro",
+"category": "Herbs",
+"tags": [
+"chinese",
+"cilantro",
+"coriander",
+"coriandrum",
+"dhania",
+"herb",
+"sativum",
+"umbellifer"
+],
+"scientific": "Coriandrum sativum"
+},
+{
+"name": "mint",
+"category": "Herbs",
+"tags": [
+"herb",
+"mentha",
+"mint",
+"peppermint",
+"spearmint",
+"spicata",
+"tea"
+],
+"scientific": "Mentha spicata"
+},
+{
+"name": "rosemary",
+"category": "Herbs",
+"tags": [
+"evergreen",
+"herb",
+"mint",
+"officinalis",
+"rosemary",
+"rosmarinus",
+"salvia",
+"sprig"
+],
+"scientific": "Salvia rosmarinus"
+},
+{
+"name": "thyme",
+"category": "Herbs",
+"tags": [
+"common",
+"garden",
+"herb",
+"mint",
+"sprig",
+"thyme",
+"thymus",
+"vulgaris"
+],
+"scientific": "Thymus vulgaris"
+},
+{
+"name": "sage",
+"category": "Herbs",
+"tags": [
+"culinary",
+"garden",
+"herb",
+"leaf",
+"mint",
+"officinalis",
+"sage",
+"salvia"
+],
+"scientific": "Salvia officinalis"
+},
+{
+"name": "oregano",
+"category": "Herbs",
+"tags": [
+"herb",
+"mint",
+"oregano",
+"origanum",
+"pizza",
+"vulgare",
+"wild"
+],
+"scientific": "Origanum vulgare"
+},
+{
+"name": "dill",
+"category": "Herbs",
+"tags": [
+"anethum",
+"dill",
+"graveolens",
+"herb",
+"pickle",
+"umbellifer",
+"weed"
+],
+"scientific": "Anethum graveolens"
+},
+{
+"name": "chives",
+"category": "Herbs",
+"tags": [
+"allium",
+"amaryllis",
+"chive",
+"chives",
+"garlic",
+"herb",
+"onion",
+"schoenoprasum"
+],
+"scientific": "Allium schoenoprasum"
+},
+{
+"name": "lavender",
+"category": "Herbs",
+"tags": [
+"angustifolia",
+"english",
+"fragrant",
+"herb",
+"lavandula",
+"lavender",
+"mint",
+"purple"
+],
+"scientific": "Lavandula angustifolia"
+},
+{
+"name": "chamomile",
+"category": "Herbs",
+"tags": [
+"camomile",
+"chamomile",
+"chamomilla",
+"daisy",
+"herb",
+"matricaria",
+"recutita",
+"tea"
+],
+"scientific": "Matricaria chamomilla"
+},
+{
+"name": "bay_laurel",
+"category": "Herbs",
+"tags": [
+"bay",
+"herb",
+"laurel",
+"laurus",
+"leaf",
+"nobilis",
+"sweet"
+],
+"scientific": "Laurus nobilis"
+},
+{
+"name": "lemongrass",
+"category": "Herbs",
+"tags": [
+"citratus",
+"citronella",
+"cymbopogon",
+"grass",
+"herb",
+"lemon",
+"lemongrass"
+],
+"scientific": "Cymbopogon citratus"
+},
+{
+"name": "tarragon",
+"category": "Herbs",
+"tags": [
+"artemisia",
+"daisy",
+"dracunculus",
+"estragon",
+"french",
+"herb",
+"tarragon"
+],
+"scientific": "Artemisia dracunculus"
+},
+{
+"name": "fennel",
+"category": "Herbs",
+"tags": [
+"anise",
+"bulb",
+"fennel",
+"finocchio",
+"foeniculum",
+"herb",
+"umbellifer",
+"vulgare"
+],
+"scientific": "Foeniculum vulgare"
+},
+{
+"name": "lemon_balm",
+"category": "Herbs",
+"tags": [
+"balm",
+"bee",
+"herb",
+"lemon",
+"melissa",
+"mint",
+"officinalis",
+"tea"
+],
+"scientific": "Melissa officinalis"
+},
+{
+"name": "marjoram",
+"category": "Herbs",
+"tags": [
+"herb",
+"knotted",
+"majorana",
+"marjoram",
+"mint",
+"origanum",
+"sweet"
+],
+"scientific": "Origanum majorana"
+},
+{
+"name": "stevia",
+"category": "Herbs",
+"tags": [
+"daisy",
+"herb",
+"rebaudiana",
+"stevia",
+"sugar",
+"sweetener",
+"sweetleaf"
+],
+"scientific": "Stevia rebaudiana"
+},
+{
+"name": "catnip",
+"category": "Herbs",
+"tags": [
+"cat",
+"cataria",
+"catmint",
+"catnip",
+"herb",
+"mint",
+"nepeta"
+],
+"scientific": "Nepeta cataria"
+},
+{
+"name": "ginger",
+"category": "Herbs",
+"tags": [
+"ginger",
+"herb",
+"officinale",
+"rhizome",
+"root",
+"spice",
+"zingiber"
+],
+"scientific": "Zingiber officinale"
+},
+{
+"name": "turmeric",
+"category": "Herbs",
+"tags": [
+"curcuma",
+"ginger",
+"haldi",
+"herb",
+"longa",
+"rhizome",
+"root",
+"spice",
+"turmeric"
+],
+"scientific": "Curcuma longa"
+},
+{
+"name": "horseradish",
+"category": "Herbs",
+"tags": [
+"armoracia",
+"brassica",
+"herb",
+"horseradish",
+"mustard",
+"root",
+"rusticana",
+"wasabi"
+],
+"scientific": "Armoracia rusticana"
+},
+{
+"name": "sorrel",
+"category": "Herbs",
+"tags": [
+"acetosa",
+"dock",
+"garden",
+"herb",
+"rumex",
+"sorrel",
+"sour"
+],
+"scientific": "Rumex acetosa"
+},
+{
+"name": "borage",
+"category": "Herbs",
+"tags": [
+"bee",
+"blue",
+"borage",
+"borago",
+"edible",
+"herb",
+"officinalis",
+"starflower"
+],
+"scientific": "Borago officinalis"
+},
+{
+"name": "apple",
+"category": "Fruit & berries",
+"tags": [
+"apple",
+"domestica",
+"fruit",
+"malus",
+"orchard",
+"pome",
+"rose",
+"tree"
+],
+"scientific": "Malus domestica"
+},
+{
+"name": "pear",
+"category": "Fruit & berries",
+"tags": [
+"communis",
+"fruit",
+"orchard",
+"pear",
+"pome",
+"pyrus",
+"rose",
+"tree"
+],
+"scientific": "Pyrus communis"
+},
+{
+"name": "cherry",
+"category": "Fruit & berries",
+"tags": [
+"avium",
+"cherries",
+"cherry",
+"fruit",
+"prunus",
+"rose",
+"stone",
+"sweet"
+],
+"scientific": "Prunus avium"
+},
+{
+"name": "plum",
+"category": "Fruit & berries",
+"tags": [
+"damson",
+"domestica",
+"fruit",
+"plum",
+"prune",
+"prunus",
+"rose",
+"stone"
+],
+"scientific": "Prunus domestica"
+},
+{
+"name": "peach",
+"category": "Fruit & berries",
+"tags": [
+"fruit",
+"nectarine",
+"peach",
+"persica",
+"prunus",
+"rose",
+"stone"
+],
+"scientific": "Prunus persica"
+},
+{
+"name": "apricot",
+"category": "Fruit & berries",
+"tags": [
+"apricot",
+"armeniaca",
+"fruit",
+"orchard",
+"prunus",
+"rose",
+"stone",
+"tree"
+],
+"scientific": "Prunus armeniaca"
+},
+{
+"name": "strawberry",
+"category": "Fruit & berries",
+"tags": [
+"ananassa",
+"berry",
+"fragaria",
+"fruit",
+"garden",
+"rose",
+"runner",
+"strawberry"
+],
+"scientific": "Fragaria \u00d7 ananassa"
+},
+{
+"name": "raspberry",
+"category": "Fruit & berries",
+"tags": [
+"berry",
+"bramble",
+"fruit",
+"idaeus",
+"raspberry",
+"rose",
+"rubus"
+],
+"scientific": "Rubus idaeus"
+},
+{
+"name": "blueberry",
+"category": "Fruit & berries",
+"tags": [
+"berry",
+"bilberry",
+"blueberry",
+"corymbosum",
+"fruit",
+"heath",
+"huckleberry",
+"vaccinium"
+],
+"scientific": "Vaccinium corymbosum"
+},
+{
+"name": "blackberry",
+"category": "Fruit & berries",
+"tags": [
+"berry",
+"blackberry",
+"bramble",
+"fruit",
+"fruticosus",
+"rose",
+"rubus"
+],
+"scientific": "Rubus fruticosus"
+},
+{
+"name": "currant",
+"category": "Fruit & berries",
+"tags": [
+"berry",
+"blackcurrant",
+"currant",
+"fruit",
+"nigrum",
+"redcurrant",
+"ribes",
+"rubrum"
+],
+"scientific": "Ribes rubrum"
+},
+{
+"name": "gooseberry",
+"category": "Fruit & berries",
+"tags": [
+"berry",
+"crispa",
+"currant",
+"fruit",
+"gooseberry",
+"grossularia",
+"ribes",
+"uva"
+],
+"scientific": "Ribes uva-crispa"
+},
+{
+"name": "grape",
+"category": "Fruit & berries",
+"tags": [
+"bunch",
+"fruit",
+"grape",
+"grapes",
+"vine",
+"vinifera",
+"vitis",
+"wine"
+],
+"scientific": "Vitis vinifera"
+},
+{
+"name": "lemon",
+"category": "Fruit & berries",
+"tags": [
+"citrus",
+"fruit",
+"lemon",
+"limon",
+"rutaceae",
+"sour",
+"tree",
+"yellow"
+],
+"scientific": "Citrus \u00d7 limon"
+},
+{
+"name": "orange",
+"category": "Fruit & berries",
+"tags": [
+"citrus",
+"clementine",
+"fruit",
+"mandarin",
+"orange",
+"sinensis",
+"sweet",
+"tangerine"
+],
+"scientific": "Citrus \u00d7 sinensis"
+},
+{
+"name": "lime",
+"category": "Fruit & berries",
+"tags": [
+"aurantiifolia",
+"citrus",
+"fruit",
+"key",
+"latifolia",
+"lime",
+"sour"
+],
+"scientific": "Citrus \u00d7 aurantiifolia"
+},
+{
+"name": "fig",
+"category": "Fruit & berries",
+"tags": [
+"carica",
+"common",
+"ficus",
+"fig",
+"fruit",
+"moraceae",
+"mulberry",
+"tree"
+],
+"scientific": "Ficus carica"
+},
+{
+"name": "pomegranate",
+"category": "Fruit & berries",
+"tags": [
+"anar",
+"fruit",
+"granatum",
+"grenade",
+"pomegranate",
+"punica",
+"seeds",
+"tree"
+],
+"scientific": "Punica granatum"
+},
+{
+"name": "kiwi",
+"category": "Fruit & berries",
+"tags": [
+"actinidia",
+"chinese",
+"deliciosa",
+"fruit",
+"gooseberry",
+"kiwi",
+"kiwifruit"
+],
+"scientific": "Actinidia deliciosa"
+},
+{
+"name": "watermelon",
+"category": "Fruit & berries",
+"tags": [
+"citrullus",
+"cucurbit",
+"fruit",
+"gourd",
+"lanatus",
+"melon",
+"watermelon"
+],
+"scientific": "Citrullus lanatus"
+},
+{
+"name": "melon",
+"category": "Fruit & berries",
+"tags": [
+"cantaloupe",
+"cucumis",
+"cucurbit",
+"fruit",
+"honeydew",
+"melo",
+"melon",
+"muskmelon"
+],
+"scientific": "Cucumis melo"
+},
+{
+"name": "banana",
+"category": "Fruit & berries",
+"tags": [
+"acuminata",
+"banana",
+"bunch",
+"fruit",
+"musa",
+"paradisiaca",
+"plantain",
+"tropical"
+],
+"scientific": "Musa acuminata"
+},
+{
+"name": "pineapple",
+"category": "Fruit & berries",
+"tags": [
+"ananas",
+"bromeliad",
+"comosus",
+"exotic",
+"fruit",
+"pina",
+"pineapple",
+"tropical"
+],
+"scientific": "Ananas comosus"
+},
+{
+"name": "avocado",
+"category": "Fruit & berries",
+"tags": [
+"alligator",
+"americana",
+"avocado",
+"fruit",
+"guacamole",
+"laurel",
+"pear",
+"persea"
+],
+"scientific": "Persea americana"
+},
+{
+"name": "olive",
+"category": "Fruit & berries",
+"tags": [
+"europaea",
+"fruit",
+"mediterranean",
+"oil",
+"olea",
+"olive",
+"olives",
+"tree"
+],
+"scientific": "Olea europaea"
+},
+{
+"name": "rose",
+"category": "Flowers",
+"tags": [
+"bloom",
+"flower",
+"hybrid",
+"rosa",
+"rosaceae",
+"rose",
+"tea"
+],
+"scientific": "Rosa spp."
+},
+{
+"name": "tulip",
+"category": "Flowers",
+"tags": [
+"bulb",
+"dutch",
+"flower",
+"liliaceae",
+"lily",
+"spring",
+"tulip",
+"tulipa"
+],
+"scientific": "Tulipa spp."
+},
+{
+"name": "daffodil",
+"category": "Flowers",
+"tags": [
+"amaryllis",
+"bulb",
+"daffodil",
+"flower",
+"jonquil",
+"narcissus",
+"pseudonarcissus",
+"spring"
+],
+"scientific": "Narcissus pseudonarcissus"
+},
+{
+"name": "sunflower",
+"category": "Flowers",
+"tags": [
+"annuus",
+"aster",
+"daisy",
+"flower",
+"helianthus",
+"seed",
+"sunflower"
+],
+"scientific": "Helianthus annuus"
+},
+{
+"name": "daisy",
+"category": "Flowers",
+"tags": [
+"aster",
+"bellis",
+"daisy",
+"flower",
+"lawn",
+"marguerite",
+"perennis"
+],
+"scientific": "Bellis perennis"
+},
+{
+"name": "lily",
+"category": "Flowers",
+"tags": [
+"asiatic",
+"bulb",
+"flower",
+"lilium",
+"lily",
+"oriental",
+"trumpet"
+],
+"scientific": "Lilium spp."
+},
+{
+"name": "iris",
+"category": "Flowers",
+"tags": [
+"bearded",
+"flag",
+"fleur",
+"flower",
+"germanica",
+"iris",
+"rhizome",
+"sword"
+],
+"scientific": "Iris \u00d7 germanica"
+},
+{
+"name": "peony",
+"category": "Flowers",
+"tags": [
+"bloom",
+"flower",
+"herbaceous",
+"lactiflora",
+"paeonia",
+"paeony",
+"peony",
+"perennial"
+],
+"scientific": "Paeonia lactiflora"
+},
+{
+"name": "dahlia",
+"category": "Flowers",
+"tags": [
+"aster",
+"dahlia",
+"daisy",
+"flower",
+"pinnata",
+"pompon",
+"summer",
+"tuber"
+],
+"scientific": "Dahlia pinnata"
+},
+{
+"name": "marigold",
+"category": "Flowers",
+"tags": [
+"african",
+"aster",
+"erecta",
+"flower",
+"french",
+"marigold",
+"patula",
+"tagetes"
+],
+"scientific": "Tagetes erecta"
+},
+{
+"name": "pansy",
+"category": "Flowers",
+"tags": [
+"bedding",
+"flower",
+"heartsease",
+"pansy",
+"viola",
+"violaceae",
+"violet",
+"wittrockiana"
+],
+"scientific": "Viola \u00d7 wittrockiana"
+},
+{
+"name": "petunia",
+"category": "Flowers",
+"tags": [
+"atkinsiana",
+"bedding",
+"flower",
+"hybrida",
+"nightshade",
+"petunia",
+"trailing"
+],
+"scientific": "Petunia \u00d7 atkinsiana"
+},
+{
+"name": "geranium",
+"category": "Flowers",
+"tags": [
+"cranesbill",
+"flower",
+"geranium",
+"hortorum",
+"pelargonium",
+"storksbill",
+"zonal"
+],
+"scientific": "Pelargonium \u00d7 hortorum"
+},
+{
+"name": "hydrangea",
+"category": "Flowers",
+"tags": [
+"blue",
+"bush",
+"flower",
+"hortensia",
+"hydrangea",
+"macrophylla",
+"mophead",
+"shrub"
+],
+"scientific": "Hydrangea macrophylla"
+},
+{
+"name": "poppy",
+"category": "Flowers",
+"tags": [
+"corn",
+"field",
+"flower",
+"papaver",
+"poppy",
+"remembrance",
+"rhoeas"
+],
+"scientific": "Papaver rhoeas"
+},
+{
+"name": "cornflower",
+"category": "Flowers",
+"tags": [
+"aster",
+"bachelor",
+"bluebottle",
+"button",
+"centaurea",
+"cornflower",
+"cyanus",
+"flower"
+],
+"scientific": "Centaurea cyanus"
+},
+{
+"name": "snowdrop",
+"category": "Flowers",
+"tags": [
+"amaryllis",
+"bulb",
+"flower",
+"galanthus",
+"nivalis",
+"snowdrop",
+"winter"
+],
+"scientific": "Galanthus nivalis"
+},
+{
+"name": "crocus",
+"category": "Flowers",
+"tags": [
+"bulb",
+"corm",
+"crocus",
+"flower",
+"iris",
+"saffron",
+"spring",
+"vernus"
+],
+"scientific": "Crocus vernus"
+},
+{
+"name": "hyacinth",
+"category": "Flowers",
+"tags": [
+"asparagus",
+"bulb",
+"flower",
+"hyacinth",
+"hyacinthus",
+"orientalis",
+"spring"
+],
+"scientific": "Hyacinthus orientalis"
+},
+{
+"name": "sweet_pea",
+"category": "Flowers",
+"tags": [
+"climber",
+"flower",
+"lathyrus",
+"legume",
+"odoratus",
+"pea",
+"sweet"
+],
+"scientific": "Lathyrus odoratus"
+},
+{
+"name": "zinnia",
+"category": "Flowers",
+"tags": [
+"annual",
+"aster",
+"daisy",
+"elegans",
+"flower",
+"summer",
+"youth",
+"zinnia"
+],
+"scientific": "Zinnia elegans"
+},
+{
+"name": "cosmos",
+"category": "Flowers",
+"tags": [
+"annual",
+"aster",
+"bipinnatus",
+"cosmos",
+"daisy",
+"flower",
+"garden",
+"mexican"
+],
+"scientific": "Cosmos bipinnatus"
+},
+{
+"name": "foxglove",
+"category": "Flowers",
+"tags": [
+"bells",
+"biennial",
+"cottage",
+"digitalis",
+"flower",
+"foxglove",
+"plantain",
+"purpurea"
+],
+"scientific": "Digitalis purpurea"
+},
+{
+"name": "lupin",
+"category": "Flowers",
+"tags": [
+"bluebonnet",
+"flower",
+"legume",
+"lupin",
+"lupine",
+"lupinus",
+"polyphyllus"
+],
+"scientific": "Lupinus polyphyllus"
+},
+{
+"name": "nasturtium",
+"category": "Flowers",
+"tags": [
+"climber",
+"cress",
+"edible",
+"flower",
+"indian",
+"majus",
+"nasturtium",
+"tropaeolum"
+],
+"scientific": "Tropaeolum majus"
+},
+{
+"name": "monstera",
+"category": "Houseplants & succulents",
+"tags": [
+"arum",
+"cheese",
+"deliciosa",
+"houseplant",
+"leaf",
+"monstera",
+"plant",
+"split",
+"swiss"
+],
+"scientific": "Monstera deliciosa"
+},
+{
+"name": "pothos",
+"category": "Houseplants & succulents",
+"tags": [
+"arum",
+"aureum",
+"devil",
+"epipremnum",
+"golden",
+"houseplant",
+"ivy",
+"pothos",
+"trailing"
+],
+"scientific": "Epipremnum aureum"
+},
+{
+"name": "snake_plant",
+"category": "Houseplants & succulents",
+"tags": [
+"dracaena",
+"houseplant",
+"mother",
+"plant",
+"sansevieria",
+"snake",
+"tongue",
+"trifasciata"
+],
+"scientific": "Dracaena trifasciata"
+},
+{
+"name": "spider_plant",
+"category": "Houseplants & succulents",
+"tags": [
+"airplane",
+"chlorophytum",
+"comosum",
+"houseplant",
+"plant",
+"ribbon",
+"spider"
+],
+"scientific": "Chlorophytum comosum"
+},
+{
+"name": "peace_lily",
+"category": "Houseplants & succulents",
+"tags": [
+"arum",
+"houseplant",
+"lily",
+"peace",
+"spath",
+"spathiphyllum",
+"wallisii"
+],
+"scientific": "Spathiphyllum wallisii"
+},
+{
+"name": "fiddle_leaf_fig",
+"category": "Houseplants & succulents",
+"tags": [
+"ficus",
+"fiddle",
+"fig",
+"houseplant",
+"leaf",
+"lyrata",
+"mulberry"
+],
+"scientific": "Ficus lyrata"
+},
+{
+"name": "rubber_plant",
+"category": "Houseplants & succulents",
+"tags": [
+"elastica",
+"ficus",
+"fig",
+"houseplant",
+"mulberry",
+"plant",
+"rubber",
+"tree"
+],
+"scientific": "Ficus elastica"
+},
+{
+"name": "zz_plant",
+"category": "Houseplants & succulents",
+"tags": [
+"arum",
+"gem",
+"houseplant",
+"plant",
+"zamiifolia",
+"zamioculcas",
+"zanzibar",
+"zz"
+],
+"scientific": "Zamioculcas zamiifolia"
+},
+{
+"name": "aloe_vera",
+"category": "Houseplants & succulents",
+"tags": [
+"aloe",
+"barbadensis",
+"burn",
+"gel",
+"houseplant",
+"succulent",
+"vera"
+],
+"scientific": "Aloe vera"
+},
+{
+"name": "jade_plant",
+"category": "Houseplants & succulents",
+"tags": [
+"crassula",
+"houseplant",
+"jade",
+"money",
+"ovata",
+"plant",
+"succulent",
+"tree"
+],
+"scientific": "Crassula ovata"
+},
+{
+"name": "echeveria",
+"category": "Houseplants & succulents",
+"tags": [
+"chicks",
+"echeveria",
+"elegans",
+"hen",
+"houseplant",
+"rosette",
+"stonecrop",
+"succulent"
+],
+"scientific": "Echeveria elegans"
+},
+{
+"name": "barrel_cactus",
+"category": "Houseplants & succulents",
+"tags": [
+"ball",
+"barrel",
+"cactus",
+"echinocactus",
+"golden",
+"grusonii",
+"houseplant",
+"succulent"
+],
+"scientific": "Echinocactus grusonii"
+},
+{
+"name": "prickly_pear",
+"category": "Houseplants & succulents",
+"tags": [
+"cactus",
+"ficus",
+"houseplant",
+"indica",
+"nopal",
+"opuntia",
+"paddle",
+"pear",
+"prickly"
+],
+"scientific": "Opuntia ficus-indica"
+},
+{
+"name": "orchid",
+"category": "Houseplants & succulents",
+"tags": [
+"amabilis",
+"exotic",
+"houseplant",
+"moth",
+"orchid",
+"orchidaceae",
+"phalaenopsis",
+"tropical"
+],
+"scientific": "Phalaenopsis amabilis"
+},
+{
+"name": "african_violet",
+"category": "Houseplants & succulents",
+"tags": [
+"african",
+"gesneriad",
+"houseplant",
+"ionanthus",
+"saintpaulia",
+"streptocarpus",
+"violet"
+],
+"scientific": "Streptocarpus ionanthus"
+},
+{
+"name": "boston_fern",
+"category": "Houseplants & succulents",
+"tags": [
+"boston",
+"exaltata",
+"fern",
+"frond",
+"houseplant",
+"nephrolepis",
+"sword"
+],
+"scientific": "Nephrolepis exaltata"
+},
+{
+"name": "philodendron",
+"category": "Houseplants & succulents",
+"tags": [
+"arum",
+"climber",
+"heartleaf",
+"hederaceum",
+"houseplant",
+"philodendron",
+"sweetheart",
+"vine"
+],
+"scientific": "Philodendron hederaceum"
+},
+{
+"name": "calathea",
+"category": "Houseplants & succulents",
+"tags": [
+"calathea",
+"goeppertia",
+"houseplant",
+"maranta",
+"orbifolia",
+"plant",
+"prayer"
+],
+"scientific": "Goeppertia orbifolia"
+},
+{
+"name": "english_ivy",
+"category": "Houseplants & succulents",
+"tags": [
+"climber",
+"common",
+"english",
+"hedera",
+"helix",
+"houseplant",
+"ivy",
+"vine"
+],
+"scientific": "Hedera helix"
+},
+{
+"name": "bamboo",
+"category": "Houseplants & succulents",
+"tags": [
+"aurea",
+"bamboo",
+"cane",
+"grass",
+"houseplant",
+"lucky",
+"phyllostachys"
+],
+"scientific": "Phyllostachys aurea"
+},
+{
+"name": "ponytail_palm",
+"category": "Houseplants & succulents",
+"tags": [
+"beaucarnea",
+"bottle",
+"elephant",
+"foot",
+"houseplant",
+"palm",
+"ponytail",
+"recurvata"
+],
+"scientific": "Beaucarnea recurvata"
+},
+{
+"name": "parlor_palm",
+"category": "Houseplants & succulents",
+"tags": [
+"bella",
+"chamaedorea",
+"elegans",
+"houseplant",
+"neanthe",
+"palm",
+"parlor",
+"parlour"
+],
+"scientific": "Chamaedorea elegans"
+},
+{
+"name": "string_of_pearls",
+"category": "Houseplants & succulents",
+"tags": [
+"beads",
+"curio",
+"houseplant",
+"pearls",
+"rowleyanus",
+"senecio",
+"string",
+"succulent",
+"trailing"
+],
+"scientific": "Curio rowleyanus"
+},
+{
+"name": "venus_flytrap",
+"category": "Houseplants & succulents",
+"tags": [
+"carnivorous",
+"dionaea",
+"fly",
+"flytrap",
+"houseplant",
+"muscipula",
+"trap",
+"venus"
+],
+"scientific": "Dionaea muscipula"
+},
+{
+"name": "air_plant",
+"category": "Houseplants & succulents",
+"tags": [
+"air",
+"bromeliad",
+"epiphyte",
+"houseplant",
+"ionantha",
+"plant",
+"tillandsia"
+],
+"scientific": "Tillandsia ionantha"
+},
+{
+"name": "oak",
+"category": "Trees & shrubs",
+"tags": [
+"acorn",
+"beech",
+"english",
+"oak",
+"quercus",
+"robur",
+"tree"
+],
+"scientific": "Quercus robur"
+},
+{
+"name": "maple",
+"category": "Trees & shrubs",
+"tags": [
+"acer",
+"maple",
+"saccharum",
+"soapberry",
+"sugar",
+"sycamore",
+"syrup",
+"tree"
+],
+"scientific": "Acer saccharum"
+},
+{
+"name": "birch",
+"category": "Trees & shrubs",
+"tags": [
+"bark",
+"betula",
+"birch",
+"pendula",
+"silver",
+"tree",
+"white"
+],
+"scientific": "Betula pendula"
+},
+{
+"name": "beech",
+"category": "Trees & shrubs",
+"tags": [
+"beech",
+"copper",
+"european",
+"fagus",
+"mast",
+"sylvatica",
+"tree"
+],
+"scientific": "Fagus sylvatica"
+},
+{
+"name": "willow",
+"category": "Trees & shrubs",
+"tags": [
+"babylonica",
+"catkin",
+"osier",
+"pussy",
+"salix",
+"tree",
+"weeping",
+"willow"
+],
+"scientific": "Salix babylonica"
+},
+{
+"name": "pine",
+"category": "Trees & shrubs",
+"tags": [
+"cone",
+"conifer",
+"evergreen",
+"pine",
+"pinus",
+"scots",
+"sylvestris",
+"tree"
+],
+"scientific": "Pinus sylvestris"
+},
+{
+"name": "spruce",
+"category": "Trees & shrubs",
+"tags": [
+"abies",
+"christmas",
+"conifer",
+"evergreen",
+"norway",
+"picea",
+"spruce",
+"tree"
+],
+"scientific": "Picea abies"
+},
+{
+"name": "fir",
+"category": "Trees & shrubs",
+"tags": [
+"abies",
+"alba",
+"conifer",
+"evergreen",
+"fir",
+"pine",
+"silver",
+"tree"
+],
+"scientific": "Abies alba"
+},
+{
+"name": "cedar",
+"category": "Trees & shrubs",
+"tags": [
+"cedar",
+"cedrus",
+"conifer",
+"evergreen",
+"lebanon",
+"libani",
+"pine",
+"tree"
+],
+"scientific": "Cedrus libani"
+},
+{
+"name": "yew",
+"category": "Trees & shrubs",
+"tags": [
+"baccata",
+"conifer",
+"english",
+"evergreen",
+"taxus",
+"tree",
+"yew"
+],
+"scientific": "Taxus baccata"
+},
+{
+"name": "holly",
+"category": "Trees & shrubs",
+"tags": [
+"aquifolium",
+"berry",
+"christmas",
+"english",
+"holly",
+"ilex",
+"tree"
+],
+"scientific": "Ilex aquifolium"
+},
+{
+"name": "magnolia",
+"category": "Trees & shrubs",
+"tags": [
+"bloom",
+"magnolia",
+"saucer",
+"shrub",
+"soulangeana",
+"spring",
+"tree",
+"tulip"
+],
+"scientific": "Magnolia \u00d7 soulangeana"
+},
+{
+"name": "cherry_blossom",
+"category": "Trees & shrubs",
+"tags": [
+"blossom",
+"cherry",
+"flowering",
+"japanese",
+"prunus",
+"rose",
+"sakura",
+"serrulata",
+"tree"
+],
+"scientific": "Prunus serrulata"
+},
+{
+"name": "horse_chestnut",
+"category": "Trees & shrubs",
+"tags": [
+"aesculus",
+"buckeye",
+"chestnut",
+"conker",
+"hippocastanum",
+"horse",
+"soapberry",
+"tree"
+],
+"scientific": "Aesculus hippocastanum"
+},
+{
+"name": "walnut",
+"category": "Trees & shrubs",
+"tags": [
+"english",
+"juglans",
+"nut",
+"persian",
+"regia",
+"tree",
+"walnut"
+],
+"scientific": "Juglans regia"
+},
+{
+"name": "hazel",
+"category": "Trees & shrubs",
+"tags": [
+"avellana",
+"birch",
+"cobnut",
+"corylus",
+"filbert",
+"hazel",
+"hazelnut",
+"nut",
+"tree"
+],
+"scientific": "Corylus avellana"
+},
+{
+"name": "elder",
+"category": "Trees & shrubs",
+"tags": [
+"black",
+"elder",
+"elderberry",
+"elderflower",
+"nigra",
+"sambucus",
+"shrub",
+"tree"
+],
+"scientific": "Sambucus nigra"
+},
+{
+"name": "lilac",
+"category": "Trees & shrubs",
+"tags": [
+"common",
+"lilac",
+"olive",
+"shrub",
+"syringa",
+"tree",
+"vulgaris"
+],
+"scientific": "Syringa vulgaris"
+},
+{
+"name": "rhododendron",
+"category": "Trees & shrubs",
+"tags": [
+"azalea",
+"bloom",
+"evergreen",
+"heath",
+"ponticum",
+"rhododendron",
+"shrub",
+"tree"
+],
+"scientific": "Rhododendron ponticum"
+},
+{
+"name": "boxwood",
+"category": "Trees & shrubs",
+"tags": [
+"box",
+"boxwood",
+"buxus",
+"hedge",
+"sempervirens",
+"shrub",
+"topiary",
+"tree"
+],
+"scientific": "Buxus sempervirens"
+},
+{
+"name": "ginkgo",
+"category": "Trees & shrubs",
+"tags": [
+"biloba",
+"fan",
+"fossil",
+"gingko",
+"ginkgo",
+"leaf",
+"maidenhair",
+"tree"
+],
+"scientific": "Ginkgo biloba"
+},
+{
+"name": "palm_tree",
+"category": "Trees & shrubs",
+"tags": [
+"beach",
+"coconut",
+"cocos",
+"frond",
+"nucifera",
+"palm",
+"tree",
+"tropical"
+],
+"scientific": "Cocos nucifera"
+},
+{
+"name": "eucalyptus",
+"category": "Trees & shrubs",
+"tags": [
+"blue",
+"eucalyptus",
+"globulus",
+"gum",
+"koala",
+"myrtle",
+"tree"
+],
+"scientific": "Eucalyptus globulus"
+},
+{
+"name": "japanese_maple",
+"category": "Trees & shrubs",
+"tags": [
+"acer",
+"bonsai",
+"japanese",
+"leaf",
+"maple",
+"palmatum",
+"soapberry",
+"tree"
+],
+"scientific": "Acer palmatum"
+},
+{
+"name": "wisteria",
+"category": "Trees & shrubs",
+"tags": [
+"chinese",
+"climber",
+"legume",
+"sinensis",
+"tree",
+"vine",
+"wisteria"
+],
+"scientific": "Wisteria sinensis"
 }
 ]

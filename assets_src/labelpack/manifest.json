@@ -1870,7 +1870,8 @@
    "fruit",
    "plant",
    "garden"
-  ]
+  ],
+  "scientific": "Solanum lycopersicum"
  },
  {
   "name": "carrot",
@@ -1882,7 +1883,8 @@
    "vegetable",
    "plant",
    "garden"
-  ]
+  ],
+  "scientific": "Daucus carota"
  },
  {
   "name": "herb_sprig",
@@ -2756,6 +2758,1558 @@
    "bonfire",
    "party",
    "sparkle"
+  ]
+ },
+ {
+  "name": "erlenmeyer_flask",
+  "category": "Lab equipment",
+  "tags": [
+   "erlenmeyer",
+   "flask",
+   "conical",
+   "glassware",
+   "lab",
+   "chemistry",
+   "liquid",
+   "culture",
+   "media"
+  ]
+ },
+ {
+  "name": "beaker_lab",
+  "category": "Lab equipment",
+  "tags": [
+   "beaker",
+   "glassware",
+   "lab",
+   "chemistry",
+   "liquid",
+   "measure",
+   "pour",
+   "glass"
+  ]
+ },
+ {
+  "name": "round_bottom_flask",
+  "category": "Lab equipment",
+  "tags": [
+   "round",
+   "bottom",
+   "flask",
+   "boiling",
+   "glassware",
+   "chemistry",
+   "synthesis",
+   "reflux",
+   "bulb"
+  ]
+ },
+ {
+  "name": "volumetric_flask",
+  "category": "Lab equipment",
+  "tags": [
+   "volumetric",
+   "flask",
+   "standard",
+   "solution",
+   "glassware",
+   "chemistry",
+   "dilution",
+   "precise",
+   "measure"
+  ]
+ },
+ {
+  "name": "graduated_cylinder",
+  "category": "Lab equipment",
+  "tags": [
+   "graduated",
+   "measuring",
+   "cylinder",
+   "volume",
+   "glassware",
+   "lab",
+   "chemistry",
+   "measure",
+   "ml"
+  ]
+ },
+ {
+  "name": "test_tube_rack",
+  "category": "Lab equipment",
+  "tags": [
+   "test",
+   "tubes",
+   "rack",
+   "samples",
+   "glassware",
+   "lab",
+   "chemistry",
+   "holder",
+   "vials"
+  ]
+ },
+ {
+  "name": "micropipette",
+  "category": "Lab equipment",
+  "tags": [
+   "micropipette",
+   "pipette",
+   "pipettor",
+   "gilson",
+   "eppendorf",
+   "lab",
+   "liquid",
+   "volume",
+   "handling"
+  ]
+ },
+ {
+  "name": "pipette_tips",
+  "category": "Lab equipment",
+  "tags": [
+   "pipette",
+   "tips",
+   "box",
+   "rack",
+   "consumables",
+   "lab",
+   "sterile",
+   "filter",
+   "refill"
+  ]
+ },
+ {
+  "name": "petri_dish",
+  "category": "Lab equipment",
+  "tags": [
+   "petri",
+   "dish",
+   "plate",
+   "agar",
+   "culture",
+   "bacteria",
+   "microbiology",
+   "lab",
+   "colonies"
+  ]
+ },
+ {
+  "name": "microcentrifuge_tube",
+  "category": "Lab equipment",
+  "tags": [
+   "microcentrifuge",
+   "tube",
+   "eppendorf",
+   "epi",
+   "sample",
+   "1.5ml",
+   "lab",
+   "aliquot",
+   "snap"
+  ]
+ },
+ {
+  "name": "falcon_tube",
+  "category": "Lab equipment",
+  "tags": [
+   "falcon",
+   "conical",
+   "tube",
+   "centrifuge",
+   "50ml",
+   "15ml",
+   "sample",
+   "lab",
+   "screw"
+  ]
+ },
+ {
+  "name": "well_plate_96",
+  "category": "Lab equipment",
+  "tags": [
+   "well",
+   "plate",
+   "96",
+   "microplate",
+   "multiwell",
+   "assay",
+   "elisa",
+   "lab",
+   "screening"
+  ]
+ },
+ {
+  "name": "cryovial",
+  "category": "Lab equipment",
+  "tags": [
+   "cryovial",
+   "cryotube",
+   "vial",
+   "frozen",
+   "storage",
+   "cryo",
+   "sample",
+   "lab",
+   "freezer"
+  ]
+ },
+ {
+  "name": "reagent_bottle",
+  "category": "Lab equipment",
+  "tags": [
+   "reagent",
+   "bottle",
+   "media",
+   "duran",
+   "schott",
+   "chemical",
+   "storage",
+   "lab",
+   "buffer"
+  ]
+ },
+ {
+  "name": "wash_bottle",
+  "category": "Lab equipment",
+  "tags": [
+   "wash",
+   "bottle",
+   "squeeze",
+   "squirt",
+   "water",
+   "ethanol",
+   "rinse",
+   "lab",
+   "di"
+  ]
+ },
+ {
+  "name": "centrifuge",
+  "category": "Lab instruments",
+  "tags": [
+   "centrifuge",
+   "spin",
+   "rotor",
+   "rpm",
+   "benchtop",
+   "lab",
+   "instrument",
+   "pellet",
+   "separate"
+  ]
+ },
+ {
+  "name": "lab_microscope",
+  "category": "Lab instruments",
+  "tags": [
+   "microscope",
+   "optical",
+   "light",
+   "magnify",
+   "lab",
+   "instrument",
+   "slide",
+   "objective",
+   "biology"
+  ]
+ },
+ {
+  "name": "bunsen_burner",
+  "category": "Lab instruments",
+  "tags": [
+   "bunsen",
+   "burner",
+   "flame",
+   "gas",
+   "heat",
+   "fire",
+   "lab",
+   "instrument",
+   "sterilize"
+  ]
+ },
+ {
+  "name": "hot_plate_stirrer",
+  "category": "Lab instruments",
+  "tags": [
+   "hotplate",
+   "hot",
+   "plate",
+   "stirrer",
+   "magnetic",
+   "heat",
+   "stir",
+   "lab",
+   "instrument"
+  ]
+ },
+ {
+  "name": "lab_balance",
+  "category": "Lab instruments",
+  "tags": [
+   "balance",
+   "scale",
+   "weigh",
+   "analytical",
+   "mass",
+   "lab",
+   "instrument",
+   "weight",
+   "grams"
+  ]
+ },
+ {
+  "name": "ph_meter",
+  "category": "Lab instruments",
+  "tags": [
+   "ph",
+   "meter",
+   "probe",
+   "electrode",
+   "acid",
+   "base",
+   "measure",
+   "lab",
+   "instrument"
+  ]
+ },
+ {
+  "name": "thermal_cycler_pcr",
+  "category": "Lab instruments",
+  "tags": [
+   "pcr",
+   "thermal",
+   "cycler",
+   "thermocycler",
+   "amplification",
+   "dna",
+   "qpcr",
+   "lab",
+   "instrument"
+  ]
+ },
+ {
+  "name": "incubator",
+  "category": "Lab instruments",
+  "tags": [
+   "incubator",
+   "co2",
+   "culture",
+   "cells",
+   "warm",
+   "37",
+   "cabinet",
+   "lab",
+   "instrument"
+  ]
+ },
+ {
+  "name": "fume_hood",
+  "category": "Lab instruments",
+  "tags": [
+   "fume",
+   "hood",
+   "extraction",
+   "ventilation",
+   "chemical",
+   "sash",
+   "safety",
+   "cabinet",
+   "lab"
+  ]
+ },
+ {
+  "name": "biosafety_cabinet",
+  "category": "Lab instruments",
+  "tags": [
+   "biosafety",
+   "cabinet",
+   "bsc",
+   "laminar",
+   "flow",
+   "hood",
+   "sterile",
+   "tissue",
+   "culture"
+  ]
+ },
+ {
+  "name": "autoclave",
+  "category": "Lab instruments",
+  "tags": [
+   "autoclave",
+   "sterilize",
+   "steam",
+   "pressure",
+   "sterilizer",
+   "sterile",
+   "lab",
+   "instrument",
+   "waste"
+  ]
+ },
+ {
+  "name": "vortex_mixer",
+  "category": "Lab instruments",
+  "tags": [
+   "vortex",
+   "mixer",
+   "shake",
+   "mix",
+   "tube",
+   "vortexer",
+   "lab",
+   "instrument",
+   "agitate"
+  ]
+ },
+ {
+  "name": "water_bath",
+  "category": "Lab instruments",
+  "tags": [
+   "water",
+   "bath",
+   "heat",
+   "warm",
+   "thaw",
+   "temperature",
+   "tank",
+   "lab",
+   "instrument"
+  ]
+ },
+ {
+  "name": "spectrophotometer",
+  "category": "Lab instruments",
+  "tags": [
+   "spectrophotometer",
+   "spectrometer",
+   "absorbance",
+   "cuvette",
+   "nanodrop",
+   "od",
+   "uv",
+   "lab",
+   "instrument"
+  ]
+ },
+ {
+  "name": "gel_electrophoresis",
+  "category": "Lab instruments",
+  "tags": [
+   "gel",
+   "electrophoresis",
+   "agarose",
+   "tank",
+   "dna",
+   "bands",
+   "run",
+   "voltage",
+   "lab"
+  ]
+ },
+ {
+  "name": "dna_helix",
+  "category": "Biology & cells",
+  "tags": [
+   "dna",
+   "helix",
+   "double",
+   "genetics",
+   "genome",
+   "gene",
+   "nucleic",
+   "biology",
+   "sample"
+  ]
+ },
+ {
+  "name": "rna_strand",
+  "category": "Biology & cells",
+  "tags": [
+   "rna",
+   "strand",
+   "mrna",
+   "single",
+   "transcript",
+   "nucleic",
+   "ribonucleic",
+   "biology",
+   "sample"
+  ]
+ },
+ {
+  "name": "plasmid",
+  "category": "Biology & cells",
+  "tags": [
+   "plasmid",
+   "vector",
+   "circular",
+   "dna",
+   "cloning",
+   "construct",
+   "map",
+   "bacteria",
+   "biology"
+  ]
+ },
+ {
+  "name": "chromosome",
+  "category": "Biology & cells",
+  "tags": [
+   "chromosome",
+   "karyotype",
+   "genetics",
+   "x",
+   "metaphase",
+   "dna",
+   "cytogenetics",
+   "biology"
+  ]
+ },
+ {
+  "name": "animal_cell",
+  "category": "Biology & cells",
+  "tags": [
+   "cell",
+   "animal",
+   "eukaryote",
+   "nucleus",
+   "cytoplasm",
+   "mammalian",
+   "biology",
+   "culture"
+  ]
+ },
+ {
+  "name": "bacteria_rods",
+  "category": "Biology & cells",
+  "tags": [
+   "bacteria",
+   "rods",
+   "bacillus",
+   "ecoli",
+   "microbe",
+   "germ",
+   "prokaryote",
+   "biology",
+   "culture"
+  ]
+ },
+ {
+  "name": "virus_particle",
+  "category": "Biology & cells",
+  "tags": [
+   "virus",
+   "particle",
+   "virion",
+   "viral",
+   "spike",
+   "pathogen",
+   "infection",
+   "biology",
+   "corona"
+  ]
+ },
+ {
+  "name": "yeast_budding",
+  "category": "Biology & cells",
+  "tags": [
+   "yeast",
+   "budding",
+   "saccharomyces",
+   "fungus",
+   "cerevisiae",
+   "culture",
+   "ferment",
+   "biology"
+  ]
+ },
+ {
+  "name": "mitochondrion",
+  "category": "Biology & cells",
+  "tags": [
+   "mitochondrion",
+   "mitochondria",
+   "organelle",
+   "energy",
+   "atp",
+   "cristae",
+   "cell",
+   "biology"
+  ]
+ },
+ {
+  "name": "neuron",
+  "category": "Biology & cells",
+  "tags": [
+   "neuron",
+   "nerve",
+   "brain",
+   "axon",
+   "dendrite",
+   "neuroscience",
+   "cell",
+   "biology"
+  ]
+ },
+ {
+  "name": "stem_cells_dividing",
+  "category": "Biology & cells",
+  "tags": [
+   "stem",
+   "cells",
+   "dividing",
+   "mitosis",
+   "division",
+   "proliferation",
+   "ipsc",
+   "biology",
+   "culture"
+  ]
+ },
+ {
+  "name": "tissue_section_slide",
+  "category": "Biology & cells",
+  "tags": [
+   "tissue",
+   "section",
+   "slide",
+   "histology",
+   "microscope",
+   "pathology",
+   "stain",
+   "specimen",
+   "biology"
+  ]
+ },
+ {
+  "name": "lab_mouse",
+  "category": "Biology & cells",
+  "tags": [
+   "mouse",
+   "mice",
+   "rodent",
+   "animal",
+   "model",
+   "vivo",
+   "murine",
+   "lab",
+   "biology"
+  ]
+ },
+ {
+  "name": "zebrafish",
+  "category": "Biology & cells",
+  "tags": [
+   "zebrafish",
+   "fish",
+   "danio",
+   "animal",
+   "model",
+   "aquatic",
+   "stripes",
+   "lab",
+   "biology"
+  ]
+ },
+ {
+  "name": "fruit_fly",
+  "category": "Biology & cells",
+  "tags": [
+   "fruit",
+   "fly",
+   "drosophila",
+   "insect",
+   "animal",
+   "model",
+   "genetics",
+   "lab",
+   "biology"
+  ]
+ },
+ {
+  "name": "antibody_y",
+  "category": "Molecular & protein",
+  "tags": [
+   "antibody",
+   "igg",
+   "immunoglobulin",
+   "y",
+   "mab",
+   "immunology",
+   "protein",
+   "primary",
+   "secondary"
+  ]
+ },
+ {
+  "name": "protein_fold",
+  "category": "Molecular & protein",
+  "tags": [
+   "protein",
+   "fold",
+   "structure",
+   "ribbon",
+   "helix",
+   "sheet",
+   "purified",
+   "molecular",
+   "biology"
+  ]
+ },
+ {
+  "name": "receptor_membrane",
+  "category": "Molecular & protein",
+  "tags": [
+   "receptor",
+   "membrane",
+   "ligand",
+   "gpcr",
+   "binding",
+   "signaling",
+   "protein",
+   "cell",
+   "surface"
+  ]
+ },
+ {
+  "name": "lipid_bilayer",
+  "category": "Molecular & protein",
+  "tags": [
+   "lipid",
+   "bilayer",
+   "membrane",
+   "phospholipid",
+   "liposome",
+   "fat",
+   "cell",
+   "molecular",
+   "lipids"
+  ]
+ },
+ {
+  "name": "peptide_chain",
+  "category": "Molecular & protein",
+  "tags": [
+   "peptide",
+   "chain",
+   "amino",
+   "acids",
+   "beads",
+   "polypeptide",
+   "sequence",
+   "protein",
+   "synthetic"
+  ]
+ },
+ {
+  "name": "crispr_scissors_dna",
+  "category": "Molecular & protein",
+  "tags": [
+   "crispr",
+   "cas9",
+   "scissors",
+   "gene",
+   "editing",
+   "cut",
+   "dna",
+   "genome",
+   "guide"
+  ]
+ },
+ {
+  "name": "gene_arrow",
+  "category": "Molecular & protein",
+  "tags": [
+   "gene",
+   "arrow",
+   "orf",
+   "promoter",
+   "expression",
+   "construct",
+   "cassette",
+   "map",
+   "cds"
+  ]
+ },
+ {
+  "name": "primer_pair",
+  "category": "Molecular & protein",
+  "tags": [
+   "primer",
+   "pair",
+   "pcr",
+   "oligo",
+   "forward",
+   "reverse",
+   "oligonucleotide",
+   "amplification",
+   "dna"
+  ]
+ },
+ {
+  "name": "western_blot_bands",
+  "category": "Molecular & protein",
+  "tags": [
+   "western",
+   "blot",
+   "bands",
+   "gel",
+   "membrane",
+   "protein",
+   "lane",
+   "immunoblot",
+   "sds"
+  ]
+ },
+ {
+  "name": "sequencing_trace",
+  "category": "Molecular & protein",
+  "tags": [
+   "sequencing",
+   "trace",
+   "sanger",
+   "chromatogram",
+   "peaks",
+   "reads",
+   "ngs",
+   "dna",
+   "sequence"
+  ]
+ },
+ {
+  "name": "cell_culture_flask",
+  "category": "Molecular & protein",
+  "tags": [
+   "cell",
+   "culture",
+   "flask",
+   "t75",
+   "t25",
+   "tissue",
+   "cells",
+   "medium",
+   "passage"
+  ]
+ },
+ {
+  "name": "colony_plate",
+  "category": "Molecular & protein",
+  "tags": [
+   "colony",
+   "plate",
+   "agar",
+   "colonies",
+   "streak",
+   "bacteria",
+   "petri",
+   "transformation",
+   "lb"
+  ]
+ },
+ {
+  "name": "organoid",
+  "category": "Molecular & protein",
+  "tags": [
+   "organoid",
+   "spheroid",
+   "3d",
+   "culture",
+   "cluster",
+   "cells",
+   "tissue",
+   "model",
+   "matrigel"
+  ]
+ },
+ {
+  "name": "t_cell",
+  "category": "Molecular & protein",
+  "tags": [
+   "t",
+   "cell",
+   "lymphocyte",
+   "immune",
+   "car",
+   "tcr",
+   "immunology",
+   "cd4",
+   "cd8"
+  ]
+ },
+ {
+  "name": "benzene_ring",
+  "category": "Chemistry",
+  "tags": [
+   "benzene",
+   "ring",
+   "aromatic",
+   "hexagon",
+   "organic",
+   "chemistry",
+   "compound",
+   "molecule",
+   "phenyl"
+  ]
+ },
+ {
+  "name": "molecule_ball_stick",
+  "category": "Chemistry",
+  "tags": [
+   "molecule",
+   "ball",
+   "stick",
+   "model",
+   "compound",
+   "structure",
+   "chemistry",
+   "atoms",
+   "chemical"
+  ]
+ },
+ {
+  "name": "atom_orbits",
+  "category": "Chemistry",
+  "tags": [
+   "atom",
+   "orbits",
+   "nucleus",
+   "electron",
+   "physics",
+   "element",
+   "atomic",
+   "chemistry",
+   "science"
+  ]
+ },
+ {
+  "name": "chemical_bond",
+  "category": "Chemistry",
+  "tags": [
+   "chemical",
+   "bond",
+   "double",
+   "covalent",
+   "atoms",
+   "link",
+   "chemistry",
+   "molecule",
+   "linker"
+  ]
+ },
+ {
+  "name": "crystal",
+  "category": "Chemistry",
+  "tags": [
+   "crystal",
+   "crystals",
+   "salt",
+   "solid",
+   "mineral",
+   "lattice",
+   "crystallization",
+   "chemistry",
+   "pure"
+  ]
+ },
+ {
+  "name": "powder_reagent",
+  "category": "Chemistry",
+  "tags": [
+   "powder",
+   "reagent",
+   "solid",
+   "chemical",
+   "spatula",
+   "weigh",
+   "salt",
+   "chemistry",
+   "dry"
+  ]
+ },
+ {
+  "name": "solvent_drop",
+  "category": "Chemistry",
+  "tags": [
+   "solvent",
+   "drop",
+   "liquid",
+   "droplet",
+   "dmso",
+   "ethanol",
+   "solution",
+   "chemistry",
+   "dropper"
+  ]
+ },
+ {
+  "name": "acid",
+  "category": "Chemistry",
+  "tags": [
+   "acid",
+   "acidic",
+   "hcl",
+   "corrosive",
+   "low",
+   "ph",
+   "proton",
+   "chemistry",
+   "h"
+  ]
+ },
+ {
+  "name": "base_alkali",
+  "category": "Chemistry",
+  "tags": [
+   "base",
+   "alkali",
+   "alkaline",
+   "naoh",
+   "hydroxide",
+   "high",
+   "ph",
+   "chemistry",
+   "oh"
+  ]
+ },
+ {
+  "name": "buffer_solution",
+  "category": "Chemistry",
+  "tags": [
+   "buffer",
+   "solution",
+   "ph",
+   "pbs",
+   "tris",
+   "neutral",
+   "7",
+   "chemistry",
+   "stable"
+  ]
+ },
+ {
+  "name": "distillation",
+  "category": "Chemistry",
+  "tags": [
+   "distillation",
+   "distill",
+   "condenser",
+   "still",
+   "purify",
+   "boil",
+   "chemistry",
+   "solvent",
+   "evaporate"
+  ]
+ },
+ {
+  "name": "titration_burette",
+  "category": "Chemistry",
+  "tags": [
+   "titration",
+   "burette",
+   "titrate",
+   "stopcock",
+   "volumetric",
+   "drip",
+   "analysis",
+   "chemistry",
+   "endpoint"
+  ]
+ },
+ {
+  "name": "filtration_funnel",
+  "category": "Chemistry",
+  "tags": [
+   "filtration",
+   "funnel",
+   "filter",
+   "paper",
+   "filtrate",
+   "strain",
+   "separate",
+   "chemistry",
+   "sterile"
+  ]
+ },
+ {
+  "name": "separating_funnel",
+  "category": "Chemistry",
+  "tags": [
+   "separating",
+   "funnel",
+   "separatory",
+   "extraction",
+   "layers",
+   "phase",
+   "organic",
+   "aqueous",
+   "chemistry"
+  ]
+ },
+ {
+  "name": "reaction_arrow_flask",
+  "category": "Chemistry",
+  "tags": [
+   "reaction",
+   "arrow",
+   "flask",
+   "synthesis",
+   "product",
+   "reagent",
+   "chemistry",
+   "yield",
+   "step"
+  ]
+ },
+ {
+  "name": "tablet_pill",
+  "category": "Therapeutics & pharma",
+  "tags": [
+   "tablet",
+   "pill",
+   "round",
+   "drug",
+   "medicine",
+   "dose",
+   "oral",
+   "pharma",
+   "scored"
+  ]
+ },
+ {
+  "name": "capsule",
+  "category": "Therapeutics & pharma",
+  "tags": [
+   "capsule",
+   "pill",
+   "drug",
+   "medicine",
+   "dose",
+   "oral",
+   "pharma",
+   "gelcap"
+  ]
+ },
+ {
+  "name": "pill_blister",
+  "category": "Therapeutics & pharma",
+  "tags": [
+   "pill",
+   "blister",
+   "pack",
+   "tablets",
+   "foil",
+   "strip",
+   "medicine",
+   "pharma",
+   "dose"
+  ]
+ },
+ {
+  "name": "medicine_vial",
+  "category": "Therapeutics & pharma",
+  "tags": [
+   "medicine",
+   "vial",
+   "injection",
+   "drug",
+   "glass",
+   "stopper",
+   "pharma",
+   "dose",
+   "sterile"
+  ]
+ },
+ {
+  "name": "prefilled_syringe",
+  "category": "Therapeutics & pharma",
+  "tags": [
+   "prefilled",
+   "syringe",
+   "injection",
+   "needle",
+   "shot",
+   "dose",
+   "drug",
+   "pharma",
+   "inject"
+  ]
+ },
+ {
+  "name": "iv_bag",
+  "category": "Therapeutics & pharma",
+  "tags": [
+   "iv",
+   "bag",
+   "infusion",
+   "drip",
+   "saline",
+   "intravenous",
+   "fluid",
+   "pharma",
+   "hospital"
+  ]
+ },
+ {
+  "name": "inhaler",
+  "category": "Therapeutics & pharma",
+  "tags": [
+   "inhaler",
+   "asthma",
+   "puffer",
+   "respiratory",
+   "aerosol",
+   "dose",
+   "lung",
+   "pharma"
+  ]
+ },
+ {
+  "name": "eye_dropper_bottle",
+  "category": "Therapeutics & pharma",
+  "tags": [
+   "eye",
+   "dropper",
+   "bottle",
+   "drops",
+   "ophthalmic",
+   "eyedrops",
+   "solution",
+   "pharma",
+   "liquid"
+  ]
+ },
+ {
+  "name": "ointment_tube",
+  "category": "Therapeutics & pharma",
+  "tags": [
+   "ointment",
+   "tube",
+   "cream",
+   "gel",
+   "topical",
+   "salve",
+   "skin",
+   "pharma",
+   "squeeze"
+  ]
+ },
+ {
+  "name": "transdermal_patch",
+  "category": "Therapeutics & pharma",
+  "tags": [
+   "transdermal",
+   "patch",
+   "skin",
+   "adhesive",
+   "nicotine",
+   "plaster",
+   "delivery",
+   "pharma",
+   "dose"
+  ]
+ },
+ {
+  "name": "vaccine_vial_syringe",
+  "category": "Therapeutics & pharma",
+  "tags": [
+   "vaccine",
+   "vial",
+   "syringe",
+   "immunization",
+   "shot",
+   "jab",
+   "dose",
+   "vaccination",
+   "pharma"
+  ]
+ },
+ {
+  "name": "drug_target",
+  "category": "Therapeutics & pharma",
+  "tags": [
+   "drug",
+   "target",
+   "bullseye",
+   "targeted",
+   "therapy",
+   "aim",
+   "discovery",
+   "hit",
+   "pharma"
+  ]
+ },
+ {
+  "name": "clinical_trial_clipboard",
+  "category": "Therapeutics & pharma",
+  "tags": [
+   "clinical",
+   "trial",
+   "clipboard",
+   "checklist",
+   "study",
+   "protocol",
+   "patient",
+   "record",
+   "pharma"
+  ]
+ },
+ {
+  "name": "mortar_pestle",
+  "category": "Therapeutics & pharma",
+  "tags": [
+   "mortar",
+   "pestle",
+   "grind",
+   "compounding",
+   "pharmacy",
+   "crush",
+   "apothecary",
+   "powder",
+   "pharma"
+  ]
+ },
+ {
+  "name": "prescription_bottle",
+  "category": "Therapeutics & pharma",
+  "tags": [
+   "prescription",
+   "bottle",
+   "rx",
+   "pharmacy",
+   "pills",
+   "medication",
+   "container",
+   "drugstore",
+   "pharma"
+  ]
+ },
+ {
+  "name": "biohazard",
+  "category": "Lab safety & storage",
+  "tags": [
+   "biohazard",
+   "biological",
+   "hazard",
+   "infectious",
+   "bsl",
+   "waste",
+   "danger",
+   "safety",
+   "pathogen"
+  ]
+ },
+ {
+  "name": "radiation_trefoil",
+  "category": "Lab safety & storage",
+  "tags": [
+   "radiation",
+   "radioactive",
+   "trefoil",
+   "isotope",
+   "nuclear",
+   "hazard",
+   "danger",
+   "safety",
+   "ionizing"
+  ]
+ },
+ {
+  "name": "flammable_flame",
+  "category": "Lab safety & storage",
+  "tags": [
+   "flammable",
+   "flame",
+   "fire",
+   "ghs",
+   "solvent",
+   "ignite",
+   "hazard",
+   "danger",
+   "safety"
+  ]
+ },
+ {
+  "name": "corrosive",
+  "category": "Lab safety & storage",
+  "tags": [
+   "corrosive",
+   "acid",
+   "burn",
+   "ghs",
+   "caustic",
+   "skin",
+   "hazard",
+   "danger",
+   "safety"
+  ]
+ },
+ {
+  "name": "toxic_skull",
+  "category": "Lab safety & storage",
+  "tags": [
+   "toxic",
+   "skull",
+   "poison",
+   "crossbones",
+   "ghs",
+   "acute",
+   "deadly",
+   "hazard",
+   "danger"
+  ]
+ },
+ {
+  "name": "oxidizer_flame_circle",
+  "category": "Lab safety & storage",
+  "tags": [
+   "oxidizer",
+   "oxidiser",
+   "flame",
+   "circle",
+   "ghs",
+   "peroxide",
+   "oxygen",
+   "hazard",
+   "safety"
+  ]
+ },
+ {
+  "name": "compressed_gas_cylinder",
+  "category": "Lab safety & storage",
+  "tags": [
+   "compressed",
+   "gas",
+   "cylinder",
+   "tank",
+   "bottle",
+   "nitrogen",
+   "co2",
+   "pressure",
+   "hazard"
+  ]
+ },
+ {
+  "name": "health_hazard",
+  "category": "Lab safety & storage",
+  "tags": [
+   "health",
+   "hazard",
+   "carcinogen",
+   "mutagen",
+   "ghs",
+   "chronic",
+   "toxic",
+   "danger",
+   "safety"
+  ]
+ },
+ {
+  "name": "environment_hazard",
+  "category": "Lab safety & storage",
+  "tags": [
+   "environment",
+   "hazard",
+   "aquatic",
+   "fish",
+   "tree",
+   "ghs",
+   "pollution",
+   "toxic",
+   "ecology"
+  ]
+ },
+ {
+  "name": "explosive",
+  "category": "Lab safety & storage",
+  "tags": [
+   "explosive",
+   "explosion",
+   "bomb",
+   "ghs",
+   "blast",
+   "unstable",
+   "hazard",
+   "danger",
+   "safety"
+  ]
+ },
+ {
+  "name": "cryogenic_liquid_nitrogen",
+  "category": "Lab safety & storage",
+  "tags": [
+   "cryogenic",
+   "liquid",
+   "nitrogen",
+   "ln2",
+   "dewar",
+   "cold",
+   "frozen",
+   "cryo",
+   "hazard"
+  ]
+ },
+ {
+  "name": "store_minus_80",
+  "category": "Lab safety & storage",
+  "tags": [
+   "store",
+   "minus",
+   "80",
+   "freezer",
+   "ultra",
+   "low",
+   "frozen",
+   "storage",
+   "temperature"
+  ]
+ },
+ {
+  "name": "store_minus_20",
+  "category": "Lab safety & storage",
+  "tags": [
+   "store",
+   "minus",
+   "20",
+   "freezer",
+   "frozen",
+   "storage",
+   "temperature",
+   "cold",
+   "ice"
+  ]
+ },
+ {
+  "name": "store_4c_fridge",
+  "category": "Lab safety & storage",
+  "tags": [
+   "store",
+   "4c",
+   "fridge",
+   "refrigerator",
+   "chilled",
+   "cold",
+   "storage",
+   "temperature",
+   "4"
+  ]
+ },
+ {
+  "name": "light_sensitive",
+  "category": "Lab safety & storage",
+  "tags": [
+   "light",
+   "sensitive",
+   "protect",
+   "dark",
+   "photosensitive",
+   "amber",
+   "sun",
+   "foil",
+   "storage"
   ]
  }
 ]

@@ -1,0 +1,66 @@
+{
+ "label": {
+  "width_mm": 50,
+  "height_mm": 30,
+  "rotate": 0
+ },
+ "elements": [
+  {
+   "type": "border",
+   "style": "line_rounded",
+   "margin": 1,
+   "line_width": 0.5
+  },
+  {
+   "type": "icon",
+   "name": "label:microcentrifuge_tube",
+   "x": 3,
+   "y": 4,
+   "w": 9,
+   "h": 9
+  },
+  {
+   "type": "text",
+   "text": "{{sample}}",
+   "x": 13.5,
+   "y": 3,
+   "w": 34,
+   "h": 9,
+   "size": "auto",
+   "align": "left",
+   "valign": "middle",
+   "wrap": false,
+   "bold": true
+  },
+  {
+   "type": "text",
+   "text": "{{date:YYYY-MM-DD}} · {{initials}}",
+   "x": 13.5,
+   "y": 12.5,
+   "w": 34,
+   "h": 5,
+   "size": "auto",
+   "align": "left",
+   "valign": "middle",
+   "wrap": false
+  },
+  {
+   "type": "barcode",
+   "data": "S-{{counter:5}}",
+   "symbology": "code128",
+   "x": 4,
+   "y": 18.5,
+   "w": 31,
+   "h": 9,
+   "show_text": true
+  },
+  {
+   "type": "icon",
+   "name": "label:store_minus_80",
+   "x": 37,
+   "y": 18,
+   "w": 9.5,
+   "h": 9.5
+  }
+ ]
+}

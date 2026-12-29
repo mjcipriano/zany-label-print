@@ -1,0 +1,2217 @@
+[
+ {
+  "name": "potato",
+  "category": "Vegetables",
+  "scientific": "Solanum tuberosum",
+  "tags": [
+   "nightshade",
+   "potato",
+   "root",
+   "solanum",
+   "spud",
+   "tuber",
+   "tuberosum",
+   "vegetable"
+  ]
+ },
+ {
+  "name": "onion",
+  "category": "Vegetables",
+  "scientific": "Allium cepa",
+  "tags": [
+   "allium",
+   "bulb",
+   "cepa",
+   "onion",
+   "scallion",
+   "shallot",
+   "vegetable"
+  ]
+ },
+ {
+  "name": "garlic",
+  "category": "Vegetables",
+  "scientific": "Allium sativum",
+  "tags": [
+   "allium",
+   "amaryllis",
+   "bulb",
+   "clove",
+   "garlic",
+   "onion",
+   "sativum",
+   "seasoning",
+   "vegetable"
+  ]
+ },
+ {
+  "name": "cucumber",
+  "category": "Vegetables",
+  "scientific": "Cucumis sativus",
+  "tags": [
+   "cucumber",
+   "cucumis",
+   "cucurbit",
+   "gherkin",
+   "gourd",
+   "pickle",
+   "sativus",
+   "vegetable"
+  ]
+ },
+ {
+  "name": "zucchini",
+  "category": "Vegetables",
+  "scientific": "Cucurbita pepo",
+  "tags": [
+   "courgette",
+   "cucurbit",
+   "cucurbita",
+   "marrow",
+   "pepo",
+   "squash",
+   "vegetable",
+   "zucchini"
+  ]
+ },
+ {
+  "name": "eggplant",
+  "category": "Vegetables",
+  "scientific": "Solanum melongena",
+  "tags": [
+   "aubergine",
+   "brinjal",
+   "eggplant",
+   "melongena",
+   "nightshade",
+   "solanum",
+   "vegetable"
+  ]
+ },
+ {
+  "name": "bell_pepper",
+  "category": "Vegetables",
+  "scientific": "Capsicum annuum",
+  "tags": [
+   "annuum",
+   "bell",
+   "capsicum",
+   "nightshade",
+   "paprika",
+   "pepper",
+   "sweet",
+   "vegetable"
+  ]
+ },
+ {
+  "name": "chili_pepper",
+  "category": "Vegetables",
+  "scientific": "Capsicum annuum",
+  "tags": [
+   "annuum",
+   "capsicum",
+   "cayenne",
+   "chili",
+   "chilli",
+   "hot",
+   "jalapeno",
+   "nightshade",
+   "pepper",
+   "vegetable"
+  ]
+ },
+ {
+  "name": "lettuce",
+  "category": "Vegetables",
+  "scientific": "Lactuca sativa",
+  "tags": [
+   "greens",
+   "iceberg",
+   "lactuca",
+   "leaf",
+   "lettuce",
+   "romaine",
+   "salad",
+   "sativa",
+   "vegetable"
+  ]
+ },
+ {
+  "name": "cabbage",
+  "category": "Vegetables",
+  "scientific": "Brassica oleracea var. capitata",
+  "tags": [
+   "brassica",
+   "cabbage",
+   "capitata",
+   "cole",
+   "head",
+   "kraut",
+   "oleracea",
+   "vegetable"
+  ]
+ },
+ {
+  "name": "broccoli",
+  "category": "Vegetables",
+  "scientific": "Brassica oleracea var. italica",
+  "tags": [
+   "brassica",
+   "broccoli",
+   "calabrese",
+   "floret",
+   "italica",
+   "oleracea",
+   "vegetable"
+  ]
+ },
+ {
+  "name": "cauliflower",
+  "category": "Vegetables",
+  "scientific": "Brassica oleracea var. botrytis",
+  "tags": [
+   "botrytis",
+   "brassica",
+   "cauliflower",
+   "curd",
+   "floret",
+   "oleracea",
+   "vegetable"
+  ]
+ },
+ {
+  "name": "kale",
+  "category": "Vegetables",
+  "scientific": "Brassica oleracea var. sabellica",
+  "tags": [
+   "borecole",
+   "brassica",
+   "curly",
+   "greens",
+   "kale",
+   "leaf",
+   "oleracea",
+   "sabellica",
+   "vegetable"
+  ]
+ },
+ {
+  "name": "spinach",
+  "category": "Vegetables",
+  "scientific": "Spinacia oleracea",
+  "tags": [
+   "amaranth",
+   "greens",
+   "leaf",
+   "oleracea",
+   "spinach",
+   "spinacia",
+   "vegetable"
+  ]
+ },
+ {
+  "name": "pea_pod",
+  "category": "Vegetables",
+  "scientific": "Pisum sativum",
+  "tags": [
+   "legume",
+   "mangetout",
+   "pea",
+   "peas",
+   "pisum",
+   "pod",
+   "sativum",
+   "snap",
+   "vegetable"
+  ]
+ },
+ {
+  "name": "green_bean",
+  "category": "Vegetables",
+  "scientific": "Phaseolus vulgaris",
+  "tags": [
+   "bean",
+   "beans",
+   "french",
+   "green",
+   "legume",
+   "phaseolus",
+   "runner",
+   "string",
+   "vegetable",
+   "vulgaris"
+  ]
+ },
+ {
+  "name": "sweet_corn",
+  "category": "Vegetables",
+  "scientific": "Zea mays",
+  "tags": [
+   "cob",
+   "corn",
+   "grass",
+   "maize",
+   "mays",
+   "sweet",
+   "sweetcorn",
+   "vegetable",
+   "zea"
+  ]
+ },
+ {
+  "name": "beetroot",
+  "category": "Vegetables",
+  "scientific": "Beta vulgaris",
+  "tags": [
+   "beet",
+   "beetroot",
+   "beta",
+   "chard",
+   "red",
+   "root",
+   "vegetable",
+   "vulgaris"
+  ]
+ },
+ {
+  "name": "radish",
+  "category": "Vegetables",
+  "scientific": "Raphanus sativus",
+  "tags": [
+   "brassica",
+   "daikon",
+   "radish",
+   "raphanus",
+   "root",
+   "sativus",
+   "vegetable"
+  ]
+ },
+ {
+  "name": "pumpkin_squash",
+  "category": "Vegetables",
+  "scientific": "Cucurbita maxima",
+  "tags": [
+   "butternut",
+   "cucurbit",
+   "cucurbita",
+   "gourd",
+   "maxima",
+   "moschata",
+   "pumpkin",
+   "squash",
+   "vegetable",
+   "winter"
+  ]
+ },
+ {
+  "name": "leek",
+  "category": "Vegetables",
+  "scientific": "Allium ampeloprasum",
+  "tags": [
+   "allium",
+   "amaryllis",
+   "ampeloprasum",
+   "leek",
+   "onion",
+   "porrum",
+   "stalk",
+   "vegetable"
+  ]
+ },
+ {
+  "name": "celery",
+  "category": "Vegetables",
+  "scientific": "Apium graveolens",
+  "tags": [
+   "apium",
+   "celeriac",
+   "celery",
+   "graveolens",
+   "rib",
+   "stalk",
+   "umbellifer",
+   "vegetable"
+  ]
+ },
+ {
+  "name": "asparagus",
+  "category": "Vegetables",
+  "scientific": "Asparagus officinalis",
+  "tags": [
+   "asparagus",
+   "green",
+   "officinalis",
+   "perennial",
+   "shoot",
+   "spear",
+   "spears",
+   "vegetable"
+  ]
+ },
+ {
+  "name": "sweet_potato",
+  "category": "Vegetables",
+  "scientific": "Ipomoea batatas",
+  "tags": [
+   "batatas",
+   "ipomoea",
+   "kumara",
+   "potato",
+   "root",
+   "sweet",
+   "tuber",
+   "vegetable",
+   "yam"
+  ]
+ },
+ {
+  "name": "brussels_sprouts",
+  "category": "Vegetables",
+  "scientific": "Brassica oleracea var. gemmifera",
+  "tags": [
+   "brassica",
+   "brussels",
+   "gemmifera",
+   "oleracea",
+   "sprout",
+   "sprouts",
+   "vegetable"
+  ]
+ },
+ {
+  "name": "basil",
+  "category": "Herbs",
+  "scientific": "Ocimum basilicum",
+  "tags": [
+   "basil",
+   "basilicum",
+   "genovese",
+   "herb",
+   "mint",
+   "ocimum",
+   "pesto",
+   "sweet"
+  ]
+ },
+ {
+  "name": "parsley",
+  "category": "Herbs",
+  "scientific": "Petroselinum crispum",
+  "tags": [
+   "crispum",
+   "curly",
+   "garnish",
+   "herb",
+   "parsley",
+   "petroselinum",
+   "umbellifer"
+  ]
+ },
+ {
+  "name": "cilantro",
+  "category": "Herbs",
+  "scientific": "Coriandrum sativum",
+  "tags": [
+   "chinese",
+   "cilantro",
+   "coriander",
+   "coriandrum",
+   "dhania",
+   "herb",
+   "sativum",
+   "umbellifer"
+  ]
+ },
+ {
+  "name": "mint",
+  "category": "Herbs",
+  "scientific": "Mentha spicata",
+  "tags": [
+   "herb",
+   "mentha",
+   "mint",
+   "peppermint",
+   "spearmint",
+   "spicata",
+   "tea"
+  ]
+ },
+ {
+  "name": "rosemary",
+  "category": "Herbs",
+  "scientific": "Salvia rosmarinus",
+  "tags": [
+   "evergreen",
+   "herb",
+   "mint",
+   "officinalis",
+   "rosemary",
+   "rosmarinus",
+   "salvia",
+   "sprig"
+  ]
+ },
+ {
+  "name": "thyme",
+  "category": "Herbs",
+  "scientific": "Thymus vulgaris",
+  "tags": [
+   "common",
+   "garden",
+   "herb",
+   "mint",
+   "sprig",
+   "thyme",
+   "thymus",
+   "vulgaris"
+  ]
+ },
+ {
+  "name": "sage",
+  "category": "Herbs",
+  "scientific": "Salvia officinalis",
+  "tags": [
+   "culinary",
+   "garden",
+   "herb",
+   "leaf",
+   "mint",
+   "officinalis",
+   "sage",
+   "salvia"
+  ]
+ },
+ {
+  "name": "oregano",
+  "category": "Herbs",
+  "scientific": "Origanum vulgare",
+  "tags": [
+   "herb",
+   "mint",
+   "oregano",
+   "origanum",
+   "pizza",
+   "vulgare",
+   "wild"
+  ]
+ },
+ {
+  "name": "dill",
+  "category": "Herbs",
+  "scientific": "Anethum graveolens",
+  "tags": [
+   "anethum",
+   "dill",
+   "graveolens",
+   "herb",
+   "pickle",
+   "umbellifer",
+   "weed"
+  ]
+ },
+ {
+  "name": "chives",
+  "category": "Herbs",
+  "scientific": "Allium schoenoprasum",
+  "tags": [
+   "allium",
+   "amaryllis",
+   "chive",
+   "chives",
+   "garlic",
+   "herb",
+   "onion",
+   "schoenoprasum"
+  ]
+ },
+ {
+  "name": "lavender",
+  "category": "Herbs",
+  "scientific": "Lavandula angustifolia",
+  "tags": [
+   "angustifolia",
+   "english",
+   "fragrant",
+   "herb",
+   "lavandula",
+   "lavender",
+   "mint",
+   "purple"
+  ]
+ },
+ {
+  "name": "chamomile",
+  "category": "Herbs",
+  "scientific": "Matricaria chamomilla",
+  "tags": [
+   "camomile",
+   "chamomile",
+   "chamomilla",
+   "daisy",
+   "herb",
+   "matricaria",
+   "recutita",
+   "tea"
+  ]
+ },
+ {
+  "name": "bay_laurel",
+  "category": "Herbs",
+  "scientific": "Laurus nobilis",
+  "tags": [
+   "bay",
+   "herb",
+   "laurel",
+   "laurus",
+   "leaf",
+   "nobilis",
+   "sweet"
+  ]
+ },
+ {
+  "name": "lemongrass",
+  "category": "Herbs",
+  "scientific": "Cymbopogon citratus",
+  "tags": [
+   "citratus",
+   "citronella",
+   "cymbopogon",
+   "grass",
+   "herb",
+   "lemon",
+   "lemongrass"
+  ]
+ },
+ {
+  "name": "tarragon",
+  "category": "Herbs",
+  "scientific": "Artemisia dracunculus",
+  "tags": [
+   "artemisia",
+   "daisy",
+   "dracunculus",
+   "estragon",
+   "french",
+   "herb",
+   "tarragon"
+  ]
+ },
+ {
+  "name": "fennel",
+  "category": "Herbs",
+  "scientific": "Foeniculum vulgare",
+  "tags": [
+   "anise",
+   "bulb",
+   "fennel",
+   "finocchio",
+   "foeniculum",
+   "herb",
+   "umbellifer",
+   "vulgare"
+  ]
+ },
+ {
+  "name": "lemon_balm",
+  "category": "Herbs",
+  "scientific": "Melissa officinalis",
+  "tags": [
+   "balm",
+   "bee",
+   "herb",
+   "lemon",
+   "melissa",
+   "mint",
+   "officinalis",
+   "tea"
+  ]
+ },
+ {
+  "name": "marjoram",
+  "category": "Herbs",
+  "scientific": "Origanum majorana",
+  "tags": [
+   "herb",
+   "knotted",
+   "majorana",
+   "marjoram",
+   "mint",
+   "origanum",
+   "sweet"
+  ]
+ },
+ {
+  "name": "stevia",
+  "category": "Herbs",
+  "scientific": "Stevia rebaudiana",
+  "tags": [
+   "daisy",
+   "herb",
+   "rebaudiana",
+   "stevia",
+   "sugar",
+   "sweetener",
+   "sweetleaf"
+  ]
+ },
+ {
+  "name": "catnip",
+  "category": "Herbs",
+  "scientific": "Nepeta cataria",
+  "tags": [
+   "cat",
+   "cataria",
+   "catmint",
+   "catnip",
+   "herb",
+   "mint",
+   "nepeta"
+  ]
+ },
+ {
+  "name": "ginger",
+  "category": "Herbs",
+  "scientific": "Zingiber officinale",
+  "tags": [
+   "ginger",
+   "herb",
+   "officinale",
+   "rhizome",
+   "root",
+   "spice",
+   "zingiber"
+  ]
+ },
+ {
+  "name": "turmeric",
+  "category": "Herbs",
+  "scientific": "Curcuma longa",
+  "tags": [
+   "curcuma",
+   "ginger",
+   "haldi",
+   "herb",
+   "longa",
+   "rhizome",
+   "root",
+   "spice",
+   "turmeric"
+  ]
+ },
+ {
+  "name": "horseradish",
+  "category": "Herbs",
+  "scientific": "Armoracia rusticana",
+  "tags": [
+   "armoracia",
+   "brassica",
+   "herb",
+   "horseradish",
+   "mustard",
+   "root",
+   "rusticana",
+   "wasabi"
+  ]
+ },
+ {
+  "name": "sorrel",
+  "category": "Herbs",
+  "scientific": "Rumex acetosa",
+  "tags": [
+   "acetosa",
+   "dock",
+   "garden",
+   "herb",
+   "rumex",
+   "sorrel",
+   "sour"
+  ]
+ },
+ {
+  "name": "borage",
+  "category": "Herbs",
+  "scientific": "Borago officinalis",
+  "tags": [
+   "bee",
+   "blue",
+   "borage",
+   "borago",
+   "edible",
+   "herb",
+   "officinalis",
+   "starflower"
+  ]
+ },
+ {
+  "name": "apple",
+  "category": "Fruit & berries",
+  "scientific": "Malus domestica",
+  "tags": [
+   "apple",
+   "domestica",
+   "fruit",
+   "malus",
+   "orchard",
+   "pome",
+   "rose",
+   "tree"
+  ]
+ },
+ {
+  "name": "pear",
+  "category": "Fruit & berries",
+  "scientific": "Pyrus communis",
+  "tags": [
+   "communis",
+   "fruit",
+   "orchard",
+   "pear",
+   "pome",
+   "pyrus",
+   "rose",
+   "tree"
+  ]
+ },
+ {
+  "name": "cherry",
+  "category": "Fruit & berries",
+  "scientific": "Prunus avium",
+  "tags": [
+   "avium",
+   "cherries",
+   "cherry",
+   "fruit",
+   "prunus",
+   "rose",
+   "stone",
+   "sweet"
+  ]
+ },
+ {
+  "name": "plum",
+  "category": "Fruit & berries",
+  "scientific": "Prunus domestica",
+  "tags": [
+   "damson",
+   "domestica",
+   "fruit",
+   "plum",
+   "prune",
+   "prunus",
+   "rose",
+   "stone"
+  ]
+ },
+ {
+  "name": "peach",
+  "category": "Fruit & berries",
+  "scientific": "Prunus persica",
+  "tags": [
+   "fruit",
+   "nectarine",
+   "peach",
+   "persica",
+   "prunus",
+   "rose",
+   "stone"
+  ]
+ },
+ {
+  "name": "apricot",
+  "category": "Fruit & berries",
+  "scientific": "Prunus armeniaca",
+  "tags": [
+   "apricot",
+   "armeniaca",
+   "fruit",
+   "orchard",
+   "prunus",
+   "rose",
+   "stone",
+   "tree"
+  ]
+ },
+ {
+  "name": "strawberry",
+  "category": "Fruit & berries",
+  "scientific": "Fragaria × ananassa",
+  "tags": [
+   "ananassa",
+   "berry",
+   "fragaria",
+   "fruit",
+   "garden",
+   "rose",
+   "runner",
+   "strawberry"
+  ]
+ },
+ {
+  "name": "raspberry",
+  "category": "Fruit & berries",
+  "scientific": "Rubus idaeus",
+  "tags": [
+   "berry",
+   "bramble",
+   "fruit",
+   "idaeus",
+   "raspberry",
+   "rose",
+   "rubus"
+  ]
+ },
+ {
+  "name": "blueberry",
+  "category": "Fruit & berries",
+  "scientific": "Vaccinium corymbosum",
+  "tags": [
+   "berry",
+   "bilberry",
+   "blueberry",
+   "corymbosum",
+   "fruit",
+   "heath",
+   "huckleberry",
+   "vaccinium"
+  ]
+ },
+ {
+  "name": "blackberry",
+  "category": "Fruit & berries",
+  "scientific": "Rubus fruticosus",
+  "tags": [
+   "berry",
+   "blackberry",
+   "bramble",
+   "fruit",
+   "fruticosus",
+   "rose",
+   "rubus"
+  ]
+ },
+ {
+  "name": "currant",
+  "category": "Fruit & berries",
+  "scientific": "Ribes rubrum",
+  "tags": [
+   "berry",
+   "blackcurrant",
+   "currant",
+   "fruit",
+   "nigrum",
+   "redcurrant",
+   "ribes",
+   "rubrum"
+  ]
+ },
+ {
+  "name": "gooseberry",
+  "category": "Fruit & berries",
+  "scientific": "Ribes uva-crispa",
+  "tags": [
+   "berry",
+   "crispa",
+   "currant",
+   "fruit",
+   "gooseberry",
+   "grossularia",
+   "ribes",
+   "uva"
+  ]
+ },
+ {
+  "name": "grape",
+  "category": "Fruit & berries",
+  "scientific": "Vitis vinifera",
+  "tags": [
+   "bunch",
+   "fruit",
+   "grape",
+   "grapes",
+   "vine",
+   "vinifera",
+   "vitis",
+   "wine"
+  ]
+ },
+ {
+  "name": "lemon",
+  "category": "Fruit & berries",
+  "scientific": "Citrus × limon",
+  "tags": [
+   "citrus",
+   "fruit",
+   "lemon",
+   "limon",
+   "rutaceae",
+   "sour",
+   "tree",
+   "yellow"
+  ]
+ },
+ {
+  "name": "orange",
+  "category": "Fruit & berries",
+  "scientific": "Citrus × sinensis",
+  "tags": [
+   "citrus",
+   "clementine",
+   "fruit",
+   "mandarin",
+   "orange",
+   "sinensis",
+   "sweet",
+   "tangerine"
+  ]
+ },
+ {
+  "name": "lime",
+  "category": "Fruit & berries",
+  "scientific": "Citrus × aurantiifolia",
+  "tags": [
+   "aurantiifolia",
+   "citrus",
+   "fruit",
+   "key",
+   "latifolia",
+   "lime",
+   "sour"
+  ]
+ },
+ {
+  "name": "fig",
+  "category": "Fruit & berries",
+  "scientific": "Ficus carica",
+  "tags": [
+   "carica",
+   "common",
+   "ficus",
+   "fig",
+   "fruit",
+   "moraceae",
+   "mulberry",
+   "tree"
+  ]
+ },
+ {
+  "name": "pomegranate",
+  "category": "Fruit & berries",
+  "scientific": "Punica granatum",
+  "tags": [
+   "anar",
+   "fruit",
+   "granatum",
+   "grenade",
+   "pomegranate",
+   "punica",
+   "seeds",
+   "tree"
+  ]
+ },
+ {
+  "name": "kiwi",
+  "category": "Fruit & berries",
+  "scientific": "Actinidia deliciosa",
+  "tags": [
+   "actinidia",
+   "chinese",
+   "deliciosa",
+   "fruit",
+   "gooseberry",
+   "kiwi",
+   "kiwifruit"
+  ]
+ },
+ {
+  "name": "watermelon",
+  "category": "Fruit & berries",
+  "scientific": "Citrullus lanatus",
+  "tags": [
+   "citrullus",
+   "cucurbit",
+   "fruit",
+   "gourd",
+   "lanatus",
+   "melon",
+   "watermelon"
+  ]
+ },
+ {
+  "name": "melon",
+  "category": "Fruit & berries",
+  "scientific": "Cucumis melo",
+  "tags": [
+   "cantaloupe",
+   "cucumis",
+   "cucurbit",
+   "fruit",
+   "honeydew",
+   "melo",
+   "melon",
+   "muskmelon"
+  ]
+ },
+ {
+  "name": "banana",
+  "category": "Fruit & berries",
+  "scientific": "Musa acuminata",
+  "tags": [
+   "acuminata",
+   "banana",
+   "bunch",
+   "fruit",
+   "musa",
+   "paradisiaca",
+   "plantain",
+   "tropical"
+  ]
+ },
+ {
+  "name": "pineapple",
+  "category": "Fruit & berries",
+  "scientific": "Ananas comosus",
+  "tags": [
+   "ananas",
+   "bromeliad",
+   "comosus",
+   "exotic",
+   "fruit",
+   "pina",
+   "pineapple",
+   "tropical"
+  ]
+ },
+ {
+  "name": "avocado",
+  "category": "Fruit & berries",
+  "scientific": "Persea americana",
+  "tags": [
+   "alligator",
+   "americana",
+   "avocado",
+   "fruit",
+   "guacamole",
+   "laurel",
+   "pear",
+   "persea"
+  ]
+ },
+ {
+  "name": "olive",
+  "category": "Fruit & berries",
+  "scientific": "Olea europaea",
+  "tags": [
+   "europaea",
+   "fruit",
+   "mediterranean",
+   "oil",
+   "olea",
+   "olive",
+   "olives",
+   "tree"
+  ]
+ },
+ {
+  "name": "rose",
+  "category": "Flowers",
+  "scientific": "Rosa spp.",
+  "tags": [
+   "bloom",
+   "flower",
+   "hybrid",
+   "rosa",
+   "rosaceae",
+   "rose",
+   "tea"
+  ]
+ },
+ {
+  "name": "tulip",
+  "category": "Flowers",
+  "scientific": "Tulipa spp.",
+  "tags": [
+   "bulb",
+   "dutch",
+   "flower",
+   "liliaceae",
+   "lily",
+   "spring",
+   "tulip",
+   "tulipa"
+  ]
+ },
+ {
+  "name": "daffodil",
+  "category": "Flowers",
+  "scientific": "Narcissus pseudonarcissus",
+  "tags": [
+   "amaryllis",
+   "bulb",
+   "daffodil",
+   "flower",
+   "jonquil",
+   "narcissus",
+   "pseudonarcissus",
+   "spring"
+  ]
+ },
+ {
+  "name": "sunflower",
+  "category": "Flowers",
+  "scientific": "Helianthus annuus",
+  "tags": [
+   "annuus",
+   "aster",
+   "daisy",
+   "flower",
+   "helianthus",
+   "seed",
+   "sunflower"
+  ]
+ },
+ {
+  "name": "daisy",
+  "category": "Flowers",
+  "scientific": "Bellis perennis",
+  "tags": [
+   "aster",
+   "bellis",
+   "daisy",
+   "flower",
+   "lawn",
+   "marguerite",
+   "perennis"
+  ]
+ },
+ {
+  "name": "lily",
+  "category": "Flowers",
+  "scientific": "Lilium spp.",
+  "tags": [
+   "asiatic",
+   "bulb",
+   "flower",
+   "lilium",
+   "lily",
+   "oriental",
+   "trumpet"
+  ]
+ },
+ {
+  "name": "iris",
+  "category": "Flowers",
+  "scientific": "Iris × germanica",
+  "tags": [
+   "bearded",
+   "flag",
+   "fleur",
+   "flower",
+   "germanica",
+   "iris",
+   "rhizome",
+   "sword"
+  ]
+ },
+ {
+  "name": "peony",
+  "category": "Flowers",
+  "scientific": "Paeonia lactiflora",
+  "tags": [
+   "bloom",
+   "flower",
+   "herbaceous",
+   "lactiflora",
+   "paeonia",
+   "paeony",
+   "peony",
+   "perennial"
+  ]
+ },
+ {
+  "name": "dahlia",
+  "category": "Flowers",
+  "scientific": "Dahlia pinnata",
+  "tags": [
+   "aster",
+   "dahlia",
+   "daisy",
+   "flower",
+   "pinnata",
+   "pompon",
+   "summer",
+   "tuber"
+  ]
+ },
+ {
+  "name": "marigold",
+  "category": "Flowers",
+  "scientific": "Tagetes erecta",
+  "tags": [
+   "african",
+   "aster",
+   "erecta",
+   "flower",
+   "french",
+   "marigold",
+   "patula",
+   "tagetes"
+  ]
+ },
+ {
+  "name": "pansy",
+  "category": "Flowers",
+  "scientific": "Viola × wittrockiana",
+  "tags": [
+   "bedding",
+   "flower",
+   "heartsease",
+   "pansy",
+   "viola",
+   "violaceae",
+   "violet",
+   "wittrockiana"
+  ]
+ },
+ {
+  "name": "petunia",
+  "category": "Flowers",
+  "scientific": "Petunia × atkinsiana",
+  "tags": [
+   "atkinsiana",
+   "bedding",
+   "flower",
+   "hybrida",
+   "nightshade",
+   "petunia",
+   "trailing"
+  ]
+ },
+ {
+  "name": "geranium",
+  "category": "Flowers",
+  "scientific": "Pelargonium × hortorum",
+  "tags": [
+   "cranesbill",
+   "flower",
+   "geranium",
+   "hortorum",
+   "pelargonium",
+   "storksbill",
+   "zonal"
+  ]
+ },
+ {
+  "name": "hydrangea",
+  "category": "Flowers",
+  "scientific": "Hydrangea macrophylla",
+  "tags": [
+   "blue",
+   "bush",
+   "flower",
+   "hortensia",
+   "hydrangea",
+   "macrophylla",
+   "mophead",
+   "shrub"
+  ]
+ },
+ {
+  "name": "poppy",
+  "category": "Flowers",
+  "scientific": "Papaver rhoeas",
+  "tags": [
+   "corn",
+   "field",
+   "flower",
+   "papaver",
+   "poppy",
+   "remembrance",
+   "rhoeas"
+  ]
+ },
+ {
+  "name": "cornflower",
+  "category": "Flowers",
+  "scientific": "Centaurea cyanus",
+  "tags": [
+   "aster",
+   "bachelor",
+   "bluebottle",
+   "button",
+   "centaurea",
+   "cornflower",
+   "cyanus",
+   "flower"
+  ]
+ },
+ {
+  "name": "snowdrop",
+  "category": "Flowers",
+  "scientific": "Galanthus nivalis",
+  "tags": [
+   "amaryllis",
+   "bulb",
+   "flower",
+   "galanthus",
+   "nivalis",
+   "snowdrop",
+   "winter"
+  ]
+ },
+ {
+  "name": "crocus",
+  "category": "Flowers",
+  "scientific": "Crocus vernus",
+  "tags": [
+   "bulb",
+   "corm",
+   "crocus",
+   "flower",
+   "iris",
+   "saffron",
+   "spring",
+   "vernus"
+  ]
+ },
+ {
+  "name": "hyacinth",
+  "category": "Flowers",
+  "scientific": "Hyacinthus orientalis",
+  "tags": [
+   "asparagus",
+   "bulb",
+   "flower",
+   "hyacinth",
+   "hyacinthus",
+   "orientalis",
+   "spring"
+  ]
+ },
+ {
+  "name": "sweet_pea",
+  "category": "Flowers",
+  "scientific": "Lathyrus odoratus",
+  "tags": [
+   "climber",
+   "flower",
+   "lathyrus",
+   "legume",
+   "odoratus",
+   "pea",
+   "sweet"
+  ]
+ },
+ {
+  "name": "zinnia",
+  "category": "Flowers",
+  "scientific": "Zinnia elegans",
+  "tags": [
+   "annual",
+   "aster",
+   "daisy",
+   "elegans",
+   "flower",
+   "summer",
+   "youth",
+   "zinnia"
+  ]
+ },
+ {
+  "name": "cosmos",
+  "category": "Flowers",
+  "scientific": "Cosmos bipinnatus",
+  "tags": [
+   "annual",
+   "aster",
+   "bipinnatus",
+   "cosmos",
+   "daisy",
+   "flower",
+   "garden",
+   "mexican"
+  ]
+ },
+ {
+  "name": "foxglove",
+  "category": "Flowers",
+  "scientific": "Digitalis purpurea",
+  "tags": [
+   "bells",
+   "biennial",
+   "cottage",
+   "digitalis",
+   "flower",
+   "foxglove",
+   "plantain",
+   "purpurea"
+  ]
+ },
+ {
+  "name": "lupin",
+  "category": "Flowers",
+  "scientific": "Lupinus polyphyllus",
+  "tags": [
+   "bluebonnet",
+   "flower",
+   "legume",
+   "lupin",
+   "lupine",
+   "lupinus",
+   "polyphyllus"
+  ]
+ },
+ {
+  "name": "nasturtium",
+  "category": "Flowers",
+  "scientific": "Tropaeolum majus",
+  "tags": [
+   "climber",
+   "cress",
+   "edible",
+   "flower",
+   "indian",
+   "majus",
+   "nasturtium",
+   "tropaeolum"
+  ]
+ },
+ {
+  "name": "monstera",
+  "category": "Houseplants & succulents",
+  "scientific": "Monstera deliciosa",
+  "tags": [
+   "arum",
+   "cheese",
+   "deliciosa",
+   "houseplant",
+   "leaf",
+   "monstera",
+   "plant",
+   "split",
+   "swiss"
+  ]
+ },
+ {
+  "name": "pothos",
+  "category": "Houseplants & succulents",
+  "scientific": "Epipremnum aureum",
+  "tags": [
+   "arum",
+   "aureum",
+   "devil",
+   "epipremnum",
+   "golden",
+   "houseplant",
+   "ivy",
+   "pothos",
+   "trailing"
+  ]
+ },
+ {
+  "name": "snake_plant",
+  "category": "Houseplants & succulents",
+  "scientific": "Dracaena trifasciata",
+  "tags": [
+   "dracaena",
+   "houseplant",
+   "mother",
+   "plant",
+   "sansevieria",
+   "snake",
+   "tongue",
+   "trifasciata"
+  ]
+ },
+ {
+  "name": "spider_plant",
+  "category": "Houseplants & succulents",
+  "scientific": "Chlorophytum comosum",
+  "tags": [
+   "airplane",
+   "chlorophytum",
+   "comosum",
+   "houseplant",
+   "plant",
+   "ribbon",
+   "spider"
+  ]
+ },
+ {
+  "name": "peace_lily",
+  "category": "Houseplants & succulents",
+  "scientific": "Spathiphyllum wallisii",
+  "tags": [
+   "arum",
+   "houseplant",
+   "lily",
+   "peace",
+   "spath",
+   "spathiphyllum",
+   "wallisii"
+  ]
+ },
+ {
+  "name": "fiddle_leaf_fig",
+  "category": "Houseplants & succulents",
+  "scientific": "Ficus lyrata",
+  "tags": [
+   "ficus",
+   "fiddle",
+   "fig",
+   "houseplant",
+   "leaf",
+   "lyrata",
+   "mulberry"
+  ]
+ },
+ {
+  "name": "rubber_plant",
+  "category": "Houseplants & succulents",
+  "scientific": "Ficus elastica",
+  "tags": [
+   "elastica",
+   "ficus",
+   "fig",
+   "houseplant",
+   "mulberry",
+   "plant",
+   "rubber",
+   "tree"
+  ]
+ },
+ {
+  "name": "zz_plant",
+  "category": "Houseplants & succulents",
+  "scientific": "Zamioculcas zamiifolia",
+  "tags": [
+   "arum",
+   "gem",
+   "houseplant",
+   "plant",
+   "zamiifolia",
+   "zamioculcas",
+   "zanzibar",
+   "zz"
+  ]
+ },
+ {
+  "name": "aloe_vera",
+  "category": "Houseplants & succulents",
+  "scientific": "Aloe vera",
+  "tags": [
+   "aloe",
+   "barbadensis",
+   "burn",
+   "gel",
+   "houseplant",
+   "succulent",
+   "vera"
+  ]
+ },
+ {
+  "name": "jade_plant",
+  "category": "Houseplants & succulents",
+  "scientific": "Crassula ovata",
+  "tags": [
+   "crassula",
+   "houseplant",
+   "jade",
+   "money",
+   "ovata",
+   "plant",
+   "succulent",
+   "tree"
+  ]
+ },
+ {
+  "name": "echeveria",
+  "category": "Houseplants & succulents",
+  "scientific": "Echeveria elegans",
+  "tags": [
+   "chicks",
+   "echeveria",
+   "elegans",
+   "hen",
+   "houseplant",
+   "rosette",
+   "stonecrop",
+   "succulent"
+  ]
+ },
+ {
+  "name": "barrel_cactus",
+  "category": "Houseplants & succulents",
+  "scientific": "Echinocactus grusonii",
+  "tags": [
+   "ball",
+   "barrel",
+   "cactus",
+   "echinocactus",
+   "golden",
+   "grusonii",
+   "houseplant",
+   "succulent"
+  ]
+ },
+ {
+  "name": "prickly_pear",
+  "category": "Houseplants & succulents",
+  "scientific": "Opuntia ficus-indica",
+  "tags": [
+   "cactus",
+   "ficus",
+   "houseplant",
+   "indica",
+   "nopal",
+   "opuntia",
+   "paddle",
+   "pear",
+   "prickly"
+  ]
+ },
+ {
+  "name": "orchid",
+  "category": "Houseplants & succulents",
+  "scientific": "Phalaenopsis amabilis",
+  "tags": [
+   "amabilis",
+   "exotic",
+   "houseplant",
+   "moth",
+   "orchid",
+   "orchidaceae",
+   "phalaenopsis",
+   "tropical"
+  ]
+ },
+ {
+  "name": "african_violet",
+  "category": "Houseplants & succulents",
+  "scientific": "Streptocarpus ionanthus",
+  "tags": [
+   "african",
+   "gesneriad",
+   "houseplant",
+   "ionanthus",
+   "saintpaulia",
+   "streptocarpus",
+   "violet"
+  ]
+ },
+ {
+  "name": "boston_fern",
+  "category": "Houseplants & succulents",
+  "scientific": "Nephrolepis exaltata",
+  "tags": [
+   "boston",
+   "exaltata",
+   "fern",
+   "frond",
+   "houseplant",
+   "nephrolepis",
+   "sword"
+  ]
+ },
+ {
+  "name": "philodendron",
+  "category": "Houseplants & succulents",
+  "scientific": "Philodendron hederaceum",
+  "tags": [
+   "arum",
+   "climber",
+   "heartleaf",
+   "hederaceum",
+   "houseplant",
+   "philodendron",
+   "sweetheart",
+   "vine"
+  ]
+ },
+ {
+  "name": "calathea",
+  "category": "Houseplants & succulents",
+  "scientific": "Goeppertia orbifolia",
+  "tags": [
+   "calathea",
+   "goeppertia",
+   "houseplant",
+   "maranta",
+   "orbifolia",
+   "plant",
+   "prayer"
+  ]
+ },
+ {
+  "name": "english_ivy",
+  "category": "Houseplants & succulents",
+  "scientific": "Hedera helix",
+  "tags": [
+   "climber",
+   "common",
+   "english",
+   "hedera",
+   "helix",
+   "houseplant",
+   "ivy",
+   "vine"
+  ]
+ },
+ {
+  "name": "bamboo",
+  "category": "Houseplants & succulents",
+  "scientific": "Phyllostachys aurea",
+  "tags": [
+   "aurea",
+   "bamboo",
+   "cane",
+   "grass",
+   "houseplant",
+   "lucky",
+   "phyllostachys"
+  ]
+ },
+ {
+  "name": "ponytail_palm",
+  "category": "Houseplants & succulents",
+  "scientific": "Beaucarnea recurvata",
+  "tags": [
+   "beaucarnea",
+   "bottle",
+   "elephant",
+   "foot",
+   "houseplant",
+   "palm",
+   "ponytail",
+   "recurvata"
+  ]
+ },
+ {
+  "name": "parlor_palm",
+  "category": "Houseplants & succulents",
+  "scientific": "Chamaedorea elegans",
+  "tags": [
+   "bella",
+   "chamaedorea",
+   "elegans",
+   "houseplant",
+   "neanthe",
+   "palm",
+   "parlor",
+   "parlour"
+  ]
+ },
+ {
+  "name": "string_of_pearls",
+  "category": "Houseplants & succulents",
+  "scientific": "Curio rowleyanus",
+  "tags": [
+   "beads",
+   "curio",
+   "houseplant",
+   "pearls",
+   "rowleyanus",
+   "senecio",
+   "string",
+   "succulent",
+   "trailing"
+  ]
+ },
+ {
+  "name": "venus_flytrap",
+  "category": "Houseplants & succulents",
+  "scientific": "Dionaea muscipula",
+  "tags": [
+   "carnivorous",
+   "dionaea",
+   "fly",
+   "flytrap",
+   "houseplant",
+   "muscipula",
+   "trap",
+   "venus"
+  ]
+ },
+ {
+  "name": "air_plant",
+  "category": "Houseplants & succulents",
+  "scientific": "Tillandsia ionantha",
+  "tags": [
+   "air",
+   "bromeliad",
+   "epiphyte",
+   "houseplant",
+   "ionantha",
+   "plant",
+   "tillandsia"
+  ]
+ },
+ {
+  "name": "oak",
+  "category": "Trees & shrubs",
+  "scientific": "Quercus robur",
+  "tags": [
+   "acorn",
+   "beech",
+   "english",
+   "oak",
+   "quercus",
+   "robur",
+   "tree"
+  ]
+ },
+ {
+  "name": "maple",
+  "category": "Trees & shrubs",
+  "scientific": "Acer saccharum",
+  "tags": [
+   "acer",
+   "maple",
+   "saccharum",
+   "soapberry",
+   "sugar",
+   "sycamore",
+   "syrup",
+   "tree"
+  ]
+ },
+ {
+  "name": "birch",
+  "category": "Trees & shrubs",
+  "scientific": "Betula pendula",
+  "tags": [
+   "bark",
+   "betula",
+   "birch",
+   "pendula",
+   "silver",
+   "tree",
+   "white"
+  ]
+ },
+ {
+  "name": "beech",
+  "category": "Trees & shrubs",
+  "scientific": "Fagus sylvatica",
+  "tags": [
+   "beech",
+   "copper",
+   "european",
+   "fagus",
+   "mast",
+   "sylvatica",
+   "tree"
+  ]
+ },
+ {
+  "name": "willow",
+  "category": "Trees & shrubs",
+  "scientific": "Salix babylonica",
+  "tags": [
+   "babylonica",
+   "catkin",
+   "osier",
+   "pussy",
+   "salix",
+   "tree",
+   "weeping",
+   "willow"
+  ]
+ },
+ {
+  "name": "pine",
+  "category": "Trees & shrubs",
+  "scientific": "Pinus sylvestris",
+  "tags": [
+   "cone",
+   "conifer",
+   "evergreen",
+   "pine",
+   "pinus",
+   "scots",
+   "sylvestris",
+   "tree"
+  ]
+ },
+ {
+  "name": "spruce",
+  "category": "Trees & shrubs",
+  "scientific": "Picea abies",
+  "tags": [
+   "abies",
+   "christmas",
+   "conifer",
+   "evergreen",
+   "norway",
+   "picea",
+   "spruce",
+   "tree"
+  ]
+ },
+ {
+  "name": "fir",
+  "category": "Trees & shrubs",
+  "scientific": "Abies alba",
+  "tags": [
+   "abies",
+   "alba",
+   "conifer",
+   "evergreen",
+   "fir",
+   "pine",
+   "silver",
+   "tree"
+  ]
+ },
+ {
+  "name": "cedar",
+  "category": "Trees & shrubs",
+  "scientific": "Cedrus libani",
+  "tags": [
+   "cedar",
+   "cedrus",
+   "conifer",
+   "evergreen",
+   "lebanon",
+   "libani",
+   "pine",
+   "tree"
+  ]
+ },
+ {
+  "name": "yew",
+  "category": "Trees & shrubs",
+  "scientific": "Taxus baccata",
+  "tags": [
+   "baccata",
+   "conifer",
+   "english",
+   "evergreen",
+   "taxus",
+   "tree",
+   "yew"
+  ]
+ },
+ {
+  "name": "holly",
+  "category": "Trees & shrubs",
+  "scientific": "Ilex aquifolium",
+  "tags": [
+   "aquifolium",
+   "berry",
+   "christmas",
+   "english",
+   "holly",
+   "ilex",
+   "tree"
+  ]
+ },
+ {
+  "name": "magnolia",
+  "category": "Trees & shrubs",
+  "scientific": "Magnolia × soulangeana",
+  "tags": [
+   "bloom",
+   "magnolia",
+   "saucer",
+   "shrub",
+   "soulangeana",
+   "spring",
+   "tree",
+   "tulip"
+  ]
+ },
+ {
+  "name": "cherry_blossom",
+  "category": "Trees & shrubs",
+  "scientific": "Prunus serrulata",
+  "tags": [
+   "blossom",
+   "cherry",
+   "flowering",
+   "japanese",
+   "prunus",
+   "rose",
+   "sakura",
+   "serrulata",
+   "tree"
+  ]
+ },
+ {
+  "name": "horse_chestnut",
+  "category": "Trees & shrubs",
+  "scientific": "Aesculus hippocastanum",
+  "tags": [
+   "aesculus",
+   "buckeye",
+   "chestnut",
+   "conker",
+   "hippocastanum",
+   "horse",
+   "soapberry",
+   "tree"
+  ]
+ },
+ {
+  "name": "walnut",
+  "category": "Trees & shrubs",
+  "scientific": "Juglans regia",
+  "tags": [
+   "english",
+   "juglans",
+   "nut",
+   "persian",
+   "regia",
+   "tree",
+   "walnut"
+  ]
+ },
+ {
+  "name": "hazel",
+  "category": "Trees & shrubs",
+  "scientific": "Corylus avellana",
+  "tags": [
+   "avellana",
+   "birch",
+   "cobnut",
+   "corylus",
+   "filbert",
+   "hazel",
+   "hazelnut",
+   "nut",
+   "tree"
+  ]
+ },
+ {
+  "name": "elder",
+  "category": "Trees & shrubs",
+  "scientific": "Sambucus nigra",
+  "tags": [
+   "black",
+   "elder",
+   "elderberry",
+   "elderflower",
+   "nigra",
+   "sambucus",
+   "shrub",
+   "tree"
+  ]
+ },
+ {
+  "name": "lilac",
+  "category": "Trees & shrubs",
+  "scientific": "Syringa vulgaris",
+  "tags": [
+   "common",
+   "lilac",
+   "olive",
+   "shrub",
+   "syringa",
+   "tree",
+   "vulgaris"
+  ]
+ },
+ {
+  "name": "rhododendron",
+  "category": "Trees & shrubs",
+  "scientific": "Rhododendron ponticum",
+  "tags": [
+   "azalea",
+   "bloom",
+   "evergreen",
+   "heath",
+   "ponticum",
+   "rhododendron",
+   "shrub",
+   "tree"
+  ]
+ },
+ {
+  "name": "boxwood",
+  "category": "Trees & shrubs",
+  "scientific": "Buxus sempervirens",
+  "tags": [
+   "box",
+   "boxwood",
+   "buxus",
+   "hedge",
+   "sempervirens",
+   "shrub",
+   "topiary",
+   "tree"
+  ]
+ },
+ {
+  "name": "ginkgo",
+  "category": "Trees & shrubs",
+  "scientific": "Ginkgo biloba",
+  "tags": [
+   "biloba",
+   "fan",
+   "fossil",
+   "gingko",
+   "ginkgo",
+   "leaf",
+   "maidenhair",
+   "tree"
+  ]
+ },
+ {
+  "name": "palm_tree",
+  "category": "Trees & shrubs",
+  "scientific": "Cocos nucifera",
+  "tags": [
+   "beach",
+   "coconut",
+   "cocos",
+   "frond",
+   "nucifera",
+   "palm",
+   "tree",
+   "tropical"
+  ]
+ },
+ {
+  "name": "eucalyptus",
+  "category": "Trees & shrubs",
+  "scientific": "Eucalyptus globulus",
+  "tags": [
+   "blue",
+   "eucalyptus",
+   "globulus",
+   "gum",
+   "koala",
+   "myrtle",
+   "tree"
+  ]
+ },
+ {
+  "name": "japanese_maple",
+  "category": "Trees & shrubs",
+  "scientific": "Acer palmatum",
+  "tags": [
+   "acer",
+   "bonsai",
+   "japanese",
+   "leaf",
+   "maple",
+   "palmatum",
+   "soapberry",
+   "tree"
+  ]
+ },
+ {
+  "name": "wisteria",
+  "category": "Trees & shrubs",
+  "scientific": "Wisteria sinensis",
+  "tags": [
+   "chinese",
+   "climber",
+   "legume",
+   "sinensis",
+   "tree",
+   "vine",
+   "wisteria"
+  ]
+ }
+]

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <g fill="#000">
+    <path d="M32 45Q15 48 3 37Q19 34 32 45Q11 44 6 56Q25 55 32 45Q19 47 18 61Q31 57 32 45Q33 57 46 61Q45 47 32 45Q39 55 58 56Q53 44 32 45Q49 48 61 37Q45 34 32 45Z"/>
+    <path id="bloom" d="M32 24Q28 20 25 18C18 17 19 10 25 11Q26 6 32 10Q38 6 39 11C45 10 46 17 39 18Z"/>
+    <use href="#bloom" transform="translate(14 17) rotate(-48) translate(-32 -15)"/>
+    <use href="#bloom" transform="translate(50 17) rotate(48) translate(-32 -15)"/>
+    <use href="#bloom" transform="translate(20 32) rotate(-23) translate(-32 -15)"/>
+    <use href="#bloom" transform="translate(44 32) rotate(23) translate(-32 -15)"/>
+  </g>
+  <path fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M32 13Q33 7 29 5M12 16Q10 10 5 10M52 16Q54 10 59 10M20 32Q17 26 11 26M44 32Q47 26 53 26"/>
+  <path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M32 17V12M15 18L11 14M49 18L53 14M21 34L17 30M43 34L47 30"/>
+</svg>

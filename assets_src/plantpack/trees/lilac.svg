@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <g fill="#000">
+    <path id="flower" d="M30 7C28 2 36 2 34 7C39 5 39 13 34 11C36 16 28 16 30 11C25 13 25 5 30 7Z"/>
+    <use href="#flower" x="-7" y="10"/>
+    <use href="#flower" x="7" y="10"/>
+    <use href="#flower" x="-14" y="20"/>
+    <use href="#flower" y="20"/>
+    <use href="#flower" x="14" y="20"/>
+    <use href="#flower" x="-21" y="30"/>
+    <use href="#flower" x="-7" y="30"/>
+    <use href="#flower" x="7" y="30"/>
+    <use href="#flower" x="21" y="30"/>
+    <path d="M30 44H34V60H30ZM28 53C28 42 16 43 4 50C12 60 23 65 25 57Q30 58 32 56V52ZM36 53C36 42 48 43 60 50C52 60 41 65 39 57Q34 58 32 56V52Z"/>
+  </g>
+</svg>

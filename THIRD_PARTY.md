@@ -22,7 +22,7 @@ tags and categories.
 
 ## Label pack icons
 
-The icons in `src/zany_label_print/assets/labelpack/` (sources in `assets_src/labelpack/`) were
+The icons in `src/zany_label_print/assets/labelpack/` (sources in `assets_src/labelpack/` and `assets_src/plantpack/`) were
 drawn for this project with OpenAI Codex and are part of it.
 
 ## Protocol references

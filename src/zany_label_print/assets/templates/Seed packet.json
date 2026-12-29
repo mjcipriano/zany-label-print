@@ -1,0 +1,49 @@
+{
+ "label": {
+  "width_mm": 50,
+  "height_mm": 30,
+  "rotate": 0
+ },
+ "elements": [
+  {
+   "type": "border",
+   "style": "double_rounded",
+   "margin": 1,
+   "line_width": 0.5
+  },
+  {
+   "type": "icon",
+   "name": "label:sunflower",
+   "x": 17.5,
+   "y": 3,
+   "w": 15,
+   "h": 15
+  },
+  {
+   "type": "text",
+   "text": "Sunflower",
+   "x": 3,
+   "y": 18,
+   "w": 44,
+   "h": 5.5,
+   "size": "auto",
+   "align": "center",
+   "valign": "middle",
+   "wrap": false,
+   "bold": true
+  },
+  {
+   "type": "text",
+   "text": "Helianthus annuus · saved {{date:YYYY}}",
+   "x": 3,
+   "y": 23.5,
+   "w": 44,
+   "h": 4,
+   "size": "auto",
+   "align": "center",
+   "valign": "middle",
+   "wrap": false,
+   "italic": true
+  }
+ ]
+}

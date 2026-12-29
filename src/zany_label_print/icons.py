@@ -48,6 +48,13 @@ SYNONYMS = {
     "smile": ["emoticon", "face", "happy"], "happy": ["smile", "emoticon"], "love": ["heart"], "music": ["note", "audio"],
     "bathroom": ["toilet", "shower", "bath"], "kitchen": ["utensils", "stove", "silverware"], "bedroom": ["bed"],
     "office": ["briefcase", "desk"], "school": ["graduation", "book", "backpack"], "bug": ["insect", "ladybug"],
+    "lab": ["flask", "beaker", "microscope"], "laboratory": ["flask", "beaker", "microscope"], "science": ["flask", "atom", "microscope"],
+    "biology": ["dna", "microscope", "bacteria"], "chemistry": ["flask", "beaker", "molecule"], "chemical": ["flask", "molecule", "beaker"],
+    "pipette": ["eyedropper", "dropper"], "drug": ["pill", "medication", "capsule"], "drugs": ["pill", "medication", "capsule"],
+    "therapeutic": ["pill", "medication", "syringe"], "therapeutics": ["pill", "medication", "syringe"], "pharma": ["pill", "medication", "pharmacy"],
+    "vaccine": ["syringe", "needle"], "injection": ["syringe", "needle"], "gene": ["dna"], "genetics": ["dna"], "genome": ["dna"],
+    "germ": ["bacteria", "virus"], "microbe": ["bacteria", "virus"], "sample": ["vial", "test"], "specimen": ["vial", "test"],
+    "reagent": ["flask", "bottle", "vial"], "toxic": ["skull", "poison"], "poison": ["skull"], "radiation": ["radioactive"],
     "fragile": ["glass", "broken"], "recycle": ["recycling"], "recycling": ["recycle"], "spice": ["shaker", "pepper", "salt"],
 }
 
@@ -59,6 +66,7 @@ def _index() -> dict:
     categories = list(raw["categories"])
     sets = dict(raw["sets"])
     icons = [(s, n, int(cp, 16), t, c) for s, n, cp, t, c in raw["icons"]]
+    scientific: dict[str, str] = {}
     pack_file = PACK_DIR / "index.json"
     if pack_file.is_file():
         pack = json.loads(pack_file.read_text(encoding="utf-8"))
@@ -72,13 +80,17 @@ def _index() -> dict:
             old_other = raw["categories"].index("Other")
             icons = [(s, n, cp, t, [other if c == old_other else c for c in cs]) for s, n, cp, t, cs in icons]
         for e in pack:
-            icons.append(("label", e["name"], None, " ".join(e.get("tags", [])), [categories.index(e["category"])]))
+            sci = str(e.get("scientific", ""))
+            if sci:
+                scientific[e["name"]] = sci
+            words = e.get("tags", []) + re.findall(r"[a-z]{3,}", sci.lower())
+            icons.append(("label", e["name"], None, " ".join(words), [categories.index(e["category"])]))
         if pack:
             sets["label"] = {"label": "Label pack", "count": len(pack)}
     by_id = {f"{s}:{n}": i for i, (s, n, *_rest) in enumerate(icons)}
     # split once so searching does not redo it on every keystroke
     parts = [(n.split("_"), frozenset(t.split())) for _s, n, _cp, t, _c in icons]
-    return {"sets": sets, "categories": categories, "icons": icons, "by_id": by_id, "parts": parts}
+    return {"sets": sets, "categories": categories, "icons": icons, "by_id": by_id, "parts": parts, "scientific": scientific}
 
 
 def normalize(name: str) -> str:
@@ -183,7 +195,17 @@ def search(query: str = "", limit: int = 200, set_id: str | None = None, categor
                 merged.setdefault(r["id"], r)
         return list(merged.values())[: max(1, limit)]
     scored.sort()
-    return [{"id": f"{s}:{n}", "name": n, "set": s} for _score, _o, _l, n, s in scored[: max(1, limit)]]
+    sci = idx["scientific"]
+    return [
+        {"id": f"{s}:{n}", "name": n, "set": s, **({"scientific": sci[n]} if s == "label" and n in sci else {})}
+        for _score, _o, _l, n, s in scored[: max(1, limit)]
+    ]
+
+
+def scientific_name(name: str) -> str | None:
+    """Latin name of a plant icon from the label pack, if it has one."""
+    set_id, _, rest = normalize(name).partition(":")
+    return _index()["scientific"].get(rest) if set_id == "label" else None
 
 
 def exists(name: str) -> bool:
