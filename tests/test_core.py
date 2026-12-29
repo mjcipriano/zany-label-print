@@ -183,17 +183,36 @@ def test_label_pack_icons_all_draw():
 
 
 def test_every_border_draws_at_several_sizes():
-    assert len(borders.CATALOG) >= 150
+    assert len(borders.CATALOG) >= 650
     for w, h in ((50, 30), (30, 15), (40, 70)):
         for style in borders.CATALOG:
             img, warnings = render.render({"label": {"width_mm": w, "height_mm": h}, "elements": [{"type": "border", "style": style, "margin": 1.5}]})
             assert not warnings, (style, warnings)
             assert img.getextrema() == (0, 255), style
-    assert [b["id"] for b in borders.search("hearts")] == ["hearts"]
+    assert borders.search("hearts")[0]["id"] == "hearts" and len(borders.search("hearts")) == 13
     assert borders.resolve("rounded").id == "line_rounded" and borders.resolve("Double Rounded").id == "double_rounded"
+    assert borders.resolve("side_band").id == "left_panel" and borders.resolve("divided_left").id == "left_section"  # old ids
+    hearts = borders.search("", category="Shapes", group="Heart")
+    assert len(hearts) == 12 and hearts[0]["id"] == "heart"
+    assert {g for c in borders.categories() if c["name"] == "Layouts" for g in c["groups"]} >= {"Bands", "Grids", "Tear-off"}
     assert sum(c["count"] for c in borders.categories()) == len(borders.CATALOG)
     with pytest.raises(ValueError, match="Try"):
         borders.resolve("wobbly")
+
+
+def test_icon_border_on_every_path():
+    assert len(borders.PATH_NAMES) >= 40
+    plain = None
+    for path in borders.PATH_NAMES:
+        el = {"type": "border", "style": "icon", "icon": "label:basil", "path": path, "margin": 1, "line": True}
+        img, warnings = render.render({"label": {"width_mm": 50, "height_mm": 30}, "elements": [el]})
+        assert not warnings and img.getextrema() == (0, 255), (path, warnings)
+        plain = plain or img
+    big, _ = render.render({"label": {"width_mm": 50, "height_mm": 30}, "elements": [{"type": "border", "style": "icon", "icon": "mdi:paw", "icon_size": 6, "gap": 1}]})
+    assert big.tobytes() != plain.tobytes()
+    for bad in ({"path": "nope"}, {"icon": "homee"}):
+        _, warnings = render.render({"label": {"width_mm": 50, "height_mm": 30}, "elements": [{"type": "border", "style": "icon", **bad}]})
+        assert warnings
 
 
 def test_smart_placeholders():
@@ -305,8 +324,10 @@ def test_web_api():
     assert c.get("/api/icon.png?id=mdi:fridge&size=48").headers["content-type"] == "image/png"
     assert c.get("/api/icon.png?id=nope_nope").status_code == 404
 
-    assert len(c.get("/api/borders").json()["borders"]) >= 150
-    assert [b["id"] for b in c.get("/api/borders?q=hearts").json()["borders"]] == ["hearts"]
+    listing = c.get("/api/borders").json()
+    assert len(listing["borders"]) >= 650 and len(listing["paths"]) >= 40
+    assert len(c.get("/api/borders?category=Shapes&group=Oval").json()["borders"]) == 12
+    assert c.get("/api/borders?q=hearts").json()["borders"][0]["id"] == "hearts"
     assert c.get("/api/border/hearts.png").headers["content-type"] == "image/png"
     assert c.get("/api/border/nope.png").status_code == 404
     assert c.get("/api/design-thumb/Name badge.png").headers["content-type"] == "image/png"
@@ -341,7 +362,8 @@ def test_mcp_tools():
             "scan_printers", "select_printer", "printer_status", "save_design", "get_design", "list_designs",
             "search_borders", "preview_choices", "export_labels", "print_history", "reprint", "set_counter", "print_alignment_test"} <= names
     assert m.search_icons("fragile")["icons"][0] == "label:fragile_glass"
-    assert "hearts" in [b["id"] for b in m.search_borders("hearts")]
+    found = m.search_borders("hearts")
+    assert "hearts" in [b["id"] for b in found["borders"]] and "oval" in found["icon_border_paths"]
     note, sheet = m.preview_choices(["mdi:fridge"], ["hearts", "ticket"])
     assert "1=mdi:fridge" in note and "3=ticket" in note and sheet.data[:4] == b"\x89PNG"
     with pytest.raises(m.ToolError, match="Similar"):

@@ -127,10 +127,11 @@ async def api_icon(request: Request):
 
 async def api_borders(request: Request):
     p = request.query_params
-    return JSONResponse({"borders": borders.search(p.get("q", ""), 400, p.get("category") or None), "categories": borders.categories(), "total": len(borders.CATALOG)})
+    found = borders.search(p.get("q", ""), 1000, p.get("category") or None, p.get("group") or None)
+    return JSONResponse({"borders": found, "categories": borders.categories(), "paths": borders.paths(), "total": len(borders.CATALOG)})
 
 
-@functools.lru_cache(maxsize=512)
+@functools.lru_cache(maxsize=1024)
 def _border_thumb(style: str) -> bytes:
     design = {"label": {"width_mm": 50, "height_mm": 30}, "elements": [{"type": "border", "style": style, "margin": 1.5, "line_width": 0.5}]}
     image, _ = render.render(design)

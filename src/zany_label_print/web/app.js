@@ -385,8 +385,17 @@ function renderProps() {
   }
   if (t === "rect" || t === "ellipse" || t === "line" || t === "border") {
     if (t === "border") {
-      root.append(h("button", { type: "button", class: "iconbtn borderbtn", onclick: () => pickBorder((style) => { change(() => (el.style = style)); refresh(); }) },
+      root.append(h("button", { type: "button", class: "iconbtn borderbtn", onclick: () => pickBorder((style, extra) => { change(() => Object.assign(el, { style }, extra || {})); refresh(); }) },
         h("img", { src: `/api/border/${encodeURIComponent(el.style || "line_rounded")}.png`, alt: "" }), h("span", { class: "spacer" }), "Change style…"));
+      if (el.style === "icon") {
+        root.append(h("button", { type: "button", class: "iconbtn", onclick: () => pickIcon((id) => { change(() => (el.icon = id)); refresh(); }) },
+          h("img", { src: iconUrl(el.icon || "material:star", 56), alt: "" }), iconName(el.icon || "material:star"), h("span", { class: "spacer" }), "Change icon…"));
+        root.append(...field("Shape the icons follow", select(el, "path", borderPaths.map((p) => [p.id, p.name]), "rectangle")));
+        root.append(h("div", { class: "row" },
+          h("div", {}, h("label", {}, "Icon size (mm, empty = auto)"), numInput(el, "icon_size", { min: 1.5, max: 15, step: 0.5 })),
+          h("div", {}, h("label", {}, "Space between"), range(el, "gap", 0, 2, 0.05, 0.25))));
+        root.append(h("div", { class: "checks" }, check(el, "line", "Thin line inside the icons")));
+      }
       root.append(...field("Distance from edge (mm)", numInput(el, "margin", { min: 0, max: 10, fallback: 1 })));
     }
     if (t === "line") root.append(...field("Direction", select(el, "direction", [["horizontal", "Horizontal"], ["vertical", "Vertical"], ["down", "Diagonal ╲"], ["up", "Diagonal ╱"]], "horizontal")));
@@ -542,22 +551,28 @@ function pickIcon(done) {
 }
 
 // Border picker: every frame as a little picture.
-function pickBorder(done) {
-  let category = "", timer, meta = null;
+let borderPaths = [{ id: "rectangle", name: "Rectangle" }];
+function pickBorder(done, simple) {
+  let category = "", group = "", timer, meta = null;
+  const groups = h("div", { class: "chips sub" });
   const grid = h("div", { class: "border-grid" });
   const bar = h("div", { class: "chips" });
   const count = h("span", { class: "hint" });
-  const search = h("input", { type: "search", placeholder: "Search borders: double, dotted, hearts, ticket, warning…", style: "flex:1" });
+  const search = h("input", { type: "search", placeholder: "Search 700 borders: double, hearts, ticket, heart shadow, header two columns…", style: "flex:1" });
   const load = async () => {
-    const r = await api(`/api/borders?q=${encodeURIComponent(search.value.trim())}&category=${encodeURIComponent(category)}`);
+    const r = await api(`/api/borders?q=${encodeURIComponent(search.value.trim())}&category=${encodeURIComponent(category)}&group=${encodeURIComponent(group)}`);
     meta = meta || r;
-    bar.replaceChildren(chip("All", !category, () => { category = ""; load(); }), ...meta.categories.map((c) => chip(c.name, category === c.name, () => { category = c.name; load(); }, `${c.count} borders`)));
+    borderPaths = r.paths;
+    bar.replaceChildren(chip("All", !category, () => { category = ""; group = ""; load(); }), ...meta.categories.map((c) => chip(`${c.name} ${c.count}`, category === c.name, () => { category = c.name; group = ""; load(); })));
+    const cat = meta.categories.find((c) => c.name === category);
+    groups.replaceChildren(...(cat && cat.groups.length ? [chip("All " + cat.name.toLowerCase(), !group, () => { group = ""; load(); }), ...cat.groups.map((g) => chip(g, group === g, () => { group = g; load(); }))] : []));
     count.textContent = r.borders.length ? `${r.borders.length} of ${r.total} borders` : "Nothing found. Try another word.";
     grid.replaceChildren(...r.borders.map((b) => h("button", { type: "button", title: b.name, onclick: () => { close(); done(b.id); } },
       h("img", { src: `/api/border/${b.id}.png`, loading: "lazy", alt: "" }), h("span", {}, b.name))));
   };
   search.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => load().catch(fail), 160); });
-  const close = dialog("Choose a border", () => [h("div", { class: "pickbar" }, search), bar, count, grid, dlgActions(h("button", {}, "Cancel"))], "wide");
+  const own = simple ? null : h("button", { type: "button", class: "primary", title: "Repeat any of the 12,000 icons around the label, along a shape you choose", onclick: () => pickIcon((icon) => done("icon", { icon, path: "rectangle" })) }, "★ Make a border from any icon…");
+  const close = dialog("Choose a border", () => [h("div", { class: "pickbar" }, search, own), bar, groups, count, grid, dlgActions(h("button", {}, "Cancel"))], "wide");
   load().catch(fail);
   search.focus();
 }
@@ -633,7 +648,7 @@ function addElement(type) {
   else if (type === "rect") push({ type, ...centred(w * 0.6, ht * 0.5), line_width: 0.4, radius: 1 });
   else if (type === "ellipse") push({ type, ...centred(sq, sq), line_width: 0.4 });
   else if (type === "line") push({ type, ...centred(w * 0.8, 2), direction: "horizontal", line_width: 0.4 });
-  else if (type === "border") pickBorder((style) => push({ type, style, margin: 1.5, line_width: 0.5 }, true));
+  else if (type === "border") pickBorder((style, extra) => push({ type, style, ...(extra || {}), margin: 1.5, line_width: 0.5 }, true));
 }
 document.querySelectorAll("[data-add]").forEach((b) => b.addEventListener("click", () => addElement(b.dataset.add)));
 
@@ -781,7 +796,7 @@ $("#btnQuick").addEventListener("click", () => {
         chip("None", !q.border, () => { q.border = ""; draw(); }),
         ...["line_rounded", "double_rounded", "thick_thin_rounded", "dashed_rounded", "corner_brackets", "header_band", "hazard"].map((b) =>
           h("button", { type: "button", class: "chip bchip" + (q.border === b ? " on" : ""), title: b.replaceAll("_", " "), onclick: () => { q.border = b; draw(); } }, h("img", { src: `/api/border/${b}.png`, alt: b }))),
-        chip("More…", false, () => pickBorder((b) => { q.border = b; reopen(); }))),
+        chip("More…", false, () => pickBorder((b) => { q.border = b; reopen(); }, true))),
       h("div", { class: "checks" }, h("label", {}, h("input", { type: "checkbox", checked: q.title, onchange: (e) => { q.title = e.target.checked; update(); } }), "Make the first line a big title"))].filter(Boolean));
     update();
   };

@@ -9,7 +9,10 @@ agent do either for you. For Niimbot Bluetooth label printers on Windows.
   (shipping, pantry, freezer, allergens, laundry, cables, workshop, kids, signs, holidays),
   science (lab equipment and instruments, biology, molecular, chemistry, therapeutics, lab safety
   and storage) and 150 plants found by common or scientific name (`basil`, `Ocimum basilicum`).
-- **155 borders** – lines, patterns, hearts and stars, corner marks, header bands, tags, tickets and more.
+- **730 borders** – 33 shapes (ovals, tags, tickets, hearts, speech bubbles, shields…) each in 12
+  line styles, 200+ layouts that divide the label (headers, panels, columns, grids, checklists,
+  tear-off stubs), plus lines, patterns and corner marks.
+- **Any icon as a border** – repeat any of the icons around the label along 47 path shapes.
 - **Smart fields** – today's date, dates in the future (`{{date+3m}}`) and a serial number that keeps counting.
 - **Bulk printing** – paste a list or open a CSV/Excel file; `{{column}}` placeholders fill each label.
 - **41 templates** – freezer and pantry, moving boxes, cables, parts bins, lab samples and reagents, plant markers, Wi-Fi, gift tags and more.
@@ -59,7 +62,10 @@ border, then **Print it** – or **Edit in designer** to fine-tune.
   the centre of the label and to each other (pink guide lines); hold `Alt` to move freely.
 - **Icons** – search with everyday words (`fridge`, `cable`, `fragile`, `pipette`) or a plant's Latin name, narrow by topic or
   collection, star your favourites. Recently used icons are kept.
-- **Borders** – 155 styles shown as pictures, with search and categories.
+- **Borders** – 730 styles shown as pictures, with search, categories and sub-groups (pick
+  *Shapes → Heart* or *Layouts → Grids*). **Make a border from any icon** repeats an icon you
+  choose around the label; then pick the shape it follows (oval, heart, tag, top and bottom,
+  corners only…), the icon size and the spacing.
 - **Tables** – type one row per line with `|` between cells.
 - **QR codes** – the helper builds Wi-Fi join codes, contact cards, phone, email and map codes.
 - **Pictures** – add from a file, paste from the clipboard, or drop a file on the label. *Fine dots*
@@ -199,7 +205,7 @@ The program is written in Python and packaged into the `.exe` files with PyInsta
   ```
 
 - **Build the executables:** run `packaging\build.bat` on Windows; they land in `dist`. Pushing
-  a tag such as `v0.2.0` makes GitHub Actions build them and attach them to a release.
+  a tag such as `v0.3.0` makes GitHub Actions build them and attach them to a release.
 
 ## Credits
 

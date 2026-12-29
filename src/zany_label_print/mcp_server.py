@@ -117,11 +117,15 @@ def search_icons(query: str = "", icon_set: str | None = None, category: str | N
 
 @mcp.tool()
 @_friendly
-def search_borders(query: str = "", category: str | None = None) -> list[dict]:
-    """Find border style ids for {"type":"border","style":...} among 150+ frames. Query words
-    match names and tags ("double", "hearts", "ticket", "warning"). Categories: Simple lines,
-    Double & triple, Dashed & dotted, Patterns, Motifs, Corners & bars, Layouts, Shapes."""
-    return borders.search(query, 200, category or None)
+def search_borders(query: str = "", category: str | None = None, group: str | None = None, limit: int = 60) -> dict:
+    """Find border style ids for {"type":"border","style":...} among 700+ frames. Query words
+    match names and tags ("double", "hearts", "ticket", "header two columns", "heart shadow").
+    Categories: Simple lines, Double & triple, Dashed & dotted, Patterns, Motifs, Corners & bars,
+    Layouts (groups: Bands, Side panels, Stripes, Corners, Lines, Columns, Rows, Grids, Writing,
+    Tear-off) and Shapes (group = the shape name, each in 12 line styles). The result also lists
+    the path names for the any-icon border: {"type":"border","style":"icon","icon":"mdi:paw","path":"oval"}."""
+    found = borders.search(query, max(1, min(limit, 300)), category or None, group or None)
+    return {"borders": found, "icon_border_paths": [p["id"] for p in borders.paths()]}
 
 
 @mcp.tool()

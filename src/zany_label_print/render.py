@@ -77,12 +77,27 @@ rect     {"type":"rect", box, "line_width":0.4,"radius":0,"fill":false}
 ellipse  {"type":"ellipse", box, "line_width":0.4,"fill":false}
 line     {"type":"line", box, "direction":"horizontal|vertical|down|up","line_width":0.4}
 border   {"type":"border","style":"double_rounded","margin":1.5,"line_width":0.5}
-          a frame around the whole label, inset by margin. 150+ styles; find ids with border
+          a frame around the whole label, inset by margin. 700+ styles; find ids with border
           search. Families: lines (line_, bold_, heavy_, double_, triple_, thick_thin_ ... with
           _square/_rounded/_soft/_cut/_notched), dashed_/dotted_, patterns (zigzag, wave,
-          scallop, hazard, checker...), motifs (hearts, stars, paws, snowflakes...), corners and
-          bars (corner_brackets, top_bottom, underline...), layouts (header_band, side_band...)
-          and shapes (oval, pill, ticket, tag_left, banner, starburst, speech...).
+          scallop, hazard, checker...), motifs (hearts, stars, paws...), corners and bars
+          (corner_brackets, top_bottom, underline...).
+          Shapes: oval, circle, pill, squircle, hexagon, octagon, diamond, ticket, plaque,
+          stepped, tag_left, tag_right, luggage_tag, banner, bookmark, pennant, arrow_right,
+          arrow_left, double_arrow, chevron, speech, cloud, seal, starburst, folder, tab_top,
+          shield, arch, house, heart, leaf, trapezoid, parallelogram; each alone or with a
+          suffix _bold _heavy _double _triple _thick_thin _thin_thick _dashed _dotted
+          _stitched _shadow _beads (e.g. "heart_shadow").
+          Layouts divide the label into areas for you to place text in: header_band,
+          footer_band, left_panel, left_section, two_columns, three_rows, grid_2x2,
+          header_band_two_columns, header_line_ruled, checklist_3, tearoff_right, corner_box...
+          rounded frame by default, suffix _square for square corners, some also _open (no frame).
+border   {"type":"border","style":"icon","icon":"label:basil","path":"oval","icon_size":4,
+          "gap":0.25,"line":false}
+          any icon repeated around the label. path: rectangle, rounded, soft, cut, notched, any
+          shape name above, or top_bottom, top, bottom, sides, left, right, corners, top_corners,
+          diagonal_corners. icon_size in mm (omit for automatic), gap = space between icons as a
+          fraction of their size, line adds a thin frame inside the icons.
 
 Placeholders, usable in text, table cells, qr data and barcode data:
   {{name}}              a value supplied per label (bulk printing uses the table's column names)
@@ -579,7 +594,7 @@ def _draw_line(tile: Image.Image, el: dict, data):
 def _draw_border(tile: Image.Image, el: dict, data):
     from . import borders
 
-    borders.draw_border(tile, el.get("style", "line_rounded"), mm(el.get("margin", 1)), _line_px(el, 0.5))
+    borders.draw_border(tile, el.get("style", "line_rounded"), mm(el.get("margin", 1)), _line_px(el, 0.5), el)
 
 
 _DRAWERS = {

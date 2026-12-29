@@ -1,6 +1,6 @@
 [project]
 name = "zany-label-print"
-version = "0.2.0"
+version = "0.3.0"
 description = "Label designer, bulk printer and MCP connector for Niimbot Bluetooth label printers"
 readme = "README.md"
 requires-python = ">=3.11"

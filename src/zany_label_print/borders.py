@@ -24,6 +24,7 @@ class Border:
     category: str
     tags: str
     draw: Callable
+    group: str = ""  # sub-family inside a category (the shape, or the kind of layout)
 
 
 CATALOG: dict[str, Border] = {}
@@ -31,8 +32,8 @@ ALIASES = {"plain": "line_square", "rounded": "line_rounded", "double": "thick_t
 CATEGORY_ORDER = ["Simple lines", "Double & triple", "Dashed & dotted", "Patterns", "Motifs", "Corners & bars", "Layouts", "Shapes"]
 
 
-def _add(id: str, name: str, category: str, tags: str, fn: Callable):
-    CATALOG[id] = Border(id, name, category, tags, fn)
+def _add(id: str, name: str, category: str, tags: str, fn: Callable, group: str = ""):
+    CATALOG[id] = Border(id, name, category, tags, fn, group)
 
 
 # ------------------------------------------------------------------ geometry
@@ -660,161 +661,520 @@ _add("underline", "Underline", "Corners & bars", "underline bottom rule minimal"
 _add("underline_double", "Double underline", "Corners & bars", "underline bottom double total", _bars("underline_double"))
 _add("square_brackets", "Square brackets", "Corners & bars", "brackets sides code", _bars("square_brackets"))
 
-# ------------------------------------------------------------------ layouts (frames that divide the label)
-
-
-def _layout(kind: str):
-    def fn(draw, box, lw):
-        x0, y0, x1, y1 = box
-        w = max(1, round(lw))
-        H, W = y1 - y0, x1 - x0
-        r = 12
-        if kind == "header_band":
-            draw.rounded_rectangle(box, radius=r, outline=0, width=w)
-            draw.rounded_rectangle((x0, y0, x1, y0 + H * 0.27), radius=r, fill=0, corners=(True, True, False, False))
-        elif kind == "footer_band":
-            draw.rounded_rectangle(box, radius=r, outline=0, width=w)
-            draw.rounded_rectangle((x0, y1 - H * 0.24, x1, y1), radius=r, fill=0, corners=(False, False, True, True))
-        elif kind == "header_footer_bands":
-            draw.rectangle((x0, y0, x1, y0 + H * 0.2), fill=0)
-            draw.rectangle((x0, y1 - H * 0.2, x1, y1), fill=0)
-        elif kind == "side_band":
-            draw.rounded_rectangle(box, radius=r, outline=0, width=w)
-            draw.rounded_rectangle((x0, y0, x0 + W * 0.2, y1), radius=r, fill=0, corners=(True, False, False, True))
-        elif kind == "header_line":
-            draw.rounded_rectangle(box, radius=r, outline=0, width=w)
-            draw.line((x0, y0 + H * 0.3, x1, y0 + H * 0.3), fill=0, width=w)
-        elif kind == "divided_left":
-            draw.rounded_rectangle(box, radius=r, outline=0, width=w)
-            draw.line((x0 + W * 0.3, y0, x0 + W * 0.3, y1), fill=0, width=w)
-        elif kind == "split":
-            draw.rounded_rectangle(box, radius=r, outline=0, width=w)
-            draw.line((x0, y0 + H / 2, x1, y0 + H / 2), fill=0, width=w)
-        elif kind == "three_rows":
-            draw.rectangle(box, outline=0, width=w)
-            for k in (1, 2):
-                draw.line((x0, y0 + H * k / 3, x1, y0 + H * k / 3), fill=0, width=w)
-        elif kind == "ticket_stub":
-            draw.rounded_rectangle(box, radius=r, outline=0, width=w)
-            x = x0 + W * 0.74
-            y = y0 + w * 2
-            while y < y1 - w * 2:
-                draw.line((x, y, x, min(y + 4 * w, y1)), fill=0, width=w)
-                y += 7 * w
-
-    return fn
-
-
-_add("header_band", "Black header", "Layouts", "header title band top filled name badge", _layout("header_band"))
-_add("footer_band", "Black footer", "Layouts", "footer band bottom filled", _layout("footer_band"))
-_add("header_footer_bands", "Black header and footer", "Layouts", "bands top bottom filled bold", _layout("header_footer_bands"))
-_add("side_band", "Black side panel", "Layouts", "side panel left filled icon", _layout("side_band"))
-_add("header_line", "Frame with title line", "Layouts", "header title divider form", _layout("header_line"))
-_add("divided_left", "Frame with left section", "Layouts", "divider column icon section", _layout("divided_left"))
-_add("split", "Frame split in two", "Layouts", "divider half rows two", _layout("split"))
-_add("three_rows", "Three rows", "Layouts", "rows table form lines", _layout("three_rows"))
-_add("ticket_stub", "Tear-off stub", "Layouts", "ticket coupon stub tear dashed", _layout("ticket_stub"))
-
 # ------------------------------------------------------------------ shapes
 
 
-def _shape(kind: str):
+def _poly_arc(pts_before, pts_after):
+    return pts_before + pts_after
+
+
+def _ellipse_pts(box, n=96, mod=None):
+    x0, y0, x1, y1 = box
+    cx, cy, a, b = (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2
+    out = []
+    for i in range(n):
+        t = 2 * math.pi * i / n - math.pi / 2
+        k = mod(t) if mod else 1.0
+        out.append((cx + a * k * math.cos(t), cy + b * k * math.sin(t)))
+    return out
+
+
+def _quad(p0, c, p1, n=14):
+    return [((1 - t) ** 2 * p0[0] + 2 * t * (1 - t) * c[0] + t * t * p1[0], (1 - t) ** 2 * p0[1] + 2 * t * (1 - t) * c[1] + t * t * p1[1]) for t in (i / n for i in range(n + 1))]
+
+
+def _sh_heart(box):
+    x0, y0, x1, y1 = box
+    raw = [(16 * math.sin(t) ** 3, -(13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t))) for t in (2 * math.pi * i / 90 for i in range(90))]
+    xs, ys = [p[0] for p in raw], [p[1] for p in raw]
+    return [(x0 + (x - min(xs)) / (max(xs) - min(xs)) * (x1 - x0), y0 + (y - min(ys)) / (max(ys) - min(ys)) * (y1 - y0)) for x, y in raw]
+
+
+def _sh_squircle(box):
+    x0, y0, x1, y1 = box
+    cx, cy, a, b = (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2
+    f = lambda v: math.copysign(abs(v) ** 0.5, v)
+    return [(cx + a * f(math.cos(t)), cy + b * f(math.sin(t))) for t in (2 * math.pi * i / 96 - math.pi / 2 for i in range(96))]
+
+
+def _shape_points(kind: str, box: Box) -> list[tuple[float, float]]:
+    """Closed outline of a named shape filling the box, clockwise."""
+    x0, y0, x1, y1 = box
+    W, H = x1 - x0, y1 - y0
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    d = min(H * 0.32, W * 0.22)
+    if kind == "rectangle":
+        return corner_path(box)
+    if kind == "rounded":
+        return corner_path(box, "round", min(W, H) * 0.12)
+    if kind == "soft":
+        return corner_path(box, "round", min(W, H) * 0.26)
+    if kind == "cut":
+        return corner_path(box, "chamfer", min(W, H) * 0.13)
+    if kind == "notched":
+        return corner_path(box, "notch", min(W, H) * 0.13)
+    if kind == "oval":
+        return _ellipse_pts(box)
+    if kind == "circle":
+        r = min(W, H) / 2
+        return _ellipse_pts((cx - r, cy - r, cx + r, cy + r))
+    if kind == "pill":
+        return corner_path(box, "round", min(W, H) / 2)
+    if kind == "squircle":
+        return _sh_squircle(box)
+    if kind == "hexagon":
+        return [(x0, cy), (x0 + d, y0), (x1 - d, y0), (x1, cy), (x1 - d, y1), (x0 + d, y1)][1:] + [(x0, cy)]
+    if kind == "octagon":
+        return corner_path(box, "chamfer", min(W, H) * 0.29)
+    if kind == "diamond":
+        return [(cx, y0), (x1, cy), (cx, y1), (x0, cy)]
+    if kind == "ticket":
+        n = H * 0.16
+        return [(x0, y0), (x1, y0)] + _arc(x1, cy, n, 270, 90) + [(x1, y1), (x0, y1)] + _arc(x0, cy, n, 90, -90)
+    if kind == "plaque":
+        return corner_path(box, "notch", min(W, H) * 0.2)
+    if kind == "stepped":
+        return corner_path(box, "step", min(W, H) * 0.15)
+    if kind == "tag_left":
+        return [(x0 + d, y0), (x1, y0), (x1, y1), (x0 + d, y1), (x0, cy)]
+    if kind == "tag_right":
+        return [(x0, y0), (x1 - d, y0), (x1, cy), (x1 - d, y1), (x0, y1)]
+    if kind == "luggage_tag":
+        c = d * 0.6
+        return [(x0 + c, y0), (x1, y0), (x1, y1), (x0 + c, y1), (x0, y1 - c), (x0, y0 + c)]
+    if kind == "banner":
+        return [(x0, y0), (x1, y0), (x1 - d * 0.6, cy), (x1, y1), (x0, y1), (x0 + d * 0.6, cy)]
+    if kind == "bookmark":
+        return [(x0, y0), (x1, y0), (x1 - d * 0.7, cy), (x1, y1), (x0, y1)]
+    if kind == "pennant":
+        return [(x0, y0), (x1, y0 + H * 0.3), (x1, y1 - H * 0.3), (x0, y1)]
+    if kind == "arrow_right":
+        return [(x0, y0), (x1 - d, y0), (x1, cy), (x1 - d, y1), (x0, y1)]
+    if kind == "arrow_left":
+        return [(x0 + d, y0), (x1, y0), (x1, y1), (x0 + d, y1), (x0, cy)]
+    if kind == "double_arrow":
+        s = H * 0.17
+        return [(x0 + d, y0), (x0 + d, y0 + s), (x1 - d, y0 + s), (x1 - d, y0), (x1, cy), (x1 - d, y1), (x1 - d, y1 - s), (x0 + d, y1 - s), (x0 + d, y1), (x0, cy)]
+    if kind == "chevron":
+        return [(x0, y0), (x1 - d, y0), (x1, cy), (x1 - d, y1), (x0, y1), (x0 + d, cy)]
+    if kind == "speech":
+        t = H * 0.2
+        r = min(H * 0.2, W * 0.1)
+        by = y1 - t
+        return (_arc(x1 - r, y0 + r, r, -90, 0) + _arc(x1 - r, by - r, r, 0, 90) + [(x0 + W * 0.36, by), (x0 + W * 0.2, y1), (x0 + W * 0.22, by)]
+                + _arc(x0 + r, by - r, r, 90, 180) + _arc(x0 + r, y0 + r, r, 180, 270))
+    if kind == "cloud":
+        return _ellipse_pts(box, 180, lambda t: 0.9 + 0.1 * abs(math.sin(5.5 * (t + math.pi / 2))))
+    if kind == "seal":
+        return _ellipse_pts(box, 240, lambda t: 0.95 + 0.05 * math.cos(20 * t))
+    if kind == "starburst":
+        n = 28
+        return [(cx + W / 2 * (1.0 if i % 2 == 0 else 0.86) * math.cos(math.pi * i / n), cy + H / 2 * (1.0 if i % 2 == 0 else 0.86) * math.sin(math.pi * i / n)) for i in range(n * 2)]
+    if kind == "folder":
+        t = H * 0.16
+        return [(x0, y0), (x0 + W * 0.36, y0), (x0 + W * 0.36 + t, y0 + t), (x1, y0 + t), (x1, y1), (x0, y1)]
+    if kind == "tab_top":
+        t = H * 0.16
+        return [(x0, y0 + t), (x0 + W * 0.28, y0 + t), (x0 + W * 0.28 + t * 0.7, y0), (x1 - W * 0.28 - t * 0.7, y0), (x1 - W * 0.28, y0 + t), (x1, y0 + t), (x1, y1), (x0, y1)]
+    if kind == "shield":
+        return [(x0, y0), (x1, y0), (x1, y0 + H * 0.42)] + _quad((x1, y0 + H * 0.42), (x1, y1 - H * 0.08), (cx, y1))[1:] + _quad((cx, y1), (x0, y1 - H * 0.08), (x0, y0 + H * 0.42))[1:]
+    if kind == "arch":
+        r = min(W / 2, H * 0.55)
+        return _arc(x1 - r, y0 + r, r, -90, 0) + [(x1, y1), (x0, y1)] + _arc(x0 + r, y0 + r, r, 180, 270)
+    if kind == "house":
+        return [(cx, y0), (x1, y0 + H * 0.3), (x1, y1), (x0, y1), (x0, y0 + H * 0.3)]
+    if kind == "heart":
+        return _sh_heart(box)
+    if kind == "leaf":
+        r = min(W, H) * 0.5
+        return [(x0 + r, y0)] + [(x1, y0), (x1, y1 - r)] + _arc(x1 - r, y1 - r, r, 0, 90)[1:] + [(x0, y1)] + _arc(x0 + r, y0 + r, r, 180, 270)
+    if kind == "trapezoid":
+        return [(x0 + d * 0.6, y0), (x1 - d * 0.6, y0), (x1, y1), (x0, y1)]
+    if kind == "parallelogram":
+        return [(x0 + d * 0.6, y0), (x1, y0), (x1 - d * 0.6, y1), (x0, y1)]
+    raise ValueError(f"unknown shape {kind!r}")
+
+
+def _fill_mask(size, pts, erode: float = 0.0) -> Image.Image:
+    """White where the shape is, shrunk inwards by `erode` pixels (works for any outline)."""
+    mask = Image.new("L", size, 0)
+    d = ImageDraw.Draw(mask)
+    d.polygon(pts, fill=255)
+    if erode > 0.5:
+        d.line(list(pts) + [pts[0], pts[1]], fill=0, width=max(1, round(erode * 2)), joint="curve")
+        r = erode
+        for x, y in pts:
+            d.ellipse((x - r, y - r, x + r, y + r), fill=0)
+    return mask
+
+
+def shape_band(tile: Image.Image, pts, offset: float, width: float, gate: Image.Image | None = None):
+    """A line of the given width following the inside of any closed outline."""
+    outer = _fill_mask(tile.size, pts, offset)
+    inner = _fill_mask(tile.size, pts, offset + max(1.0, width))
+    from PIL import ImageChops
+
+    ring_mask = ImageChops.subtract(outer, inner)
+    if gate is not None:
+        ring_mask = ImageChops.multiply(ring_mask, gate)
+    tile.paste(0, (0, 0), ring_mask)
+
+
+_SHAPE_EXTRAS = {"tag_left": (0.0, 0.5, 1), "tag_right": (1.0, 0.5, -1), "luggage_tag": (0.0, 0.5, 1)}
+
+
+def _shape_border(kind: str, style: str):
     def fn(draw, box, lw):
+        tile = draw._image
         x0, y0, x1, y1 = box
-        W, H = x1 - x0, y1 - y0
-        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-        w = max(1, round(lw))
-        d = H * 0.32
-        o = w / 2
-        b = (x0 + o, y0 + o, x1 - o, y1 - o)
-        bx0, by0, bx1, by1 = b
-        if kind in ("oval", "oval_double"):
-            draw.ellipse(box, outline=0, width=w)
-            if kind == "oval_double":
-                draw.ellipse(_inset(box, w * 2.4), outline=0, width=max(1, round(w * 0.6)))
-        elif kind in ("pill", "pill_double"):
-            band(draw, box, "round", H / 2, 0, w)
-            if kind == "pill_double":
-                band(draw, box, "round", H / 2, w * 2.4, max(1, w * 0.6))
-        elif kind in ("circle", "circle_double"):
-            rr = min(W, H) / 2
-            draw.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), outline=0, width=w)
-            if kind == "circle_double":
-                rr -= w * 2.4
-                draw.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), outline=0, width=max(1, round(w * 0.6)))
-        elif kind == "ticket":
-            n = H * 0.16
-            pts = [(bx0, by0), (bx1, by0)] + _arc(bx1, cy, n, 270, 90) + [(bx1, by1), (bx0, by1)] + _arc(bx0, cy, n, 90, -90)
-            stroke(draw, pts, w)
-        elif kind in ("tag_left", "tag_right"):
-            pts = [(bx0, cy), (bx0 + d, by0), (bx1, by0), (bx1, by1), (bx0 + d, by1)]
-            hx = bx0 + d * 0.85
-            if kind == "tag_right":
-                pts = [(2 * cx - x, y) for x, y in pts]
-                hx = 2 * cx - hx
-            stroke(draw, pts, w)
+        H, W = y1 - y0, x1 - x0
+        shadow = max(3.0, lw * 2.4) if style == "shadow" else 0
+        pts = _shape_points(kind, (x0, y0, x1 - shadow, y1 - shadow))
+        if style == "line":
+            shape_band(tile, pts, 0, lw)
+        elif style == "bold":
+            shape_band(tile, pts, 0, lw * 2)
+        elif style == "heavy":
+            shape_band(tile, pts, 0, lw * 3.4)
+        elif style == "double":
+            shape_band(tile, pts, 0, lw)
+            shape_band(tile, pts, lw * 2.4, max(1, lw * 0.7))
+        elif style == "triple":
+            for k in range(3):
+                shape_band(tile, pts, lw * 2 * k, max(1, lw * 0.8))
+        elif style == "thick_thin":
+            shape_band(tile, pts, 0, lw * 2.4)
+            shape_band(tile, pts, lw * 3.6, max(1, lw * 0.7))
+        elif style == "thin_thick":
+            shape_band(tile, pts, 0, max(1, lw * 0.7))
+            shape_band(tile, pts, lw * 2, lw * 2.4)
+        elif style in ("dashed", "stitched"):
+            gate = Image.new("L", tile.size, 0)
+            gd = ImageDraw.Draw(gate)
+            _c, _s, total = _lengths(pts)
+            n = max(6, round(total / (8 * lw)))
+            unit = total / n
+            for k in range(n):
+                piece = subpath(pts, k * unit, k * unit + unit * 0.6)
+                if len(piece) >= 2:
+                    gd.line(piece, fill=255, width=round(lw * 14))
+            if style == "stitched":
+                shape_band(tile, pts, 0, lw)
+                shape_band(tile, pts, lw * 3, max(1, lw * 0.8), gate)
+            else:
+                shape_band(tile, pts, 0, lw, gate)
+        elif style == "dotted":
+            r = max(1.3, lw * 0.8)
+            dots(draw, _shape_points(kind, _inset(box, r)), r, 3.4 * lw)
+        elif style == "beads":
+            u = _unit(box, lw) * 0.8
+            path = _shape_points(kind, _inset(box, u * 0.42))
+            pos, step = along(path, u)
+            for x, y, _nx, _ny in pos:
+                rr = step * 0.42
+                draw.ellipse((x - rr, y - rr, x + rr, y + rr), outline=0, width=max(1, round(lw * 0.8)))
+        elif style == "shadow":
+            draw.polygon([(x + shadow, y + shadow) for x, y in pts], fill=0)
+            draw.polygon(pts, fill=255)
+            shape_band(tile, pts, 0, lw)
+        extra = _SHAPE_EXTRAS.get(kind)
+        if extra and style not in ("beads",):
+            d = min(H * 0.32, W * 0.22)
+            hx = x0 + d * 0.95 if extra[2] > 0 else x1 - shadow - d * 0.95
             hr = max(4, H * 0.07)
-            draw.ellipse((hx - hr, cy - hr, hx + hr, cy + hr), outline=0, width=w)
-        elif kind == "hexagon":
-            stroke(draw, [(bx0, cy), (bx0 + d, by0), (bx1 - d, by0), (bx1, cy), (bx1 - d, by1), (bx0 + d, by1)], w)
-        elif kind == "banner":
-            stroke(draw, [(bx0, by0), (bx1, by0), (bx1 - d * 0.6, cy), (bx1, by1), (bx0, by1), (bx0 + d * 0.6, cy)], w)
-        elif kind in ("arrow_right", "arrow_left"):
-            pts = [(bx0, by0), (bx1 - d, by0), (bx1, cy), (bx1 - d, by1), (bx0, by1)]
-            if kind == "arrow_left":
-                pts = [(2 * cx - x, y) for x, y in pts]
-            stroke(draw, pts, w)
-        elif kind == "speech":
-            t = H * 0.2
-            body = (bx0, by0, bx1, by1 - t)
-            r = min(H * 0.2, 24)
-            pts = (
-                _arc(bx1 - r, by0 + r, r, -90, 0) + _arc(bx1 - r, body[3] - r, r, 0, 90)
-                + [(bx0 + W * 0.36, body[3]), (bx0 + W * 0.2, by1), (bx0 + W * 0.22, body[3])]
-                + _arc(bx0 + r, body[3] - r, r, 90, 180) + _arc(bx0 + r, by0 + r, r, 180, 270)
-            )
-            stroke(draw, pts, w)
-        elif kind == "starburst":
-            n = 28
-            pts = []
-            for i in range(n * 2):
-                k = 1.0 if i % 2 == 0 else 0.86
-                a = math.pi * i / n
-                pts.append((cx + (W / 2 - o) * k * math.cos(a), cy + (H / 2 - o) * k * math.sin(a)))
-            stroke(draw, pts, w)
-        elif kind == "folder":
-            t = H * 0.16
-            stroke(draw, [(bx0, by0), (bx0 + W * 0.36, by0), (bx0 + W * 0.36 + t, by0 + t), (bx1, by0 + t), (bx1, by1), (bx0, by1)], w)
-        elif kind == "plaque":
-            band(draw, box, "notch", H * 0.16, 0, w)
-            band(draw, box, "notch", H * 0.16, w * 2.4, max(1, w * 0.6))
-        elif kind == "octagon":
-            band(draw, box, "chamfer", H * 0.28, 0, w * 1.6)
+            draw.ellipse((hx - hr, (y0 + y1 - shadow) / 2 - hr, hx + hr, (y0 + y1 - shadow) / 2 + hr), outline=0, width=max(1, round(lw)))
 
     return fn
 
 
-for sid_, sname_, stags_ in (
-    ("oval", "Oval", "ellipse round egg"),
-    ("oval_double", "Oval, double", "ellipse round vintage"),
-    ("pill", "Pill", "capsule stadium rounded tag"),
-    ("pill_double", "Pill, double", "capsule stadium rounded"),
-    ("circle", "Circle", "round dot sticker"),
-    ("circle_double", "Circle, double", "round seal sticker"),
-    ("ticket", "Ticket", "ticket admit coupon notch"),
-    ("tag_left", "Tag, pointing left", "price tag luggage gift hole"),
-    ("tag_right", "Tag, pointing right", "price tag luggage gift hole"),
-    ("hexagon", "Hexagon", "hex six sides honey"),
-    ("banner", "Ribbon banner", "ribbon banner flag swallowtail"),
-    ("arrow_right", "Arrow sign, right", "arrow sign direction this way"),
-    ("arrow_left", "Arrow sign, left", "arrow sign direction this way"),
-    ("speech", "Speech bubble", "speech bubble talk comic note"),
-    ("starburst", "Starburst", "burst sale seal new offer price"),
-    ("folder", "Folder tab", "folder file tab office"),
-    ("plaque", "Plaque", "plaque vintage ticket certificate"),
-    ("octagon", "Stop-sign octagon", "octagon stop sign bold"),
-):
-    _add(sid_, sname_, "Shapes", stags_ + " shape", _shape(sid_))
+SHAPES = [  # id, name, tags
+    ("oval", "Oval", "ellipse round egg"), ("circle", "Circle", "round dot sticker"), ("pill", "Pill", "capsule stadium rounded"),
+    ("squircle", "Squircle", "soft square app rounded superellipse"), ("hexagon", "Hexagon", "hex six sides honey"),
+    ("octagon", "Octagon", "stop sign eight sides"), ("diamond", "Diamond", "rhombus kite warning sign"),
+    ("ticket", "Ticket", "admit coupon notch"), ("plaque", "Plaque", "vintage scooped corners certificate"),
+    ("stepped", "Stepped corners", "art deco retro step"), ("tag_left", "Tag, pointing left", "price luggage gift hole"),
+    ("tag_right", "Tag, pointing right", "price luggage gift hole"), ("luggage_tag", "Luggage tag", "tag cut corners hole travel"),
+    ("banner", "Ribbon banner", "ribbon flag swallowtail"), ("bookmark", "Bookmark", "ribbon flag notch"),
+    ("pennant", "Pennant", "flag taper sport"), ("arrow_right", "Arrow sign, right", "direction this way pointer"),
+    ("arrow_left", "Arrow sign, left", "direction this way pointer"), ("double_arrow", "Double arrow", "both ways direction"),
+    ("chevron", "Chevron", "arrow step process next"), ("speech", "Speech bubble", "talk comic note say"),
+    ("cloud", "Cloud", "thought bubble fluffy dream"), ("seal", "Seal", "scalloped badge award stamp rosette"),
+    ("starburst", "Starburst", "burst sale new offer price"), ("folder", "Folder tab", "file office tab"),
+    ("tab_top", "Top tab", "tab index divider"), ("shield", "Shield", "badge crest security"),
+    ("arch", "Arch", "window door rounded top tombstone"), ("house", "House", "home roof pointed"),
+    ("heart", "Heart", "love valentine wedding"), ("leaf", "Leaf", "organic rounded two corners"),
+    ("trapezoid", "Trapezoid", "taper slant"), ("parallelogram", "Parallelogram", "slant italic lean"),
+]
+SHAPE_STYLES = [
+    ("line", "", "single plain"), ("bold", "bold", "thick strong"), ("heavy", "heavy", "very thick chunky"),
+    ("double", "double", "two lines"), ("triple", "triple", "three lines"), ("thick_thin", "thick-thin", "double elegant"),
+    ("thin_thick", "thin-thick", "double elegant"), ("dashed", "dashed", "dash broken coupon cut"), ("dotted", "dotted", "dots"),
+    ("stitched", "stitched", "stitch sewing patch dashed"), ("shadow", "with shadow", "shadow 3d drop pop sticker"), ("beads", "beads", "circles rings chain"),
+]
+_SKIP = {("starburst", "beads"), ("seal", "beads"), ("cloud", "beads"), ("starburst", "dotted"), ("seal", "stitched"), ("starburst", "stitched"), ("double_arrow", "dotted"), ("double_arrow", "beads")}
+for _sid, _sname, _stags in SHAPES:
+    for _yid, _yname, _ytags in SHAPE_STYLES:
+        if (_sid, _yid) in _SKIP:
+            continue
+        _add(_sid if _yid == "line" else f"{_sid}_{_yid}", _sname + (f", {_yname}" if _yname else ""), "Shapes",
+             f"{_stags} {_ytags} shape", _shape_border(_sid, _yid), _sname)
+
+# ------------------------------------------------------------------ layouts (frames that divide the label)
+# A layout is a list of parts in fractions of the frame: bands are filled black, lines divide.
+#   ("band", x0, y0, x1, y1)   ("h", y, x0, x1[, "dash"])   ("v", x, y0, y1[, "dash"])
+#   ("hole", cx, cy, r)  white disc, r in fractions of the height   ("ring", cx, cy, r)  outlined circle
+#   ("box", x, y, s)  small outlined square, s in fractions of the height   ("tri", (x, y), (x, y), (x, y))
+
+
+def _layout(parts, frame: str):
+    def fn(draw, box, lw):
+        from PIL import ImageChops
+
+        tile = draw._image
+        x0, y0, x1, y1 = box
+        W, H = x1 - x0, y1 - y0
+        w = max(1, round(lw))
+        X = lambda f: x0 + W * f
+        Y = lambda f: y0 + H * f
+        r = min(W, H) * 0.1 if frame == "rounded" else 0
+        outline = corner_path(box, "round", r) if r else corner_path(box)
+        layer = Image.new("L", tile.size, 0)  # white = ink
+        ld = ImageDraw.Draw(layer)
+        for p in parts:
+            if p[0] == "band":
+                ld.rectangle((X(p[1]), Y(p[2]), X(p[3]), Y(p[4])), fill=255)
+            elif p[0] == "tri":
+                ld.polygon([(X(a), Y(b)) for a, b in p[1:]], fill=255)
+        for p in parts:
+            if p[0] == "hole":
+                rr = H * p[3]
+                ld.ellipse((X(p[1]) - rr, Y(p[2]) - rr, X(p[1]) + rr, Y(p[2]) + rr), fill=0)
+        tile.paste(0, (0, 0), ImageChops.multiply(layer, _fill_mask(tile.size, outline)))
+        for p in parts:
+            dash = len(p) > 4 and p[4] == "dash"
+            if p[0] in ("h", "v"):
+                a = (X(p[2]), Y(p[1])) if p[0] == "h" else (X(p[1]), Y(p[2]))
+                b = (X(p[3]), Y(p[1])) if p[0] == "h" else (X(p[1]), Y(p[3]))
+                if not dash:
+                    draw.line([a, b], fill=0, width=w)
+                else:
+                    length = math.dist(a, b)
+                    n = max(3, round(length / (7 * w)))
+                    for k in range(n):
+                        t0, t1 = k / n, (k + 0.6) / n
+                        draw.line([(a[0] + (b[0] - a[0]) * t0, a[1] + (b[1] - a[1]) * t0), (a[0] + (b[0] - a[0]) * t1, a[1] + (b[1] - a[1]) * t1)], fill=0, width=w)
+            elif p[0] == "ring":
+                rr = H * p[3]
+                draw.ellipse((X(p[1]) - rr, Y(p[2]) - rr, X(p[1]) + rr, Y(p[2]) + rr), outline=0, width=w)
+            elif p[0] == "box":
+                s = H * p[3]
+                draw.rectangle((X(p[1]), Y(p[2]), X(p[1]) + s, Y(p[2]) + s), outline=0, width=w)
+        if frame != "open":
+            shape_band(tile, outline, 0, w)
+
+    return fn
+
+
+def _rows(n, x0=0.0, x1=1.0, y0=0.0, y1=1.0):
+    return [("h", y0 + (y1 - y0) * k / n, x0, x1) for k in range(1, n)]
+
+
+def _cols(n, x0=0.0, x1=1.0, y0=0.0, y1=1.0):
+    return [("v", x0 + (x1 - x0) * k / n, y0, y1) for k in range(1, n)]
+
+
+def _ruled(n, y0=0.0, x0=0.08, x1=0.92):
+    return [("h", y0 + (1 - y0) * (k + 0.8) / (n + 0.3), x0, x1) for k in range(n)]
+
+
+def _checks(n, y0=0.0):
+    out = []
+    for k in range(n):
+        mid = y0 + (1 - y0) * (k + 0.5) / n
+        s = min(0.16, (1 - y0) / n * 0.55)
+        out += [("box", 0.06, mid - s / 2, s), ("h", mid + s / 2, 0.06 + s * 1.2, 0.94)]
+    return out
+
+
+HB, HL = ("band", 0, 0, 1, 0.27), ("h", 0.3, 0, 1)
+LAYOUTS = [  # id, name, group, tags, parts, frames ("rounded", "square", "open")
+    ("header_band", "Black header", "Bands", "header title top filled name badge", [HB], "rso"),
+    ("header_band_slim", "Black header, slim", "Bands", "header title top filled thin", [("band", 0, 0, 1, 0.17)], "rso"),
+    ("header_band_tall", "Black header, tall", "Bands", "header title top filled big", [("band", 0, 0, 1, 0.42)], "rso"),
+    ("footer_band", "Black footer", "Bands", "footer bottom filled", [("band", 0, 0.76, 1, 1)], "rso"),
+    ("footer_band_slim", "Black footer, slim", "Bands", "footer bottom filled thin", [("band", 0, 0.84, 1, 1)], "rso"),
+    ("header_footer_bands", "Black header and footer", "Bands", "top bottom filled bold", [("band", 0, 0, 1, 0.2), ("band", 0, 0.8, 1, 1)], "rso"),
+    ("header_band_footer_line", "Black header, footer line", "Bands", "header filled footer divider", [HB, ("h", 0.78, 0, 1)], "rs"),
+    ("header_band_footer_slim", "Black header, slim footer", "Bands", "header footer filled", [HB, ("band", 0, 0.88, 1, 1)], "rso"),
+    ("middle_band", "Black band across the middle", "Bands", "centre stripe filled", [("band", 0, 0.34, 1, 0.66)], "rso"),
+    ("left_panel", "Black side panel", "Side panels", "side left filled icon", [("band", 0, 0, 0.2, 1)], "rso"),
+    ("left_panel_wide", "Black side panel, wide", "Side panels", "side left filled third", [("band", 0, 0, 0.34, 1)], "rso"),
+    ("right_panel", "Black panel at the right", "Side panels", "side right filled", [("band", 0.8, 0, 1, 1)], "rso"),
+    ("right_panel_wide", "Black panel at the right, wide", "Side panels", "side right filled third", [("band", 0.66, 0, 1, 1)], "rso"),
+    ("both_panels", "Black panels both sides", "Side panels", "left right filled", [("band", 0, 0, 0.13, 1), ("band", 0.87, 0, 1, 1)], "rso"),
+    ("half_black_left", "Half black, left", "Side panels", "half split filled two tone", [("band", 0, 0, 0.5, 1)], "rs"),
+    ("half_black_top", "Half black, top", "Side panels", "half split filled two tone", [("band", 0, 0, 1, 0.5)], "rs"),
+    ("left_panel_circle", "Side panel with circle", "Side panels", "number circle icon hole badge", [("band", 0, 0, 0.3, 1), ("hole", 0.15, 0.5, 0.2)], "rs"),
+    ("left_panel_two_rows", "Side panel, two rows", "Side panels", "left filled rows", [("band", 0, 0, 0.2, 1)] + _rows(2, 0.2), "rs"),
+    ("left_panel_three_rows", "Side panel, three rows", "Side panels", "left filled rows", [("band", 0, 0, 0.2, 1)] + _rows(3, 0.2), "rs"),
+    ("left_panel_header_line", "Side panel with title line", "Side panels", "left filled header", [("band", 0, 0, 0.2, 1), ("h", 0.32, 0.2, 1)], "rs"),
+    ("right_panel_two_rows", "Right panel, two rows", "Side panels", "right filled rows", [("band", 0.8, 0, 1, 1)] + _rows(2, 0, 0.8), "rs"),
+    ("header_left_panels", "Black header and side", "Side panels", "corner L header left filled", [("band", 0, 0, 1, 0.24), ("band", 0, 0, 0.18, 1)], "rs"),
+    ("left_stripe", "Stripe at the left", "Stripes", "accent side thin", [("band", 0.03, 0, 0.07, 1)], "rso"),
+    ("double_left_stripe", "Two stripes at the left", "Stripes", "accent side racing", [("band", 0.03, 0, 0.06, 1), ("band", 0.08, 0, 0.1, 1)], "rso"),
+    ("top_stripe", "Stripe at the top", "Stripes", "accent top thin", [("band", 0, 0.05, 1, 0.12)], "rso"),
+    ("bottom_stripe", "Stripe at the bottom", "Stripes", "accent bottom thin", [("band", 0, 0.88, 1, 0.95)], "rso"),
+    ("top_bottom_stripes", "Stripes top and bottom", "Stripes", "accent bands", [("band", 0, 0.05, 1, 0.12), ("band", 0, 0.88, 1, 0.95)], "rso"),
+    ("racing_stripes", "Racing stripes", "Stripes", "two stripes across sport", [("band", 0, 0.08, 1, 0.13), ("band", 0, 0.16, 1, 0.19)], "rso"),
+    ("corner_ribbon_left", "Corner ribbon, left", "Corners", "corner triangle new sash", [("tri", (0, 0), (0.24, 0), (0, 0.4))], "rs"),
+    ("corner_ribbon_right", "Corner ribbon, right", "Corners", "corner triangle new sash", [("tri", (1, 0), (0.76, 0), (1, 0.4))], "rs"),
+    ("corner_ribbons", "Corner ribbons, opposite", "Corners", "corner triangles", [("tri", (0, 0), (0.2, 0), (0, 0.33)), ("tri", (1, 1), (0.8, 1), (1, 0.67))], "rs"),
+    ("corner_block", "Corner block", "Corners", "corner square number filled", [("band", 0, 0, 0.2, 0.33)], "rs"),
+    ("corner_box", "Corner box, top right", "Corners", "corner quantity number box", [("h", 0.33, 0.78, 1), ("v", 0.78, 0, 0.33)], "rs"),
+    ("corner_box_left", "Corner box, top left", "Corners", "corner quantity number box", [("h", 0.33, 0, 0.22), ("v", 0.22, 0, 0.33)], "rs"),
+    ("corner_box_bottom", "Corner box, bottom right", "Corners", "corner quantity price box", [("h", 0.67, 0.74, 1), ("v", 0.74, 0.67, 1)], "rs"),
+    ("header_tab", "Title tab", "Corners", "tab title corner label", [("h", 0.26, 0, 0.42), ("v", 0.42, 0, 0.26)], "rs"),
+    ("header_tab_black", "Title tab, black", "Corners", "tab title corner filled", [("band", 0, 0, 0.42, 0.26)], "rs"),
+    ("title_pill", "Title bar in the middle", "Corners", "title centre top filled", [("band", 0.22, 0, 0.78, 0.2)], "rs"),
+    ("header_pointer", "Black header with pointer", "Bands", "header arrow speech filled", [("band", 0, 0, 1, 0.24), ("tri", (0.1, 0.24), (0.22, 0.24), (0.16, 0.36))], "rs"),
+    ("header_line", "Title line", "Lines", "header title divider form", [HL], "rs"),
+    ("header_line_slim", "Title line, slim", "Lines", "header title divider", [("h", 0.2, 0, 1)], "rs"),
+    ("footer_line", "Footer line", "Lines", "footer divider", [("h", 0.74, 0, 1)], "rs"),
+    ("header_footer_lines", "Title and footer lines", "Lines", "header footer dividers", [("h", 0.24, 0, 1), ("h", 0.76, 0, 1)], "rs"),
+    ("header_double_line", "Title double line", "Lines", "header divider double", [("h", 0.28, 0, 1), ("h", 0.33, 0, 1)], "rs"),
+    ("short_rule", "Short rule under the title", "Lines", "underline centre divider", [("h", 0.4, 0.25, 0.75)], "rso"),
+    ("left_section", "Left section", "Columns", "divider column icon", [("v", 0.3, 0, 1)], "rs"),
+    ("left_section_small", "Left section, small", "Columns", "divider column icon narrow", [("v", 0.2, 0, 1)], "rs"),
+    ("right_section", "Right section", "Columns", "divider column qr", [("v", 0.7, 0, 1)], "rs"),
+    ("right_section_small", "Right section, small", "Columns", "divider column narrow", [("v", 0.8, 0, 1)], "rs"),
+    ("two_columns", "Two columns", "Columns", "halves split vertical", _cols(2), "rs"),
+    ("three_columns", "Three columns", "Columns", "thirds vertical", _cols(3), "rs"),
+    ("four_columns", "Four columns", "Columns", "quarters vertical", _cols(4), "rs"),
+    ("left_section_two_rows", "Left section, two rows", "Columns", "column rows", [("v", 0.3, 0, 1)] + _rows(2, 0.3), "rs"),
+    ("left_section_three_rows", "Left section, three rows", "Columns", "column rows", [("v", 0.3, 0, 1)] + _rows(3, 0.3), "rs"),
+    ("right_section_two_rows", "Right section, two rows", "Columns", "column rows", [("v", 0.7, 0, 1)] + _rows(2, 0, 0.7), "rs"),
+    ("left_split_section", "Left section split", "Columns", "two boxes left", [("v", 0.3, 0, 1)] + _rows(2, 0, 0.3), "rs"),
+    ("right_split_section", "Right section split", "Columns", "two boxes right", [("v", 0.7, 0, 1)] + _rows(2, 0.7, 1), "rs"),
+    ("left_circle", "Circle at the left", "Columns", "ring number icon", [("ring", 0.16, 0.5, 0.21)], "rs"),
+    ("two_rows", "Two rows", "Rows", "halves split horizontal", _rows(2), "rs"),
+    ("three_rows", "Three rows", "Rows", "thirds table form", _rows(3), "rs"),
+    ("four_rows", "Four rows", "Rows", "table form lines", _rows(4), "rs"),
+    ("grid_2x2", "Grid, 2 × 2", "Grids", "table cells four", _rows(2) + _cols(2), "rs"),
+    ("grid_3x2", "Grid, 3 × 2", "Grids", "table cells six", _rows(2) + _cols(3), "rs"),
+    ("grid_2x3", "Grid, 2 × 3", "Grids", "table cells six", _rows(3) + _cols(2), "rs"),
+    ("grid_4x2", "Grid, 4 × 2", "Grids", "table cells eight", _rows(2) + _cols(4), "rs"),
+    ("grid_3x3", "Grid, 3 × 3", "Grids", "table cells nine", _rows(3) + _cols(3), "rs"),
+    ("header_two_columns", "Title line, two columns", "Grids", "header columns", [HL] + _cols(2, y0=0.3), "rs"),
+    ("header_three_columns", "Title line, three columns", "Grids", "header columns", [HL] + _cols(3, y0=0.3), "rs"),
+    ("header_left_section", "Title line, left section", "Grids", "header column", [HL, ("v", 0.3, 0.3, 1)], "rs"),
+    ("header_two_rows", "Title line, two rows", "Grids", "header rows", [HL] + _rows(2, y0=0.3), "rs"),
+    ("header_grid", "Title line, 2 × 2 grid", "Grids", "header table", [HL] + _rows(2, y0=0.3) + _cols(2, y0=0.3), "rs"),
+    ("footer_two_columns", "Footer, two columns", "Grids", "footer columns", [("h", 0.7, 0, 1)] + _cols(2, y0=0.7), "rs"),
+    ("footer_three_columns", "Footer, three columns", "Grids", "footer columns", [("h", 0.7, 0, 1)] + _cols(3, y0=0.7), "rs"),
+    ("header_band_two_columns", "Black header, two columns", "Grids", "header filled columns", [HB] + _cols(2, y0=0.27), "rs"),
+    ("header_band_three_columns", "Black header, three columns", "Grids", "header filled columns", [HB] + _cols(3, y0=0.27), "rs"),
+    ("header_band_left_section", "Black header, left section", "Grids", "header filled column", [HB, ("v", 0.3, 0.27, 1)], "rs"),
+    ("header_band_right_section", "Black header, right section", "Grids", "header filled column", [HB, ("v", 0.7, 0.27, 1)], "rs"),
+    ("header_band_two_rows", "Black header, two rows", "Grids", "header filled rows", [HB] + _rows(2, y0=0.27), "rs"),
+    ("header_band_three_rows", "Black header, three rows", "Grids", "header filled rows table", [HB] + _rows(3, y0=0.27), "rs"),
+    ("header_band_grid", "Black header, 2 × 2 grid", "Grids", "header filled table", [HB] + _rows(2, y0=0.27) + _cols(2, y0=0.27), "rs"),
+    ("header_band_table", "Black header, 3 × 2 table", "Grids", "header filled table", [HB] + _rows(2, y0=0.27) + _cols(3, y0=0.27), "rs"),
+    ("ruled_3", "Writing lines, three", "Writing", "ruled lines handwriting fill in", _ruled(3), "rs"),
+    ("ruled_4", "Writing lines, four", "Writing", "ruled lines handwriting fill in", _ruled(4), "rs"),
+    ("ruled_5", "Writing lines, five", "Writing", "ruled lines handwriting fill in", _ruled(5), "rs"),
+    ("header_ruled", "Black header, writing lines", "Writing", "header ruled lines fill in", [HB] + _ruled(3, 0.27), "rs"),
+    ("header_line_ruled", "Title line, writing lines", "Writing", "header ruled lines fill in", [HL] + _ruled(3, 0.3), "rs"),
+    ("checklist_3", "Checklist, three", "Writing", "tick boxes check to do", _checks(3), "rs"),
+    ("checklist_4", "Checklist, four", "Writing", "tick boxes check to do", _checks(4), "rs"),
+    ("header_checklist", "Black header, checklist", "Writing", "header tick boxes check", [HB] + _checks(3, 0.27), "rs"),
+    ("form_fields", "Form, label and line", "Writing", "form fields fill in", [("v", 0.3, 0, 1)] + _rows(3), "rs"),
+    ("tearoff_right", "Tear-off stub, right", "Tear-off", "ticket coupon stub dashed", [("v", 0.74, 0.04, 0.96, "dash")], "rs"),
+    ("tearoff_left", "Tear-off stub, left", "Tear-off", "ticket coupon stub dashed", [("v", 0.26, 0.04, 0.96, "dash")], "rs"),
+    ("tearoff_bottom", "Tear-off strip, bottom", "Tear-off", "coupon strip dashed", [("h", 0.72, 0.03, 0.97, "dash")], "rs"),
+    ("tearoff_top", "Tear-off strip, top", "Tear-off", "coupon strip dashed", [("h", 0.28, 0.03, 0.97, "dash")], "rs"),
+    ("tearoff_both", "Tear-off stubs, both sides", "Tear-off", "ticket stubs dashed", [("v", 0.2, 0.04, 0.96, "dash"), ("v", 0.8, 0.04, 0.96, "dash")], "rs"),
+    ("tearoff_middle", "Fold line in the middle", "Tear-off", "fold half dashed", [("v", 0.5, 0.04, 0.96, "dash")], "rs"),
+    ("coupons_3", "Three coupons", "Tear-off", "coupons dashed columns", [("v", 1 / 3, 0.04, 0.96, "dash"), ("v", 2 / 3, 0.04, 0.96, "dash")], "rs"),
+    ("header_band_tearoff", "Black header, tear-off stub", "Tear-off", "header ticket stub dashed", [HB, ("v", 0.74, 0.31, 0.96, "dash")], "rs"),
+]
+_FRAMES = {"r": ("rounded", "", "", "rounded"), "s": ("square", "_square", ", square", "square corners"), "o": ("open", "_open", ", no frame", "no frame open borderless")}
+for _lid, _lname, _lgroup, _ltags, _lparts, _lframes in LAYOUTS:
+    for _f in _lframes:
+        _frame, _suffix, _label, _ftags = _FRAMES[_f]
+        _add(_lid + _suffix, _lname + _label, "Layouts", f"{_ltags} {_ftags} layout", _layout(_lparts, _frame), _lgroup)
+ALIASES.update({"side_band": "left_panel", "divided_left": "left_section", "split": "two_rows", "ticket_stub": "tearoff_right"})
+
+# ------------------------------------------------------------------ any icon, along any path
+
+PATH_NAMES = {
+    "rectangle": "Rectangle", "rounded": "Rounded rectangle", "soft": "Very rounded rectangle", "cut": "Cut corners", "notched": "Notched corners",
+    **{sid: name for sid, name, _t in SHAPES},
+    "top_bottom": "Top and bottom rows", "top": "Top row", "bottom": "Bottom row", "sides": "Left and right columns",
+    "left": "Left column", "right": "Right column", "corners": "Four corners", "top_corners": "Top corners", "diagonal_corners": "Two opposite corners",
+}
+
+
+def walk(pts, spacing: float, closed: bool = True):
+    """Evenly spaced points along a path (ends included when it is open)."""
+    if closed:
+        return [(x, y) for x, y, _nx, _ny in along(pts, spacing)[0]]
+    seg = [math.dist(pts[i], pts[i + 1]) for i in range(len(pts) - 1)]
+    total = sum(seg)
+    n = max(1, round(total / max(1.0, spacing)))
+    out, i, pos = [], 0, 0.0
+    for k in range(n + 1):
+        target = total * k / n
+        while i < len(seg) - 1 and pos + seg[i] < target:
+            pos += seg[i]
+            i += 1
+        t = (target - pos) / (seg[i] or 1.0)
+        out.append((pts[i][0] + (pts[i + 1][0] - pts[i][0]) * t, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t))
+    return out
+
+
+def icon_positions(path: str, box: Box, spacing: float) -> list[tuple[float, float]]:
+    x0, y0, x1, y1 = box
+    key = str(path or "rectangle").strip().lower().replace("-", "_").replace(" ", "_")
+    if key not in PATH_NAMES:
+        raise ValueError(f"No border path {path!r}. Use one of: {', '.join(PATH_NAMES)}")
+    if key == "rectangle":
+        return [(x, y) for x, y, _nx, _ny in ring(box, spacing)[0]]
+    open_paths = {
+        "top": [[(x0, y0), (x1, y0)]], "bottom": [[(x0, y1), (x1, y1)]], "left": [[(x0, y0), (x0, y1)]], "right": [[(x1, y0), (x1, y1)]],
+        "top_bottom": [[(x0, y0), (x1, y0)], [(x0, y1), (x1, y1)]], "sides": [[(x0, y0), (x0, y1)], [(x1, y0), (x1, y1)]],
+    }
+    if key in open_paths:
+        return [p for line in open_paths[key] for p in walk(line, spacing, closed=False)]
+    if key == "corners":
+        return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+    if key == "top_corners":
+        return [(x0, y0), (x1, y0)]
+    if key == "diagonal_corners":
+        return [(x0, y0), (x1, y1)]
+    return walk(_shape_points(key, box), spacing)
+
+
+def draw_icon_border(tile: Image.Image, box: Box, lw: int, icon: str = "material:star", path: str = "rectangle",
+                     size_px: int | None = None, gap: float = 0.25, line: bool = False):
+    """Repeat any icon around the label along a named path."""
+    from PIL import ImageChops
+
+    size = int(size_px or max(10, _unit(box, lw) * 1.15))
+    size = max(8, min(size, int(min(box[2] - box[0], box[3] - box[1]) / 2)))
+    glyph = icons.render(icon, size)
+    inner = _inset(box, size / 2)
+    for x, y in icon_positions(path, inner, size * (1 + max(0.0, float(gap)))):
+        px, py = int(round(x - size / 2)), int(round(y - size / 2))
+        region = tile.crop((px, py, px + size, py + size))
+        tile.paste(ImageChops.darker(region, glyph), (px, py))
+    key = str(path).strip().lower().replace("-", "_").replace(" ", "_")
+    if line and (key in {s[0] for s in SHAPES} or key in ("rectangle", "rounded", "soft", "cut", "notched")):
+        if min(box[2] - box[0], box[3] - box[1]) > size * 4:  # an inner line, a little inside the icons
+            shape_band(tile, _shape_points("rounded" if key == "rectangle" else key, box), size * 1.25, max(1, round(lw * 0.7)))
+
+
+_add("icon", "Any icon (choose your own)", "Motifs", "custom icon own picture repeat any motif border pattern",
+     lambda draw, box, lw: draw_icon_border(draw._image, box, lw), "")
 
 # ------------------------------------------------------------------ public API
 
@@ -828,26 +1188,43 @@ def resolve(style: str) -> Border:
     return CATALOG[key]
 
 
-def search(query: str = "", limit: int = 400, category: str | None = None) -> list[dict]:
-    words = [w for w in str(query).lower().replace("-", " ").replace("_", " ").split() if w]
+def search(query: str = "", limit: int = 1000, category: str | None = None, group: str | None = None) -> list[dict]:
+    words = [w for w in str(query).lower().replace("-", " ").replace("_", " ").replace(",", " ").split() if w]
     out = []
     for b in CATALOG.values():
         if category and b.category != category:
             continue
-        hay = f"{b.id.replace('_', ' ')} {b.name.lower()} {b.category.lower()} {b.tags}"
+        if group and b.group != group:
+            continue
+        hay = f"{b.id.replace('_', ' ')} {b.name.lower()} {b.category.lower()} {b.group.lower()} {b.tags}"
         if all(w in hay or w.rstrip("s") in hay for w in words):
-            out.append({"id": b.id, "name": b.name, "category": b.category})
+            out.append({"id": b.id, "name": b.name, "category": b.category, **({"group": b.group} if b.group else {})})
     out.sort(key=lambda d: (CATEGORY_ORDER.index(d["category"]),))
     return out[:limit]
 
 
 def categories() -> list[dict]:
-    return [{"name": c, "count": sum(1 for b in CATALOG.values() if b.category == c)} for c in CATEGORY_ORDER]
+    out = []
+    for c in CATEGORY_ORDER:
+        members = [b for b in CATALOG.values() if b.category == c]
+        groups = list(dict.fromkeys(b.group for b in members if b.group))
+        out.append({"name": c, "count": len(members), "groups": groups})
+    return out
 
 
-def draw_border(tile: Image.Image, style: str, margin_px: int, lw_px: int):
+def paths() -> list[dict]:
+    return [{"id": k, "name": v} for k, v in PATH_NAMES.items()]
+
+
+def draw_border(tile: Image.Image, style: str, margin_px: int, lw_px: int, options: dict | None = None):
     border = resolve(style)
     box = (margin_px, margin_px, tile.width - 1 - margin_px, tile.height - 1 - margin_px)
     if box[2] - box[0] < 24 or box[3] - box[1] < 24:
         raise ValueError("border margin is too large for this label")
+    o = options or {}
+    if border.id == "icon":
+        size_mm = o.get("icon_size")
+        draw_icon_border(tile, box, max(1, lw_px), o.get("icon") or "material:star", o.get("path") or "rectangle",
+                         round(float(size_mm) * 8) if size_mm else None, float(o.get("gap", 0.25) or 0), bool(o.get("line")))
+        return
     border.draw(ImageDraw.Draw(tile), box, max(1, lw_px))
